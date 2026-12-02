@@ -1,0 +1,186 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const stage = document.querySelector('#portfolioScrollStage');
+  const viewport = stage?.querySelector('[data-gallery-viewport]');
+  const track = stage?.querySelector('[data-scroll-gallery]');
+  const panels = Array.from(track?.querySelectorAll('.accordion-gallery__panel') || []);
+  const titleReveal = stage?.querySelector('[data-gallery-title-reveal]');
+
+  if (!stage || !viewport || !track || !panels.length) return;
+
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isDesktop = window.matchMedia('(min-width: 761px)').matches;
+  const animateTitleOnScroll = isDesktop &&
+    Boolean(gsap && ScrollTrigger && !prefersReducedMotion.matches);
+  const animateTitleWithPageScroll = !isDesktop && !prefersReducedMotion.matches;
+  let activeIndex = -1;
+  let scrollTriggerInstance = null;
+  let galleryDistance = 0;
+  let panelCenters = [];
+
+  const measureGallery = () => {
+    panelCenters = panels.map((panel) => panel.offsetLeft + panel.offsetWidth / 2);
+    galleryDistance = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    return galleryDistance;
+  };
+
+  const syncGalleryDistance = () => {
+    measureGallery();
+    if (stage.classList.contains('portfolio-scroll-stage--driven')) {
+      stage.style.setProperty('--portfolio-gallery-scroll-distance', `${galleryDistance}px`);
+    }
+    return galleryDistance;
+  };
+
+  const updateGalleryArc = (progress) => {
+    const viewportCenter = viewport.clientWidth / 2;
+    const maxDistance = Math.max(viewportCenter, 1);
+    const horizontalOffset = galleryDistance * Math.max(0, Math.min(1, progress));
+
+    panels.forEach((panel, index) => {
+      const panelCenter = panelCenters[index] - horizontalOffset;
+      const signedDistance = Math.max(-1, Math.min(1, (panelCenter - viewportCenter) / maxDistance));
+      const distanceFromCenter = Math.abs(signedDistance);
+      const easedDistance = distanceFromCenter * distanceFromCenter * (3 - 2 * distanceFromCenter);
+      const scale = 0.92 + easedDistance * 0.06;
+      const verticalOffset = (1 - easedDistance) * 12;
+
+      panel.style.transform =
+        `translate3d(0, ${verticalOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    });
+  };
+
+  const updateGalleryState = (progress) => {
+    const clampedProgress = Math.max(0, Math.min(1, progress));
+    const nextIndex = Math.min(
+      panels.length - 1,
+      Math.round(clampedProgress * (panels.length - 1))
+    );
+
+    if (titleReveal && animateTitleOnScroll) {
+      const revealProgress = Math.min(1, clampedProgress / 0.18);
+      const easedReveal = revealProgress * revealProgress * (3 - 2 * revealProgress);
+      titleReveal.style.setProperty('--gallery-title-reveal', `${(easedReveal * 100).toFixed(2)}%`);
+    }
+
+    updateGalleryArc(clampedProgress);
+
+    if (nextIndex === activeIndex) return;
+    activeIndex = nextIndex;
+
+    panels.forEach((panel, index) => {
+      if (index === activeIndex) {
+        panel.setAttribute('aria-current', 'true');
+      } else {
+        panel.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const updatePageScrollTitle = () => {
+    if (!titleReveal || !animateTitleWithPageScroll) return;
+
+    const revealStart = window.innerHeight * 0.88;
+    const revealEnd = window.innerHeight * 0.54;
+    const revealProgress = Math.max(0, Math.min(1,
+      (revealStart - stage.getBoundingClientRect().top) / (revealStart - revealEnd)
+    ));
+    const easedReveal = revealProgress * revealProgress * (3 - 2 * revealProgress);
+    titleReveal.style.setProperty('--gallery-title-reveal', `${(easedReveal * 100).toFixed(2)}%`);
+  };
+
+  measureGallery();
+
+  viewport.addEventListener('scroll', () => {
+    if (stage.classList.contains('portfolio-scroll-stage--driven')) return;
+
+    updateGalleryState(galleryDistance > 0 ? viewport.scrollLeft / galleryDistance : 0);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    syncGalleryDistance();
+    if (!scrollTriggerInstance) {
+      updateGalleryState(galleryDistance > 0 ? viewport.scrollLeft / galleryDistance : 0);
+    }
+  }, { passive: true });
+
+  panels.forEach((panel, index) => {
+    panel.addEventListener('focus', () => {
+      if (!scrollTriggerInstance) return;
+
+      const progress = panels.length > 1 ? index / (panels.length - 1) : 0;
+      const targetScroll = scrollTriggerInstance.start +
+        (scrollTriggerInstance.end - scrollTriggerInstance.start) * progress;
+
+      window.scrollTo({
+        top: targetScroll,
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth'
+      });
+    });
+
+    panel.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const nextIndex = Math.max(0, Math.min(panels.length - 1, index + direction));
+      panels[nextIndex].focus();
+    });
+  });
+
+  if (titleReveal && (animateTitleOnScroll || animateTitleWithPageScroll)) {
+    titleReveal.style.setProperty('--gallery-title-reveal', '0%');
+  }
+
+  if (animateTitleWithPageScroll) {
+    window.addEventListener('scroll', updatePageScrollTitle, { passive: true });
+    window.addEventListener('resize', updatePageScrollTitle, { passive: true });
+    updatePageScrollTitle();
+  }
+
+  updateGalleryState(0);
+
+  if (!gsap || !ScrollTrigger || prefersReducedMotion.matches) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    measureGallery();
+    stage.style.setProperty('--portfolio-gallery-scroll-distance', `${galleryDistance}px`);
+    stage.classList.add('portfolio-scroll-stage--driven');
+
+    let galleryTween;
+    galleryTween = gsap.to(track, {
+      x: () => -syncGalleryDistance(),
+      ease: 'none',
+      onUpdate: () => {
+        if (galleryTween) updateGalleryState(galleryTween.progress());
+      },
+      scrollTrigger: {
+        trigger: stage,
+        start: () => window.innerWidth <= 760
+          ? 'top top+=72'
+          : window.innerWidth <= 960 ? 'top top+=116' : 'top top+=84',
+        end: () => `+=${Math.max(syncGalleryDistance(), 1)}`,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        onRefreshInit: syncGalleryDistance,
+        onRefresh: () => {
+          if (galleryTween) updateGalleryState(galleryTween.progress());
+        }
+      }
+    });
+
+    scrollTriggerInstance = galleryTween.scrollTrigger;
+
+    return () => {
+      scrollTriggerInstance = null;
+      stage.classList.remove('portfolio-scroll-stage--driven');
+      stage.style.removeProperty('--portfolio-gallery-scroll-distance');
+      updateGalleryState(0);
+    };
+  });
+
+});

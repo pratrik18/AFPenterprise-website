@@ -61,17 +61,15 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   };
 
-  const readProgress = () => {
-    const scrollSpan = stageHeight * scrollDistance;
-    return clamp(-hero.getBoundingClientRect().top / scrollSpan, 0, 1);
-  };
-
-  const updatePinnedStage = () => {
+  const readScrollState = () => {
     const heroBounds = hero.getBoundingClientRect();
     const shouldPin = heroBounds.top <= 0 && heroBounds.bottom >= stageHeight;
     const hasPassedEnd = heroBounds.top <= 0 && heroBounds.bottom < stageHeight;
     hero.classList.toggle('hero--stage-fixed', shouldPin);
     hero.classList.toggle('hero--stage-released', hasPassedEnd);
+
+    const scrollSpan = stageHeight * scrollDistance;
+    return clamp(-heroBounds.top / scrollSpan, 0, 1);
   };
 
   const applyProgress = (progress) => {
@@ -119,8 +117,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const onScroll = () => {
-    updatePinnedStage();
-    targetProgress = readProgress();
+    const nextProgress = readScrollState();
+    if (Math.abs(nextProgress - targetProgress) < 0.0001) return;
+
+    targetProgress = nextProgress;
     if (!isAnimating) {
       isAnimating = true;
       if (!animationFrame) animationFrame = requestAnimationFrame(animate);
@@ -129,8 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const onResize = () => {
     measure();
-    updatePinnedStage();
-    targetProgress = readProgress();
+    targetProgress = readScrollState();
     currentProgress = targetProgress;
     isAnimating = false;
     if (animationFrame) cancelAnimationFrame(animationFrame);
@@ -139,8 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   measure();
-  updatePinnedStage();
-  targetProgress = readProgress();
+  targetProgress = readScrollState();
   currentProgress = targetProgress;
   applyProgress(currentProgress);
 

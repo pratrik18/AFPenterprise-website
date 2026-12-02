@@ -52,6 +52,16 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/contact.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/effects/specular-button.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/camera-scroll.css') }}">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
 
 </head>
 
@@ -74,6 +84,10 @@
 
     {% include 'components/services.html' %}
 
+    {% include 'components/camera-scroll.html' %}
+
+    {% include 'components/camera-message.html' %}
+
     {% include 'components/portfolio.html' %}
 
     {% include 'components/reviews.html' %}
@@ -91,6 +105,7 @@
   <!-- Main JavaScript -->
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script
     type="module"

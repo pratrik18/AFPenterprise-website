@@ -1,252 +1,249 @@
 <section class="section" id="portfolio">
 
-  <div class="container">
+  <div class="portfolio-scroll-stage" id="portfolioScrollStage">
 
-    <div class="section__head">
-      <span class="section__index">F03</span>
-      <h2 class="section-title section-title--text">
-        Ukážka toho, čo zvládneme
-      </h2>
+    <div class="container portfolio-scroll-stage__content">
+
+      <div class="section__head portfolio-gallery-heading" data-gallery-title-reveal>
+        <span class="section__index">F03</span>
+        <h2 class="section-title section-title--text portfolio-gallery-title">
+          <span class="portfolio-gallery-title__reveal">
+            Ukážka toho, čo dokážeme
+          </span>
+        </h2>
+      </div>
+
+      <div class="portfolio-gallery-viewport" data-gallery-viewport>
+        <div
+          class="accordion-gallery"
+          id="accordionGallery"
+          data-scroll-gallery
+          role="list"
+          aria-label="Ukážka portfólia"
+        >
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="0"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/whiteCar1.webp') }}"
+                  alt="Automobil fotografovaný AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="1"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/whiteCar.webp') }}"
+                  alt="Detail kolesa automobilu fotografovaného AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="2"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/rs61.webp') }}"
+                  alt="Ford Mustang Dark Horse fotografovaný AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="3"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/rs62.webp') }}"
+                  alt="BMW fotografia od AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="4"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/bmw3.webp') }}"
+                  alt="Detail automobilu fotografovaný AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="5"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/bmw2.webp') }}"
+                  alt="Detail motocykla fotografovaný AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="6"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/bmw4.webp') }}"
+                  alt="Automobily fotografované AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+
+            </span>
+
+          </button>
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="7"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/porsche1.webp') }}"
+                  alt="Porsche fotografované AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+            </span>
+          </button>
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="8"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/porsche2.webp') }}"
+                  alt="Detail Porsche fotografovaného AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+            </span>
+          </button>
+
+          <button
+            class="accordion-gallery__panel"
+            type="button"
+            data-index="9"
+            role="listitem"
+          >
+            <span class="accordion-gallery__frame">
+              <span class="accordion-gallery__media">
+                <img
+                  src="{{ url_for('static', filename='images/porsche3.webp') }}"
+                  alt="Automobil Porsche fotografovaný AFP"
+                  loading="eager"
+                  fetchpriority="low"
+                  decoding="async"
+                >
+              </span>
+            </span>
+          </button>
+
+        </div>
+      </div>
+
     </div>
 
-    <div
-      class="accordion-gallery"
-      id="accordionGallery"
-      role="list"
-      aria-label="Ukážka portfólia"
-    >
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="0"
-        aria-label="Auto — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/whiteCar1.webp') }}"
-              alt="Automobil fotografovaný AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Auto</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="1"
-        aria-label="Detail auta — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/whiteCar.webp') }}"
-              alt="Detail kolesa automobilu fotografovaného AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Detail auta</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="2"
-        aria-label="Dark Horse — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/rs61.webp') }}"
-              alt="Ford Mustang Dark Horse fotografovaný AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Automotive</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="3"
-        aria-label="BMW — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/rs62.webp') }}"
-              alt="BMW fotografia od AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Detail</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="4"
-        aria-label="Detail auta — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/bmw3.webp') }}"
-              alt="Detail automobilu fotografovaný AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Lifestylе</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="5"
-        aria-label="Motorka — detail"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/bmw2.webp') }}"
-              alt="Detail motocykla fotografovaný AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Motorsport</span>
-        </span>
-
-      </button>
-
-
-      <button
-        class="accordion-gallery__panel"
-        type="button"
-        data-index="6"
-        aria-label="Automobil — fotografia"
-        role="listitem"
-      >
-        <span class="accordion-gallery__frame">
-
-          <span class="accordion-gallery__media">
-            <img
-              src="{{ url_for('static', filename='images/bmw4.webp') }}"
-              alt="Automobily fotografované AFP"
-              loading="lazy"
-              decoding="async"
-            >
-          </span>
-
-          <span
-            class="accordion-gallery__overlay"
-            aria-hidden="true"
-          ></span>
-
-        </span>
-
-        <span class="accordion-gallery__label" aria-hidden="true">
-          <span class="accordion-gallery__bar"></span>
-          <span class="accordion-gallery__text">Cars</span>
-        </span>
-
-      </button>
-
-    </div>
   </div>
 
   <dialog
@@ -284,7 +281,8 @@
       <article class="portfolio-video">
 
         <div class="portfolio-video__frame">
-          <video controls preload="none" playsinline
+          <video preload="none" playsinline
+            aria-label="Video ukážka BMW"
             poster="{{ url_for('static', filename='images/motorkaBMW.webp') }}">
 
             <source
@@ -294,11 +292,12 @@
 
             Váš prehliadač nepodporuje prehrávanie videa.
           </video>
-        </div>
-
-        <div class="portfolio-video__info">
-          <span>01</span>
-          <h3>Automotive</h3>
+          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku BMW">
+            <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
 
       </article>
@@ -307,7 +306,8 @@
       <article class="portfolio-video">
 
         <div class="portfolio-video__frame">
-          <video controls preload="none" playsinline
+          <video preload="none" playsinline
+            aria-label="Video ukážka motorsportu"
             poster="{{ url_for('static', filename='images/motorka.webp') }}">
 
             <source
@@ -317,11 +317,12 @@
 
             Váš prehliadač nepodporuje prehrávanie videa.
           </video>
-        </div>
-
-        <div class="portfolio-video__info">
-          <span>02</span>
-          <h3>Motorsport</h3>
+          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku motorsportu">
+            <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
 
       </article>
@@ -330,7 +331,8 @@
       <article class="portfolio-video">
 
         <div class="portfolio-video__frame">
-          <video controls preload="none" playsinline
+          <video preload="none" playsinline
+            aria-label="Cinematická video ukážka automobilu"
             poster="{{ url_for('static', filename='images/IFTVid.jpg') }}">
 
             <source
@@ -340,11 +342,12 @@
 
             Váš prehliadač nepodporuje prehrávanie videa.
           </video>
-        </div>
-
-        <div class="portfolio-video__info">
-          <span>03</span>
-          <h3>Car cinematic</h3>
+          <button class="portfolio-video__play" type="button" aria-label="Prehrať filmovú ukážku automobilu">
+            <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
 
       </article>
@@ -353,7 +356,8 @@
       <article class="portfolio-video">
 
         <div class="portfolio-video__frame">
-          <video controls preload="none" playsinline
+          <video preload="none" playsinline
+            aria-label="Video ukážka taekwonda"
             poster="{{ url_for('static', filename='images/TaekwondoVid.png') }}">
 
             <source
@@ -363,11 +367,12 @@
 
             Váš prehliadač nepodporuje prehrávanie videa.
           </video>
-        </div>
-
-        <div class="portfolio-video__info">
-          <span>04</span>
-          <h3>Video ukážka</h3>
+          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku taekwonda">
+            <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
+              <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
 
       </article>

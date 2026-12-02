@@ -1,6 +1,8 @@
 import './navbar.js';
 import './contact.js';
 import './portfolio.js';
+import './portfolio-scroll.js';
+import './camera-scroll.js';
 import './hero-scroll-expand.js';
 
 import './effects/magic-bento.js';

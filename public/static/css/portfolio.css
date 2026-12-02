@@ -98,50 +98,68 @@
 
 
 /* ============================================================
-   ACCORDION GALLERY
-   React Bits inspired, vanilla JS/GSAP
+   SCROLL-DRIVEN PORTFOLIO GALLERY
 ============================================================ */
 
+.portfolio-scroll-stage {
+  position: relative;
+  background: var(--bg);
+}
+
+.portfolio-scroll-stage__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(18px, 3vh, 30px);
+}
+
+.portfolio-scroll-stage__content .section__head {
+  margin-bottom: 0;
+}
+
+.portfolio-gallery-viewport {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(320px, 56vh, 500px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--accent) transparent;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
 .accordion-gallery {
-  --ag-gap: 10px;
-  --ag-radius: 10px;
-  --ag-media-size: 320px;
+  --ag-card-width: clamp(360px, 44vw, 760px);
+  --ag-gap: clamp(12px, 1vw, 18px);
 
   display: flex;
   align-items: stretch;
+  position: relative;
   gap: var(--ag-gap);
-  width: 100%;
-  height: 460px;
-
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
 }
 
 .accordion-gallery__panel {
   position: relative;
-
-  flex: 1 1 0;
+  display: block;
+  flex: 0 0 var(--ag-card-width);
+  width: var(--ag-card-width);
+  height: 100%;
   min-width: 0;
   min-height: 0;
-
   overflow: hidden;
-
   padding: 0;
   border: 0;
-  border-radius: var(--ag-radius);
-
-  background: rgba(10, 11, 13, 0.58);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-
-  cursor: pointer;
-
-  display: block;
+  border-radius: 0;
+  background: #0a0b0d;
+  cursor: zoom-in;
   outline: none;
-
-  transform-style: preserve-3d;
   transform-origin: center center;
-
+  will-change: transform;
+  scroll-snap-align: start;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -152,167 +170,163 @@
 .accordion-gallery__frame {
   position: absolute;
   inset: 0;
-
   overflow: hidden;
-  border-radius: inherit;
+  border-radius: 0;
 }
 
 .accordion-gallery__media {
-  --ag-gray: 1;
-  --ag-dim: 0.35;
-
   position: absolute;
-
-  top: 50%;
-  left: 50%;
-
-  width: var(--ag-media-size);
+  inset: 0;
+  width: 100%;
   height: 100%;
-
-  filter: grayscale(var(--ag-gray));
-
-  will-change: transform, filter;
 }
 
 .accordion-gallery__media img {
+  display: block;
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-
-  display: block;
-
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.accordion-gallery__overlay {
-  position: absolute;
-  inset: 0;
-
-  pointer-events: none;
-
-  background:
-    linear-gradient(
-      180deg,
-      transparent 42%,
-      rgba(18, 19, 22, 0.82) 100%
-    ),
-    rgba(
-      18,
-      19,
-      22,
-      var(--ag-dim, 0.35)
-    );
+.portfolio-gallery-heading {
+  --gallery-title-reveal: 100%;
 }
 
-.accordion-gallery__label {
-  position: absolute;
-
-  left: 20px;
-  right: 20px;
-  bottom: 20px;
-
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  pointer-events: none;
-
-  z-index: 2;
-
-  opacity: 0;
+.portfolio-gallery-heading .section__index,
+.portfolio-gallery-title__reveal {
+  clip-path: inset(0 calc(100% - var(--gallery-title-reveal)) 0 0);
+  will-change: clip-path;
 }
 
-.accordion-gallery__bar {
-  flex: 0 0 auto;
-
-  width: 3px;
-  height: 26px;
-
-  border-radius: 3px;
-
-  background: var(--accent);
-
-  box-shadow:
-    0 0 12px rgba(233, 180, 76, 0.45);
+.portfolio-gallery-title__reveal {
+  display: inline-block;
 }
 
-.accordion-gallery__text {
-  color: var(--text);
+.portfolio-scroll-stage--driven {
+  z-index: 3;
+  height: calc(
+    var(--portfolio-gallery-content-height) +
+    var(--portfolio-gallery-scroll-distance, 0px)
+  );
+}
 
-  font-family: var(--font-mono);
-  font-size: 15px;
+.portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
+  position: sticky;
+  top: 84px;
+}
 
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scroll-stage {
+    --portfolio-gallery-content-height: max(440px, min(82svh, 780px));
+  }
 
-  white-space: nowrap;
+  .portfolio-scroll-stage__content {
+    height: var(--portfolio-gallery-content-height);
+  }
+}
+
+.portfolio-scroll-stage--driven .portfolio-gallery-viewport {
   overflow: hidden;
-  text-overflow: ellipsis;
-
-  text-shadow:
-    0 2px 14px rgba(0, 0, 0, 0.55);
+  scroll-snap-type: none;
+  scrollbar-width: none;
 }
 
-
-/* ── Accordion responsive ────────────────────────────────── */
-
-@media (max-width: 1100px) {
-  .accordion-gallery {
-    height: 400px;
-  }
+.portfolio-scroll-stage--driven .portfolio-gallery-viewport::-webkit-scrollbar {
+  display: none;
 }
 
-@media (max-width: 700px) {
-  .accordion-gallery {
-    height: 360px;
-    gap: 8px;
+@media (max-width: 960px) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scroll-stage {
+    --portfolio-gallery-content-height: max(440px, calc(100svh - 132px));
   }
 
-  .accordion-gallery__text {
-    font-size: 12px;
+  .portfolio-scroll-stage__content {
+    height: var(--portfolio-gallery-content-height);
   }
 
-  .accordion-gallery__label {
-    left: 12px;
-    right: 12px;
-    bottom: 14px;
-    gap: 8px;
+  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
+    top: 116px;
+  }
+
+  .portfolio-gallery-viewport {
+    height: clamp(300px, 50svh, 420px);
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 760px) {
+  .portfolio-scroll-stage__content {
+    gap: 22px;
+  }
+
+  .portfolio-gallery-viewport {
+    height: clamp(260px, 44svh, 360px);
+    scroll-snap-type: x mandatory;
+  }
+
   .accordion-gallery {
-    flex-direction: column;
-    height: auto;
-    perspective: none;
+    --ag-card-width: 78vw;
+    --ag-gap: 8px;
   }
 
-  .accordion-gallery__panel {
-    flex: 1 1 auto !important;
-    height: 84px;
-    min-height: 84px;
-    transform: none !important;
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scroll-stage {
+    --portfolio-gallery-content-height: max(360px, min(78svh, 640px));
   }
 
-  .accordion-gallery__panel--active {
-    height: 250px;
+  .portfolio-scroll-stage__content {
+    height: var(--portfolio-gallery-content-height);
   }
 
-  .accordion-gallery__media {
-    width: 100%;
-    height: 100%;
+  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
+    top: 72px;
   }
+
+  .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
+    height: clamp(230px, 40svh, 320px);
+  }
+}
+
+@media (max-width: 420px) and (prefers-reduced-motion: no-preference) {
+  .portfolio-scroll-stage {
+    --portfolio-gallery-content-height: max(300px, min(78svh, calc(100svh - 70px)));
+  }
+
+  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
+    top: 56px;
+  }
+
+  .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
+    height: clamp(180px, 34svh, 230px);
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 420px) {
+  .portfolio-gallery-viewport {
+    height: 40svh;
+    min-height: 240px;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accordion-gallery__panel,
-  .accordion-gallery__media,
-  .accordion-gallery__label,
-  .accordion-gallery__bar,
-  .accordion-gallery__text {
-    transition: none !important;
+  .accordion-gallery {
+    will-change: auto;
+  }
+
+  .accordion-gallery__media img {
+    transition: none;
+    will-change: auto;
+  }
+
+  .portfolio-gallery-heading .section__index,
+  .portfolio-gallery-title__reveal {
+    clip-path: none;
+    will-change: auto;
   }
 }
 
@@ -335,7 +349,7 @@ body.portfolio-lightbox-open {
   margin: 0;
   padding: 64px 24px 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radius);
+  border-radius: 0;
   background: #0a0b0d;
   color: #fff;
   overflow: hidden;
@@ -361,7 +375,7 @@ body.portfolio-lightbox-open {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
 .portfolio-lightbox__close {
@@ -453,8 +467,6 @@ body.portfolio-lightbox-open {
 
   background: #0a0b0d;
 
-  border-radius: var(--radius);
-
   box-shadow:
     0 5px 18px rgba(0, 0, 0, 0.22);
 
@@ -474,44 +486,51 @@ body.portfolio-lightbox-open {
   transition: filter 0.35s ease;
 }
 
+.portfolio-video__play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.portfolio-video__play-icon {
+  display: block;
+  width: 84px;
+  height: 84px;
+
+  filter: drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.portfolio-video__play:hover .portfolio-video__play-icon,
+.portfolio-video__play:focus-visible .portfolio-video__play-icon {
+  transform: scale(1.1);
+  filter: drop-shadow(0 5px 20px rgba(0, 0, 0, 0.7));
+}
+
+.portfolio-video__play:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -6px;
+}
+
+.portfolio-video.has-started .portfolio-video__play {
+  display: none;
+}
+
 .portfolio-video:is(:hover, :active, :focus-within, .is-color) .portfolio-video__frame video {
   filter: none;
-}
-
-.portfolio-video__info {
-  display: flex;
-
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 15px;
-
-  padding: 12px 2px 0;
-}
-
-.portfolio-video__info span {
-  font-family: var(--font-mono);
-  font-size: 12px;
-
-  color: var(--text-dim);
-  transition: color 0.25s ease;
-}
-
-.portfolio-video:is(:hover, :active, :focus-within) .portfolio-video__info span {
-  color: var(--accent);
-}
-
-.portfolio-video__info h3 {
-  margin: 0;
-
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 400;
-
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-
-  color: var(--text);
 }
 
 .portfolio-video:is(:hover, :active, :focus-within) .portfolio-video__frame {
@@ -545,12 +564,7 @@ body.portfolio-lightbox-open {
 
   .portfolio-video__frame {
     aspect-ratio: 16 / 9;
-    border-radius: 14px;
     box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
-  }
-
-  .portfolio-video__info {
-    padding: 10px 2px 0;
   }
 }
 

@@ -47,6 +47,24 @@
   color: var(--text-dim);
 }
 
+.site-footer__model-credit {
+  margin: 8px 0 0;
+  color: var(--text-dim);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.site-footer__model-credit a {
+  color: inherit;
+  text-decoration-color: rgba(154, 160, 168, 0.5);
+  text-underline-offset: 2px;
+}
+
+.site-footer__model-credit a:hover,
+.site-footer__model-credit a:focus-visible {
+  color: var(--text);
+}
+
 .site-footer__disclaimer {
   grid-column: 1 / -1;
   margin: 0;

@@ -9,12 +9,40 @@
       >
     </a>
 
-    <nav class="nav" id="nav" aria-label="Hlavná navigácia">
-      <a href="#ponuka">Ponuka</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#recenzie">Recenzie</a>
-      <a href="#tim">Náš tím</a>
-      <a href="#kontakt">Kontakt</a>
+    <nav class="nav" id="nav" aria-label="{{ t('nav.main') }}">
+      <a href="#ponuka">{{ t('nav.offer') }}</a>
+      <a href="#portfolio">{{ t('nav.portfolio') }}</a>
+      <a href="#recenzie">{{ t('nav.reviews') }}</a>
+      <a href="#tim">{{ t('nav.team') }}</a>
+      <a href="#kontakt">{{ t('nav.contact') }}</a>
+
+      <div class="language-switch" role="group" aria-label="{{ t('nav.change_language') }}">
+        {% if lang == 'sk' %}
+        <span class="language-switch__option is-active" lang="sk" aria-current="true">SK</span>
+        {% else %}
+        <a
+          class="language-switch__option"
+          href="{{ url_for('set_language', language='sk', next=request.full_path.rstrip('?')) }}"
+          lang="sk"
+          hreflang="sk"
+          data-language-switch
+        >SK</a>
+        {% endif %}
+
+        <span class="language-switch__separator" aria-hidden="true">|</span>
+
+        {% if lang == 'en' %}
+        <span class="language-switch__option is-active" lang="en" aria-current="true">EN</span>
+        {% else %}
+        <a
+          class="language-switch__option"
+          href="{{ url_for('set_language', language='en', next=request.full_path.rstrip('?')) }}"
+          lang="en"
+          hreflang="en"
+          data-language-switch
+        >EN</a>
+        {% endif %}
+      </div>
     </nav>
 
     <button
@@ -22,7 +50,7 @@
       id="navToggle"
       aria-expanded="false"
       aria-controls="nav"
-      aria-label="Otvoriť menu"
+      aria-label="{{ t('nav.menu') }}"
     >
       <span></span>
       <span></span>

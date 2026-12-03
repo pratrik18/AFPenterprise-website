@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!form) return;
 
+  const messages = document.documentElement.lang === 'en'
+    ? {
+        sending: 'Sending your enquiry…',
+        sendFailed: 'Your enquiry could not be sent.',
+        fallbackError: 'There was a problem sending your message. Please try again.'
+      }
+    : {
+        sending: 'Odosielam dopyt…',
+        sendFailed: 'Dopyt sa nepodarilo odoslať.',
+        fallbackError: 'Nastala chyba pri odosielaní. Skúste to, prosím, znova.'
+      };
+
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -43,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     submitButton.disabled = true;
-    status.textContent = 'Odosielam dopyt…';
+    status.textContent = messages.sending;
 
     try {
       const response = await fetch('/api/contact', {
@@ -54,13 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Dopyt sa nepodarilo odoslať.');
+        throw new Error(result.error || messages.sendFailed);
       }
 
       status.textContent = result.message;
       form.reset();
     } catch (error) {
-      status.textContent = error.message || 'Nastala chyba pri odosielaní. Skúste to, prosím, znova.';
+      status.textContent = error.message || messages.fallbackError;
     } finally {
       submitButton.disabled = false;
     }

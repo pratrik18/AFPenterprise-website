@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const showLoadError = () => {
     loadingMessage.hidden = false;
     loadingMessage.classList.add('is-error');
-    loadingMessage.textContent = '3D model sa nepodarilo načítať.';
+    loadingMessage.textContent = loadingMessage.dataset.errorText;
   };
 
   const applyRotation = () => {
@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (event) => {
           if (!event.total) return;
           const progress = Math.round((event.loaded / event.total) * 100);
-          loadingMessage.textContent = `Načítavam 3D model… ${progress}%`;
+          loadingMessage.textContent = loadingMessage.dataset.loadingProgress.replace('{progress}', `${progress}%`);
         },
         showLoadError
       );

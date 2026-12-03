@@ -2,7 +2,7 @@
   class="camera-scroll-section"
   id="cameraTransition"
   data-camera-section
-  aria-label="3D model fotoaparátu"
+  aria-label="{{ t('camera.section') }}"
 >
   <div class="camera-scroll__viewport" data-camera-viewport>
     <canvas
@@ -10,11 +10,17 @@
       data-camera-canvas
       data-model-src="{{ url_for('static', filename='3D_models/Camera.glb') }}"
       role="img"
-      aria-label="Otáčajúci sa 3D model fotoaparátu Canon AT-1"
+      aria-label="{{ t('camera.model') }}"
     ></canvas>
 
-    <p class="camera-scroll__loading" data-camera-loading aria-live="polite">
-      Načítavam 3D model…
+    <p
+      class="camera-scroll__loading"
+      data-camera-loading
+      data-error-text="{{ t('camera.error') }}"
+      data-loading-progress="{{ t('camera.loading_progress') }}"
+      aria-live="polite"
+    >
+      {{ t('camera.loading') }}
     </p>
 
   </div>

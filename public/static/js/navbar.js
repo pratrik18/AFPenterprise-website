@@ -6,8 +6,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const navToggle = document.getElementById('navToggle');
   const nav = document.getElementById('nav');
+  const languageScrollKey = 'afp-language-scroll-y';
 
   if (!navToggle || !nav) return;
+
+  try {
+    const savedScroll = sessionStorage.getItem(languageScrollKey);
+    if (savedScroll !== null) {
+      sessionStorage.removeItem(languageScrollKey);
+      const scrollY = Number(savedScroll);
+      if (Number.isFinite(scrollY)) {
+        requestAnimationFrame(() => {
+          const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
+          window.scrollTo(0, scrollY);
+          document.documentElement.style.scrollBehavior = previousScrollBehavior;
+        });
+      }
+    }
+  } catch {
+    // Language switching still works when browser storage is unavailable.
+  }
 
 
   // ----------------------------------------------------------
@@ -44,6 +63,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+  });
+
+  nav.querySelectorAll('[data-language-switch]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(languageScrollKey, String(window.scrollY));
+      } catch {
+        // The language preference is stored by the server-side cookie.
+      }
+    });
   });
 
 });

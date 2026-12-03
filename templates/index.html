@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="{{ lang }}">
 
 <head>
 
@@ -21,11 +21,11 @@
     href="{{ url_for('static', filename='favicon.png') }}"
   >
 
-  <title>AFP štúdio•Fotografia•video pre autá</title>
+  <title>{{ t('meta.title') }}</title>
 
   <meta
     name="description"
-    content="AFP je štúdio pre profesionálnu fotografiu a video áut — pre autosalóny, autobazáre aj individuálnych predajcov."
+    content="{{ t('meta.description') }}"
   >
 
   <link rel="canonical" href="https://www.afpstudio.eu/">

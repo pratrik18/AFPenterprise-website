@@ -4,11 +4,12 @@ import re
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from flask import Flask, jsonify, render_template, request, redirect, url_for, send_from_directory
+from flask import Flask, jsonify, make_response, render_template, request, redirect, url_for, send_from_directory
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.middleware.proxy_fix import ProxyFix
 from supabase_client import supabase
+from translations import SUPPORTED_LANGUAGES, translate
 
 app = Flask(
     __name__,
@@ -33,6 +34,20 @@ CONTACT_NOTIFICATION_RECIPIENTS = [
     'flezo@afpstudio.eu',
     'pvrabec@afpstudio.eu',
 ]
+
+
+def get_language():
+    language = request.cookies.get('afp_language', 'sk')
+    return language if language in SUPPORTED_LANGUAGES else 'sk'
+
+
+@app.context_processor
+def inject_language():
+    language = get_language()
+    return {
+        'lang': language,
+        't': lambda key: translate(language, key),
+    }
 
 
 def send_contact_notification(name, email, category, message):
@@ -88,21 +103,51 @@ def send_contact_notification(name, email, category, message):
 @app.errorhandler(429)
 def rate_limit_exceeded(error):
     if request.path.startswith('/api/'):
-        return jsonify(error='Dosiahli ste limit odosielania. Skúste to, prosím, neskôr.'), 429
-    return 'Dosiahli ste limit odosielania. Skúste to, prosím, neskôr.', 429
+        return jsonify(error=translate(get_language(), 'contact.rate_limited')), 429
+    return translate(get_language(), 'contact.rate_limited'), 429
 
 
 @app.errorhandler(413)
 def request_too_large(error):
     if request.path.startswith('/api/'):
-        return jsonify(error='Odoslané údaje sú príliš veľké.'), 413
-    return 'Odoslané údaje sú príliš veľké.', 413
+        return jsonify(error=translate(get_language(), 'contact.too_large')), 413
+    return translate(get_language(), 'contact.too_large'), 413
+
+
+@app.get('/language/<language>')
+def set_language(language):
+    if language not in SUPPORTED_LANGUAGES:
+        return redirect(url_for('home'))
+
+    destination = request.args.get('next', '/')
+    if (
+        not destination.startswith('/')
+        or destination.startswith('//')
+        or '\\' in destination
+    ):
+        destination = '/'
+
+    response = make_response(redirect(destination))
+    response.set_cookie(
+        'afp_language',
+        language,
+        max_age=60 * 60 * 24 * 365,
+        httponly=True,
+        secure=request.is_secure,
+        samesite='Lax',
+        path='/',
+    )
+    return response
 
 
 @app.route('/api/contact', methods=['POST'])
 @limiter.limit('5 per hour')
 def submit_contact():
     """Validate and store a contact form submission in Supabase."""
+    language = request.form.get('language')
+    if language not in SUPPORTED_LANGUAGES:
+        language = get_language()
+
     name = (request.form.get('name') or '').strip()
     email = (request.form.get('email') or '').strip()
     category = (request.form.get('type') or '').strip()
@@ -118,15 +163,15 @@ def submit_contact():
     }
 
     if not name or len(name) > 120:
-        return jsonify(error='Zadajte meno (najviac 120 znakov).'), 400
+        return jsonify(error=translate(language, 'contact.validation.name')), 400
     if not email or len(email) > 254 or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email):
-        return jsonify(error='Zadajte platnú e-mailovú adresu.'), 400
+        return jsonify(error=translate(language, 'contact.validation.email')), 400
     if category not in allowed_categories:
-        return jsonify(error='Vyberte jednu z ponúkaných kategórií.'), 400
+        return jsonify(error=translate(language, 'contact.validation.service')), 400
     if len(message) > 5000:
-        return jsonify(error='Správa môže mať najviac 5000 znakov.'), 400
+        return jsonify(error=translate(language, 'contact.validation.message')), 400
     if not privacy_acknowledgement:
-        return jsonify(error='Potvrďte, že ste sa oboznámili s informáciami o spracúvaní údajov.'), 400
+        return jsonify(error=translate(language, 'contact.validation.privacy')), 400
 
     try:
         supabase.table('contact_requests').insert({
@@ -137,7 +182,7 @@ def submit_contact():
         }).execute()
     except Exception as e:
         app.logger.exception('Chyba pri ukladaní kontaktného dopytu do Supabase: %r', e)
-        return jsonify(error='Správu sa nepodarilo odoslať. Skúste to, prosím, neskôr.'), 500
+        return jsonify(error=translate(language, 'contact.send_failed')), 500
 
     try:
         send_contact_notification(name, email, category, message)
@@ -146,7 +191,7 @@ def submit_contact():
         # visitor resubmit it and risk creating duplicate contact requests.
         app.logger.exception('Nepodarilo sa odoslať e-mailové upozornenie tímu AFP.')
 
-    return jsonify(message='Ďakujeme za správu! Ozveme sa vám čo najskôr.'), 201
+    return jsonify(message=translate(language, 'contact.success')), 201
 
 
 @app.route('/')

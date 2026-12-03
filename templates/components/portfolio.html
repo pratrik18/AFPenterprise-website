@@ -8,7 +8,7 @@
         <span class="section__index">F03</span>
         <h2 class="section-title section-title--text portfolio-gallery-title">
           <span class="portfolio-gallery-title__reveal">
-            Ukážka toho, čo dokážeme
+            {{ t('portfolio.gallery_title') }}
           </span>
         </h2>
       </div>
@@ -19,7 +19,7 @@
           id="accordionGallery"
           data-scroll-gallery
           role="list"
-          aria-label="Ukážka portfólia"
+          aria-label="{{ t('portfolio.gallery_aria') }}"
         >
 
           <button
@@ -33,7 +33,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/whiteCar1.webp') }}"
-                  alt="Automobil fotografovaný AFP"
+                  alt="{{ t('portfolio.alt.white_car_1') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -56,7 +56,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/whiteCar.webp') }}"
-                  alt="Detail kolesa automobilu fotografovaného AFP"
+                  alt="{{ t('portfolio.alt.white_car') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -79,7 +79,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/rs61.webp') }}"
-                  alt="Ford Mustang Dark Horse fotografovaný AFP"
+                  alt="{{ t('portfolio.alt.mustang') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -102,7 +102,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/rs62.webp') }}"
-                  alt="BMW fotografia od AFP"
+                  alt="{{ t('portfolio.alt.bmw_1') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -125,7 +125,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/bmw3.webp') }}"
-                  alt="Detail automobilu fotografovaný AFP"
+                  alt="{{ t('portfolio.alt.car_detail') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -148,7 +148,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/bmw2.webp') }}"
-                  alt="Detail motocykla fotografovaný AFP"
+                  alt="{{ t('portfolio.alt.motorcycle_detail') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -171,7 +171,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/bmw4.webp') }}"
-                  alt="Automobily fotografované AFP"
+                  alt="{{ t('portfolio.alt.cars') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -192,7 +192,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/porsche1.webp') }}"
-                  alt="Porsche fotografované AFP"
+                  alt="{{ t('portfolio.alt.porsche') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -211,7 +211,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/porsche2.webp') }}"
-                  alt="Detail Porsche fotografovaného AFP"
+                  alt="{{ t('portfolio.alt.porsche_detail') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -230,7 +230,7 @@
               <span class="accordion-gallery__media">
                 <img
                   src="{{ url_for('static', filename='images/porsche3.webp') }}"
-                  alt="Automobil Porsche fotografovaný AFP"
+                  alt="{{ t('portfolio.alt.porsche') }}"
                   loading="eager"
                   fetchpriority="low"
                   decoding="async"
@@ -249,12 +249,12 @@
   <dialog
     class="portfolio-lightbox"
     id="portfolioLightbox"
-    aria-label="Zväčšená fotografia"
+    aria-label="{{ t('portfolio.lightbox') }}"
   >
     <button
       class="portfolio-lightbox__close"
       type="button"
-      aria-label="Zavrieť fotografiu"
+      aria-label="{{ t('portfolio.close_image') }}"
       autofocus
     >
       <span aria-hidden="true">×</span>
@@ -269,11 +269,11 @@
 
   <!-- VIDEÁ -->
 
-  <div class="portfolio-videos" aria-label="Video ukážky">
+  <div class="portfolio-videos" aria-label="{{ t('portfolio.videos_aria') }}">
 
     <div class="portfolio-videos__head">
-      <span class="section__index">F03 / VIDEO UKÁŽKY</span>
-      <h3>Videá</h3>
+      <span class="section__index">{{ t('portfolio.videos_index') }}</span>
+      <h3>{{ t('portfolio.videos_heading') }}</h3>
     </div>
 
     <div class="portfolio-videos__grid">
@@ -282,7 +282,7 @@
 
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
-            aria-label="Video ukážka BMW"
+            aria-label="{{ t('portfolio.video_bmw') }}"
             poster="{{ url_for('static', filename='images/motorkaBMW.webp') }}">
 
             <source
@@ -290,9 +290,9 @@
               type="video/mp4"
             >
 
-            Váš prehliadač nepodporuje prehrávanie videa.
+            {{ t('portfolio.video_unsupported') }}
           </video>
-          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku BMW">
+          <button class="portfolio-video__play" type="button" aria-label="{{ t('portfolio.play_bmw') }}">
             <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
               <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
@@ -307,7 +307,7 @@
 
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
-            aria-label="Video ukážka motorsportu"
+            aria-label="{{ t('portfolio.video_motorsport') }}"
             poster="{{ url_for('static', filename='images/motorka.webp') }}">
 
             <source
@@ -315,9 +315,9 @@
               type="video/mp4"
             >
 
-            Váš prehliadač nepodporuje prehrávanie videa.
+            {{ t('portfolio.video_unsupported') }}
           </video>
-          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku motorsportu">
+          <button class="portfolio-video__play" type="button" aria-label="{{ t('portfolio.play_motorsport') }}">
             <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
               <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
@@ -332,7 +332,7 @@
 
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
-            aria-label="Cinematická video ukážka automobilu"
+            aria-label="{{ t('portfolio.video_car_cinematic') }}"
             poster="{{ url_for('static', filename='images/IFTVid.jpg') }}">
 
             <source
@@ -340,9 +340,9 @@
               type="video/mp4"
             >
 
-            Váš prehliadač nepodporuje prehrávanie videa.
+            {{ t('portfolio.video_unsupported') }}
           </video>
-          <button class="portfolio-video__play" type="button" aria-label="Prehrať filmovú ukážku automobilu">
+          <button class="portfolio-video__play" type="button" aria-label="{{ t('portfolio.play_car_cinematic') }}">
             <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
               <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
@@ -357,7 +357,7 @@
 
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
-            aria-label="Video ukážka taekwonda"
+            aria-label="{{ t('portfolio.video_taekwondo') }}"
             poster="{{ url_for('static', filename='images/TaekwondoVid.png') }}">
 
             <source
@@ -365,9 +365,9 @@
               type="video/mp4"
             >
 
-            Váš prehliadač nepodporuje prehrávanie videa.
+            {{ t('portfolio.video_unsupported') }}
           </video>
-          <button class="portfolio-video__play" type="button" aria-label="Prehrať video ukážku taekwonda">
+          <button class="portfolio-video__play" type="button" aria-label="{{ t('portfolio.play_taekwondo') }}">
             <svg class="portfolio-video__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
               <path d="M10 7.5v9l7-4.5z" fill="currentColor" />

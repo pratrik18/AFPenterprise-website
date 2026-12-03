@@ -4,7 +4,7 @@
 
     <div class="section__head">
       <span class="section__index">F04</span>
-      <h2 class="section-title">Recenzie</h2>
+      <h2 class="section-title">{{ t('reviews.heading') }}</h2>
     </div>
 
     <div class="reviews-carousel{% if reviews|length <= 3 %} reviews-carousel--static{% endif %}">
@@ -13,14 +13,22 @@
         class="reviews-carousel__arrow"
         type="button"
         data-reviews-prev
-        aria-label="Predchádzajúce recenzie"
+        aria-label="{{ t('reviews.previous') }}"
         aria-controls="reviewsTrack"
       >
         <span aria-hidden="true">←</span>
       </button>
       {% endif %}
 
-      <div class="reviews-grid" id="reviewsTrack" aria-label="Recenzie zákazníkov">
+      <div class="reviews-grid" id="reviewsTrack" aria-label="{{ t('reviews.customers') }}">
+
+  {% set review_service_translations = {
+    'Oficiálne slávnosti': 'service.official',
+    'Promo služieb': 'service.promo',
+    'Auto & moto estetika': 'service.automotive',
+    'Strih videa & úprava fotiek': 'service.editing',
+    'Iné': 'service.other'
+  } %}
 
   {% for review in reviews %}
 
@@ -39,7 +47,7 @@
       </p>
 
       <p class="review-card__role">
-        {{ review.service }}
+        {{ t(review_service_translations.get(review.service, review.service)) }}
       </p>
 
     </article>
@@ -53,7 +61,7 @@
         class="reviews-carousel__arrow"
         type="button"
         data-reviews-next
-        aria-label="Ďalšie recenzie"
+        aria-label="{{ t('reviews.next') }}"
         aria-controls="reviewsTrack"
       >
         <span aria-hidden="true">→</span>

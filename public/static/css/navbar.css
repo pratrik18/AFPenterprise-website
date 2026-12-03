@@ -193,6 +193,32 @@
   color: var(--accent);
 }
 
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.nav .language-switch__option {
+  padding: 0 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.nav .language-switch__option.is-active {
+  color: var(--text);
+  cursor: default;
+}
+
+.language-switch__separator {
+  color: var(--text-dim);
+  font-size: 12px;
+  opacity: 0.6;
+}
+
 
 /* ============================================================
    MOBILE TOGGLE
@@ -290,6 +316,19 @@
 
   .nav__cta {
     display: none;
+  }
+
+  .language-switch {
+    align-self: center;
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav .language-switch__option {
+    padding: 8px 10px;
+    border-bottom: 0;
+    font-size: 16px;
   }
 
   .site-header {

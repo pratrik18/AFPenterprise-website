@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
+  const isMobileGallery = window.matchMedia('(max-width: 760px)');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const isDesktop = window.matchMedia('(min-width: 761px)').matches;
   const animateTitleOnScroll = isDesktop &&
@@ -19,6 +20,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let galleryDistance = 0;
   let panelCenters = [];
 
+  const getStickyOffset = () => {
+    if (window.innerWidth <= 420) return 56;
+    if (window.innerWidth <= 760) return 72;
+    if (window.innerWidth <= 960) return 116;
+    return 84;
+  };
+
   const measureGallery = () => {
     panelCenters = panels.map((panel) => panel.offsetLeft + panel.offsetWidth / 2);
     galleryDistance = Math.max(0, track.scrollWidth - viewport.clientWidth);
@@ -28,7 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncGalleryDistance = () => {
     measureGallery();
     if (stage.classList.contains('portfolio-scroll-stage--driven')) {
-      stage.style.setProperty('--portfolio-gallery-scroll-distance', `${galleryDistance}px`);
+      stage.style.setProperty(
+        '--portfolio-gallery-scroll-distance',
+        `${galleryDistance + getStickyOffset()}px`
+      );
     }
     return galleryDistance;
   };
@@ -43,8 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const signedDistance = Math.max(-1, Math.min(1, (panelCenter - viewportCenter) / maxDistance));
       const distanceFromCenter = Math.abs(signedDistance);
       const easedDistance = distanceFromCenter * distanceFromCenter * (3 - 2 * distanceFromCenter);
-      const scale = 0.92 + easedDistance * 0.06;
-      const verticalOffset = (1 - easedDistance) * 12;
+      const mobile = isMobileGallery.matches;
+      const scale = (mobile ? 0.97 : 0.92) + easedDistance * (mobile ? 0.025 : 0.06);
+      const verticalOffset = (1 - easedDistance) * (mobile ? 5 : 12);
 
       panel.style.transform =
         `translate3d(0, ${verticalOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -148,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
     measureGallery();
-    stage.style.setProperty('--portfolio-gallery-scroll-distance', `${galleryDistance}px`);
     stage.classList.add('portfolio-scroll-stage--driven');
+    syncGalleryDistance();
 
     let galleryTween;
     galleryTween = gsap.to(track, {
@@ -160,9 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       scrollTrigger: {
         trigger: stage,
-        start: () => window.innerWidth <= 760
-          ? 'top top+=72'
-          : window.innerWidth <= 960 ? 'top top+=116' : 'top top+=84',
+        start: 'top top',
         end: () => `+=${Math.max(syncGalleryDistance(), 1)}`,
         scrub: 0.8,
         invalidateOnRefresh: true,

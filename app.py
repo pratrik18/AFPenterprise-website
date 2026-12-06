@@ -4,7 +4,7 @@ import re
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from flask import Flask, jsonify, make_response, render_template, request, redirect, url_for, send_from_directory
+from flask import Flask, jsonify, make_response, render_template, request, redirect, url_for
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from werkzeug.middleware.proxy_fix import ProxyFix
@@ -289,11 +289,14 @@ def simplified():
 
 @app.get('/sitemap.xml')
 def sitemap_xml():
-    return send_from_directory(
-        os.path.join(app.root_path, 'templates'),
-        'sitemap.xml',
+    response = app.response_class(
+        render_template('sitemap.xml'),
         mimetype='application/xml',
     )
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers.pop('ETag', None)
+    response.headers.pop('Last-Modified', None)
+    return response
 
 
 @app.get('/robots.txt')

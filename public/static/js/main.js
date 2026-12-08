@@ -9,6 +9,18 @@ import './effects/magic-bento.js';
 import './effects/specular-button.js';
 import './effects/molten-metal.js';
 
+// Recalculate scroll-linked animations after the browser restores a saved
+// position on refresh/back navigation and after fonts have settled layout.
+const refreshRestoredScrollEffects = () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    window.dispatchEvent(new Event('scroll'));
+    window.ScrollTrigger?.refresh();
+  }));
+};
+
+window.addEventListener('pageshow', refreshRestoredScrollEffects);
+document.fonts?.ready.then(refreshRestoredScrollEffects);
+
 
 // Reviews carousel loops endlessly. Desktop shows three cards; mobile is swipeable.
 document.addEventListener('DOMContentLoaded', () => {

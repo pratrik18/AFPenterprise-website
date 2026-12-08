@@ -3,6 +3,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewport = section?.querySelector('[data-camera-viewport]');
   const canvas = section?.querySelector('[data-camera-canvas]');
   const loadingMessage = section?.querySelector('[data-camera-loading]');
+  const loadingLabel = loadingMessage?.querySelector('[data-camera-loading-label]');
+  const progressBar = loadingMessage?.querySelector('[data-camera-progress]');
+  const progressFill = loadingMessage?.querySelector('[data-camera-progress-fill]');
+  const initialLoadingText = loadingLabel?.textContent.trim() || '';
   const messageSection = document.querySelector('[data-camera-message]');
   const messageText = messageSection?.querySelector('[data-scroll-float-text]');
   const messageAccessibleText = messageSection?.querySelector('.scroll-float-sr');
@@ -86,7 +90,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const showLoadError = () => {
     loadingMessage.hidden = false;
     loadingMessage.classList.add('is-error');
-    loadingMessage.textContent = loadingMessage.dataset.errorText;
+    if (loadingLabel) loadingLabel.textContent = loadingMessage.dataset.errorText;
+    if (progressBar) progressBar.dataset.state = 'error';
+  };
+
+  const updateLoadingProgress = (event) => {
+    if (!progressBar || !progressFill || !loadingLabel) return;
+
+    if (!event.total) {
+      progressBar.dataset.state = 'indeterminate';
+      progressBar.removeAttribute('aria-valuenow');
+      loadingLabel.textContent = initialLoadingText;
+      return;
+    }
+
+    const progress = Math.max(0, Math.min(100, Math.round((event.loaded / event.total) * 100)));
+    progressBar.dataset.state = 'determinate';
+    progressBar.setAttribute('aria-valuenow', String(progress));
+    progressFill.style.width = `${progress}%`;
+    loadingLabel.textContent = loadingMessage.dataset.loadingProgress.replace('{progress}', `${progress}%`);
   };
 
   const applyRotation = () => {
@@ -272,11 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
           resizeRenderer();
           render(true);
         },
-        (event) => {
-          if (!event.total) return;
-          const progress = Math.round((event.loaded / event.total) * 100);
-          loadingMessage.textContent = loadingMessage.dataset.loadingProgress.replace('{progress}', `${progress}%`);
-        },
+        updateLoadingProgress,
         showLoadError
       );
     } catch (error) {
@@ -288,16 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
   setupScrollAnimation();
   setupMessageAnimation();
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      loadCamera();
-    }, { rootMargin: '300% 0px' });
-
-    observer.observe(section);
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadCamera, { timeout: 1200 });
   } else {
-    loadCamera();
+    window.setTimeout(loadCamera, 0);
   }
 
   window.addEventListener('resize', () => {

@@ -13,15 +13,26 @@
       aria-label="{{ t('camera.model') }}"
     ></canvas>
 
-    <p
+    <div
       class="camera-scroll__loading"
       data-camera-loading
       data-error-text="{{ t('camera.error') }}"
       data-loading-progress="{{ t('camera.loading_progress') }}"
       aria-live="polite"
     >
-      {{ t('camera.loading') }}
-    </p>
+      <span data-camera-loading-label>{{ t('camera.loading') }}</span>
+      <span
+        class="camera-scroll__progress"
+        data-camera-progress
+        role="progressbar"
+        aria-label="{{ t('camera.loading') }}"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        data-state="indeterminate"
+      >
+        <span class="camera-scroll__progress-fill" data-camera-progress-fill></span>
+      </span>
+    </div>
 
   </div>
 </section>

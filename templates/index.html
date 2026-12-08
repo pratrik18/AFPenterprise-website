@@ -5,6 +5,33 @@
 
   <meta charset="UTF-8">
 
+  <script>
+    (() => {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      const isReload = navigation?.type === 'reload' ||
+        (!navigation && performance.navigation?.type === 1);
+
+      if (!isReload) return;
+
+      const supportsScrollRestoration = 'scrollRestoration' in history;
+      if (supportsScrollRestoration) history.scrollRestoration = 'manual';
+
+      const returnToTop = () => {
+        const root = document.documentElement;
+        const previousScrollBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          window.scrollTo(0, 0);
+          root.style.scrollBehavior = previousScrollBehavior;
+          if (supportsScrollRestoration) history.scrollRestoration = 'auto';
+        });
+      };
+
+      window.addEventListener('pageshow', returnToTop, { once: true });
+    })();
+  </script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0, viewport-fit=cover"

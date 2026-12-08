@@ -137,6 +137,22 @@ document.addEventListener('DOMContentLoaded', () => {
     applyProgress(currentProgress);
   };
 
+  // Browsers restore the previous scroll position after the initial page scripts
+  // run. Re-read it after pageshow so the pinned hero starts at the right progress.
+  const syncToRestoredScroll = () => {
+    measure();
+    targetProgress = readScrollState();
+    currentProgress = targetProgress;
+    isAnimating = false;
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    applyProgress(currentProgress);
+  };
+
+  const scheduleRestoredScrollSync = () => {
+    requestAnimationFrame(() => requestAnimationFrame(syncToRestoredScroll));
+  };
+
   measure();
   targetProgress = readScrollState();
   currentProgress = targetProgress;
@@ -144,4 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('pageshow', scheduleRestoredScrollSync);
+  window.addEventListener('load', scheduleRestoredScrollSync, { once: true });
+  scheduleRestoredScrollSync();
 });

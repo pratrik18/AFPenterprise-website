@@ -35,7 +35,8 @@ a promo služieb. Stránka je v slovenčine a angličtine.
 │   ├── reviews.py         # čítanie a ukladanie recenzií
 │   └── work_projects.py   # projekty z priečinkov s fotkami
 ├── scripts/
-│   └── build_images.py    # vytvorenie menších verzií fotiek
+│   ├── build_images.py    # vytvorenie menších verzií fotiek
+│   └── build_mobile_model.py  # ľahký 3D fotoaparát pre telefóny
 ├── data/
 │   ├── image_variants.json  # zoznam menších verzií (generovaný)
 │   └── work_projects.json   # zoznam projektov (generovaný)
@@ -110,6 +111,8 @@ výmene alebo zmazaní fotky a výsledok commitnite.
 
 - **Nová externá služba** (skript, písmo, video): pridajte jej adresu do CSP v
   `security.py`, inak ju prehliadač zablokuje.
+- **3D fotoaparát:** po výmene `camera.glb` spustite
+  `python scripts/build_mobile_model.py`, telefóny používajú ľahkú kópiu.
 - **Cache:** CSS a JS si prehliadač pamätá 1 hodinu, fotky, videá a 3D modely
   7 dní. Keď treba výmenu ukázať hneď, dajte súboru nový názov.
 - **Recenzie** sa zobrazia až po nastavení `approved` na `true` v Supabase.

@@ -12,12 +12,14 @@
 >
   <span class="scroll-car-cursor__track" data-scroll-car-track aria-hidden="true"></span>
   <div class="scroll-car-cursor__thumb" data-scroll-car-thumb>
-    <canvas
-      class="scroll-car-cursor__canvas"
-      data-scroll-car-canvas
-      data-model-src="{{ url_for('static', filename='3D_models/porsche_911.glb') }}"
-      aria-hidden="true"
-    ></canvas>
+    <img
+      class="scroll-car-cursor__car"
+      src="{{ url_for('static', filename='images/scroll-car.webp') }}"
+      alt=""
+      width="192"
+      height="336"
+      draggable="false"
+    >
   </div>
 </aside>
 <script type="module" src="{{ url_for('static', filename='js/scroll-car-cursor.js') }}"></script>

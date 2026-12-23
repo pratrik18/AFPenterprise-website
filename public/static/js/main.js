@@ -17,7 +17,8 @@ import './effects/molten-metal.js';
 const refreshRestoredScrollEffects = () => {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     window.dispatchEvent(new Event('scroll'));
-    window.ScrollTrigger?.refresh();
+    // true = wait until the visitor stops scrolling.
+    window.ScrollTrigger?.refresh(true);
   }));
 };
 

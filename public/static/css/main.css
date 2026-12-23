@@ -134,6 +134,15 @@ body::after {
 }
 
 
+/* Blending these layers with the whole page on every frame slows phones down. */
+@media (pointer: coarse) {
+  body::before,
+  body::after {
+    display: none;
+  }
+}
+
+
 @keyframes grain-shift {
 
   0% {

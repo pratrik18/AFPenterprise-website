@@ -33,7 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const modelUrl = canvas.dataset.modelSrc;
+  const modelUrl = window.matchMedia('(pointer: coarse)').matches
+    ? canvas.dataset.modelMobileSrc
+    : canvas.dataset.modelSrc;
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,6 +76,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderer?.dispose();
     section.remove();
     messageSection?.remove();
+  };
+
+  // Removing the section shortens the page by several screens. Do it only
+  // while the whole section is still below the visitor; otherwise keep its
+  // space, so the page never jumps.
+  const handleLoadFailure = () => {
+    if (section.getBoundingClientRect().top > window.innerHeight) {
+      removeCameraExperience();
+      return;
+    }
+    loadingMessage.hidden = true;
+    canvas.style.visibility = 'hidden';
   };
 
   const getRotationDistance = () => prefersReducedMotion.matches
@@ -428,14 +442,16 @@ document.addEventListener('DOMContentLoaded', () => {
           render(true);
         },
         updateLoadingProgress,
-        removeCameraExperience
+        handleLoadFailure
       );
     } catch (error) {
-      removeCameraExperience();
+      handleLoadFailure();
     }
   };
 
-  canvas.addEventListener('webglcontextlost', removeCameraExperience, { once: true });
+  // Phones may take the graphics memory away. three.js sets itself up again
+  // once it is returned; then only the picture has to be redrawn.
+  canvas.addEventListener('webglcontextrestored', () => requestAnimationFrame(() => render()));
   observeCameraVisibility();
   window.addEventListener('scroll', updateMessageOcclusion, { passive: true });
   window.addEventListener('resize', updateMessageOcclusion, { passive: true });
@@ -453,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncSectionHeight();
     resizeRenderer();
     if (ScrollTrigger && (cameraTrigger || messageTrigger)) {
-      ScrollTrigger.refresh();
+      ScrollTrigger.refresh(true);
     }
   });
 });

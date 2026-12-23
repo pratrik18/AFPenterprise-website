@@ -47,6 +47,21 @@ body {
   width: 100%;
 }
 
+/* Safari on iPhone shakes the whole page while its toolbar shrinks or grows if
+   html or body clips its content and something inside is position: sticky.
+   Nothing may be wider than the screen instead. */
+@media (pointer: coarse) {
+  html,
+  body {
+    overflow-x: visible;
+  }
+
+  html {
+    scroll-behavior: auto;
+    overflow-anchor: none;
+  }
+}
+
 body {
   font-family: var(--font-body);
   font-size: 16px;

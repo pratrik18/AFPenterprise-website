@@ -111,7 +111,9 @@ footer a { text-decoration: none; }
 .success .success__exit { color: var(--color-text); }
 
 @media (max-width: 640px) {
-  html, body { width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+  html, body { width: 100%; min-height: 100%; }
+  /* Clipping here makes Safari on iPhone shake the page, see main.css. */
+  @media (pointer: coarse) { html, body { overflow-x: visible; } }
   .step-title, .details-title { margin-top: 26px; font-size: 26px; }
   .chooser { display: grid; width: 100%; max-width: none; min-height: 100vh; min-height: calc(100 * var(--svh)); grid-template-rows: 66px auto; overflow: visible; padding: 0; }
   .topbar { padding-inline: 16px; }
@@ -127,7 +129,7 @@ footer a { text-decoration: none; }
   .step { padding: 26px 0 30px; }
   .step--details { padding: 20px; }
   .step legend { padding-bottom: 16px; font-size: 26px; }
-  .choices { grid-template-columns: repeat(2, minmax(0, 170px)); gap: 12px; }
+  .choices { grid-template-columns: repeat(2, minmax(0, 170px)); gap: 12px; margin-inline: -12px; padding-inline: 12px; }
   .choice { min-height: 0; padding: 15px 13px; border-radius: 12px; }
   .choice__title { margin: 12px 0 7px; font-size: 20px; }
   .service small { font-size: 12px; }

@@ -217,6 +217,34 @@
   top: 84px;
 }
 
+/* Phones: the browser slides the photos together with the scroll position, so
+   they stay exactly under the finger. Turned on by portfolio-scroll.js. */
+@supports (animation-timeline: scroll()) {
+  .portfolio-scroll-stage--native {
+    view-timeline: --portfolio-gallery block;
+  }
+
+  .portfolio-scroll-stage--native .accordion-gallery {
+    animation: portfolio-gallery-slide 1ms linear both;
+    animation-timeline: --portfolio-gallery;
+    animation-range: exit-crossing 0px exit-crossing var(--portfolio-gallery-distance);
+  }
+
+  .portfolio-scroll-stage--native .accordion-gallery__panel {
+    will-change: auto;
+  }
+}
+
+@keyframes portfolio-gallery-slide {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-1 * var(--portfolio-gallery-distance)), 0, 0); }
+}
+
+.portfolio-gallery-heading--revealed .section__index,
+.portfolio-gallery-heading--revealed .portfolio-gallery-title__reveal {
+  transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .portfolio-scroll-stage {
     --portfolio-gallery-content-height: max(440px, min(calc(82 * var(--svh)), 780px));

@@ -479,9 +479,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .magic-bento-form-card {
     will-change: auto;
+    transform-style: flat;
   }
 }
 

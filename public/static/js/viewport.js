@@ -28,6 +28,14 @@ export const getViewportHeight = (unit = 'svh') => {
   return heights.get(unit);
 };
 
+// True when the browser can move elements along with a touch scroll by itself
+// (CSS scroll-driven animations). Scripts always run slightly behind the
+// finger, so phones use the CSS version wherever it exists.
+export const usesNativeScrollEffects = () => isTouchDevice() &&
+  CSS.supports('animation-timeline: scroll()') &&
+  CSS.supports('animation-range: exit-crossing 0px exit-crossing 1px') &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const onLayoutResize = (listener) => {
   listeners.add(listener);
   return () => listeners.delete(listener);

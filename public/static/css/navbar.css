@@ -450,6 +450,18 @@ html.home-page .scroll-car-cursor__thumb {
   will-change: transform;
 }
 
+@supports (animation-timeline: scroll()) {
+  html.home-page .scroll-car-cursor--native .scroll-car-cursor__thumb {
+    animation: scroll-car-drive 1ms linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-car-drive {
+  from { transform: translate3d(0, var(--car-start), 0); }
+  to { transform: translate3d(0, var(--car-end), 0); }
+}
+
 html.home-page .scroll-car-cursor__thumb:active {
   cursor: grabbing;
 }

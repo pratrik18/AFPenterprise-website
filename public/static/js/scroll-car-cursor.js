@@ -1,10 +1,11 @@
-import { getViewportHeight } from './viewport.js';
+import { getViewportHeight, onLayoutResize, usesNativeScrollEffects } from './viewport.js';
 
 const scrollbar = document.querySelector('[data-scroll-car-cursor]');
 const track = scrollbar?.querySelector('[data-scroll-car-track]');
 const thumb = scrollbar?.querySelector('[data-scroll-car-thumb]');
 
 if (scrollbar && track && thumb) {
+  const nativeScroll = usesNativeScrollEffects();
   let positionFrame = 0;
   let isDragging = false;
   let activePointerId = null;
@@ -32,7 +33,14 @@ if (scrollbar && track && thumb) {
 
     track.style.top = `${trackInset}px`;
     track.style.height = `${trackHeight}px`;
-    thumb.style.transform = `translate3d(0, ${trackInset + travel * progress}px, 0)`;
+    if (nativeScroll) {
+      // The browser moves the car itself, see navbar.css.
+      scrollbar.style.setProperty('--car-start', `${trackInset}px`);
+      scrollbar.style.setProperty('--car-end', `${trackInset + travel}px`);
+      scrollbar.classList.add('scroll-car-cursor--native');
+    } else {
+      thumb.style.transform = `translate3d(0, ${trackInset + travel * progress}px, 0)`;
+    }
     scrollbar.classList.toggle('is-scrollable', scrollRange > 0);
     scrollbar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
     scrollbar.setAttribute('aria-valuetext', `${Math.round(progress * 100)}%`);
@@ -124,8 +132,9 @@ if (scrollbar && track && thumb) {
   window.addEventListener('pointerup', stopDragging, { passive: true });
   window.addEventListener('pointercancel', stopDragging, { passive: true });
   scrollbar.addEventListener('keydown', onKeyDown);
-  window.addEventListener('scroll', schedulePositionUpdate, { passive: true });
-  window.addEventListener('resize', schedulePositionUpdate, { passive: true });
+  // With the native version only the value for screen readers needs updating.
+  window.addEventListener(nativeScroll ? 'scrollend' : 'scroll', schedulePositionUpdate, { passive: true });
+  onLayoutResize(schedulePositionUpdate);
   window.addEventListener('pageshow', schedulePositionUpdate, { passive: true });
   schedulePositionUpdate();
 }

@@ -1,3 +1,5 @@
+import { isTouchDevice, onLayoutResize, usesNativeScrollEffects } from './viewport.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   const stage = document.querySelector('#portfolioScrollStage');
   const viewport = stage?.querySelector('[data-gallery-viewport]');
@@ -14,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isDesktop = window.matchMedia('(min-width: 761px)').matches;
   const animateTitleOnScroll = isDesktop &&
     Boolean(gsap && ScrollTrigger && !prefersReducedMotion.matches);
+  const nativeScroll = usesNativeScrollEffects();
   const animateTitleWithPageScroll = !isDesktop && !prefersReducedMotion.matches;
   let activeIndex = -1;
   let scrollTriggerInstance = null;
@@ -40,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '--portfolio-gallery-scroll-distance',
         `${galleryDistance + getStickyOffset()}px`
       );
+      stage.style.setProperty('--portfolio-gallery-distance', `${galleryDistance}px`);
     }
     return galleryDistance;
   };
@@ -123,8 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
     updateGalleryState(galleryDistance > 0 ? viewport.scrollLeft / galleryDistance : 0);
   }, { passive: true });
 
-  window.addEventListener('resize', () => {
+  onLayoutResize(() => {
     syncGalleryDistance();
+    if (nativeScroll) return;
     if (!scrollTriggerInstance) {
       updateGalleryState(galleryDistance > 0 ? viewport.scrollLeft / galleryDistance : 0);
     }
@@ -132,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   panels.forEach((panel, index) => {
     panel.addEventListener('focus', () => {
-      if (!scrollTriggerInstance) return;
+      if (!scrollTriggerInstance || !panel.matches(':focus-visible')) return;
 
       const progress = panels.length > 1 ? index / (panels.length - 1) : 0;
       const targetScroll = scrollTriggerInstance.start +
@@ -158,10 +163,30 @@ document.addEventListener('DOMContentLoaded', () => {
     titleReveal.style.setProperty('--gallery-title-reveal', '0%');
   }
 
-  if (animateTitleWithPageScroll) {
+  if (animateTitleWithPageScroll && isTouchDevice() && 'IntersectionObserver' in window) {
+    // One transition instead of a recalculation on every scroll of the page.
+    const titleObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      titleReveal?.classList.add('portfolio-gallery-heading--revealed');
+      titleReveal?.style.setProperty('--gallery-title-reveal', '100%');
+      titleObserver.disconnect();
+    }, { rootMargin: '0px 0px -25% 0px' });
+    titleObserver.observe(stage);
+  } else if (animateTitleWithPageScroll) {
     window.addEventListener('scroll', updatePageScrollTitle, { passive: true });
     window.addEventListener('resize', updatePageScrollTitle, { passive: true });
     updatePageScrollTitle();
+  }
+
+  if (nativeScroll) {
+    // The browser moves the photos itself, see portfolio.css.
+    stage.classList.add('portfolio-scroll-stage--driven', 'portfolio-scroll-stage--native');
+    syncGalleryDistance();
+    scrollTriggerInstance = {
+      get start() { return stage.getBoundingClientRect().top + window.scrollY; },
+      get end() { return this.start + galleryDistance; }
+    };
+    return;
   }
 
   updateGalleryState(0);

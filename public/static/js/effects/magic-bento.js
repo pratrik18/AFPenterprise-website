@@ -243,9 +243,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Touch devices keep particles active until the user taps outside the card.
     if (!hasFinePointer) {
-      card.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
-
+      // A click means a real tap; pointerdown would also fire whenever the
+      // visitor touches the form just to scroll.
+      card.addEventListener('click', () => {
         hover = true;
         card.style.setProperty('--glow-intensity', '0');
         animateParticles();

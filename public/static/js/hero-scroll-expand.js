@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let stageHeight = 0;
   let currentProgress = 0;
+  let heroNearby = true;
   let sloganTimeline = null;
 
   const setupSloganAnimation = () => {
@@ -156,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const onScroll = () => {
+    if (!heroNearby) return;
     const progress = readScrollState();
     if (Math.abs(progress - currentProgress) < 0.0001) return;
 
@@ -186,6 +188,14 @@ document.addEventListener('DOMContentLoaded', () => {
   currentProgress = readScrollState();
   applyProgress(currentProgress);
 
+  if ('IntersectionObserver' in window) {
+    // Do nothing while the visitor scrolls through the rest of the page.
+    new IntersectionObserver(([entry]) => {
+      heroNearby = true;
+      onScroll();
+      heroNearby = entry.isIntersecting;
+    }, { rootMargin: '50% 0px' }).observe(hero);
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
   onLayoutResize(onResize);
   window.addEventListener('pageshow', scheduleRestoredScrollSync);

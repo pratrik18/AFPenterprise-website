@@ -70,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.removeEventListener('scroll', updateFromPageScroll);
     window.removeEventListener('resize', updateFromPageScroll);
     window.removeEventListener('scroll', updateMessageOcclusion);
-    window.removeEventListener('resize', updateMessageOcclusion);
     stopLayoutResize?.();
     if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
     renderer?.dispose();
@@ -114,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const updateMessageOcclusion = () => {
-    if (!messageViewport) return;
+    if (!messageViewport || !cameraVisible) return;
 
     const bounds = messageViewport.getBoundingClientRect();
     const cameraBounds = viewport.getBoundingClientRect();
@@ -132,7 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     cameraObserver = new IntersectionObserver((entries) => {
       cameraVisible = entries.some((entry) => entry.isIntersecting);
-      if (cameraVisible) render();
+      if (!cameraVisible) return;
+      updateMessageOcclusion();
+      render();
     });
 
     cameraObserver.observe(viewport);
@@ -454,7 +455,6 @@ document.addEventListener('DOMContentLoaded', () => {
   canvas.addEventListener('webglcontextrestored', () => requestAnimationFrame(() => render()));
   observeCameraVisibility();
   window.addEventListener('scroll', updateMessageOcclusion, { passive: true });
-  window.addEventListener('resize', updateMessageOcclusion, { passive: true });
   updateMessageOcclusion();
   setupScrollAnimation();
   setupMessageAnimation();
@@ -468,5 +468,6 @@ document.addEventListener('DOMContentLoaded', () => {
   stopLayoutResize = onLayoutResize(() => {
     syncSectionHeight();
     resizeRenderer();
+    updateMessageOcclusion();
   });
 });

@@ -1,4 +1,4 @@
-import { onLayoutResize } from './viewport.js';
+import { isTouchDevice, onLayoutResize } from './viewport.js';
 import './navbar.js';
 import './contact.js';
 import './portfolio.js';
@@ -12,18 +12,50 @@ import './effects/magic-bento.js';
 import './effects/specular-button.js';
 import './effects/molten-metal.js';
 
-// Recalculate scroll-linked animations after the browser restores a saved
-// position on refresh/back navigation and after fonts have settled layout.
+// ScrollTrigger recalculates its positions by moving the page to the top and
+// back. Done during a touch, that makes the page jump, so the automatic runs
+// (window resize, return to the tab) are off and this function decides.
+window.ScrollTrigger?.config({ autoRefreshEvents: 'DOMContentLoaded' });
+
+let refreshedHeight = 0;
+let touching = false;
+window.ScrollTrigger?.addEventListener('refresh', () => {
+  refreshedHeight = document.documentElement.scrollHeight;
+});
+
+const refreshScrollEffects = () => {
+  const { ScrollTrigger } = window;
+  if (!ScrollTrigger) return;
+
+  if (isTouchDevice()) {
+    if (document.documentElement.scrollHeight === refreshedHeight) return;
+    if (touching || ScrollTrigger.isScrolling()) {
+      window.setTimeout(refreshScrollEffects, 400);
+      return;
+    }
+  }
+  ScrollTrigger.refresh();
+};
+
+['touchstart', 'touchend', 'touchcancel'].forEach((type) => {
+  window.addEventListener(type, (event) => {
+    touching = event.touches.length > 0;
+  }, { passive: true });
+});
+
+// Browsers restore a saved position on refresh/back navigation, and fonts and
+// images settle the layout only after the scripts have started.
 const refreshRestoredScrollEffects = () => {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     window.dispatchEvent(new Event('scroll'));
-    // true = wait until the visitor stops scrolling.
-    window.ScrollTrigger?.refresh(true);
+    refreshScrollEffects();
   }));
 };
 
+window.addEventListener('load', refreshRestoredScrollEffects);
 window.addEventListener('pageshow', refreshRestoredScrollEffects);
 document.fonts?.ready.then(refreshRestoredScrollEffects);
+onLayoutResize(refreshRestoredScrollEffects);
 
 
 // Reviews carousel loops endlessly. Desktop shows three cards; mobile is swipeable.

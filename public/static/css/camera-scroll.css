@@ -3,12 +3,12 @@
 ============================================================ */
 
 .camera-scroll-section {
-  --camera-scroll-distance: 320svh;
+  --camera-scroll-distance: calc(320 * var(--svh));
 
   position: relative;
   z-index: 1;
   width: 100%;
-  height: calc(100svh + var(--camera-scroll-distance));
+  height: calc(100 * var(--svh) + var(--camera-scroll-distance));
   background: var(--bg);
 }
 
@@ -19,7 +19,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100svh;
+  height: calc(100 * var(--svh));
   overflow: hidden;
   background: var(--bg);
 }
@@ -110,12 +110,12 @@
 .camera-message-section {
   --camera-lens-color: #080808;
   --camera-message-final-color: var(--bg);
-  --camera-message-distance: 135svh;
+  --camera-message-distance: calc(135 * var(--svh));
 
   position: relative;
   z-index: 2;
-  margin-top: -235svh;
-  height: calc(100svh + var(--camera-message-distance));
+  margin-top: calc(-235 * var(--svh));
+  height: calc(100 * var(--svh) + var(--camera-message-distance));
   background: transparent;
 }
 
@@ -126,7 +126,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: 100svh;
+  height: calc(100 * var(--svh));
   overflow: hidden;
   background: transparent;
 }
@@ -196,13 +196,13 @@
 @media (prefers-reduced-motion: reduce) {
   .camera-scroll-section {
     --camera-scroll-distance: 0px;
-    height: 100svh;
+    height: calc(100 * var(--svh));
   }
 
   .camera-message-section {
     --camera-message-distance: 0px;
     margin-top: 0;
-    height: 100svh;
+    height: calc(100 * var(--svh));
   }
 
   .camera-scroll__loading {

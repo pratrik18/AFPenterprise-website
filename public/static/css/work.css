@@ -187,7 +187,7 @@ html.work-listing-page body::-webkit-scrollbar {
 .work-project-hero {
   position: relative;
   display: flex;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh));
   align-items: flex-start;
   overflow: hidden;
   isolation: isolate;
@@ -349,7 +349,7 @@ html.work-listing-page body::-webkit-scrollbar {
   }
 
   .work-project-hero {
-    min-height: 100svh;
+    min-height: calc(100 * var(--svh));
   }
 
   .work-project-hero__title {

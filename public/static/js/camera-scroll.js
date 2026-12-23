@@ -468,8 +468,5 @@ document.addEventListener('DOMContentLoaded', () => {
   stopLayoutResize = onLayoutResize(() => {
     syncSectionHeight();
     resizeRenderer();
-    if (ScrollTrigger && (cameraTrigger || messageTrigger)) {
-      ScrollTrigger.refresh(true);
-    }
   });
 });

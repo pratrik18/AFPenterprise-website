@@ -120,7 +120,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const applyProgress = (progress) => {
     const expanded = smoothstep(0, 1, progress);
     const backgroundProgress = smoothstep(0.35, 0.68, progress);
-    stage.style.backgroundColor = mixRgb(introBackground, pageBackground, backgroundProgress);
+    const background = mixRgb(introBackground, pageBackground, backgroundProgress);
+    stage.style.backgroundColor = background;
+    // Visible under the stage while the mobile address bar is hidden.
+    hero.style.backgroundColor = background;
     const startWidth = mobileLayout.matches ? 84 : 42;
     const startHeight = mobileLayout.matches ? 60 : 58;
     const width = startWidth + (100 - startWidth) * expanded;

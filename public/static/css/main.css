@@ -3,6 +3,9 @@
 ============================================================ */
 
 :root {
+  /* 1% of the screen height. viewport.js freezes it on touch devices, where
+     some browsers change svh whenever the address bar moves. */
+  --svh: 1svh;
   --bg: #121316;
   --ink: #121316;
   --ink-dim: #5B5F66;

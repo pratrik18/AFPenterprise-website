@@ -1,5 +1,8 @@
 /* Simplified service chooser — AFP Studio */
 :root {
+  /* 1% of the screen height. viewport.js freezes it on touch devices, where
+     some browsers change svh whenever the address bar moves. */
+  --svh: 1svh;
   color-scheme: dark;
   --color-background: #111114;
   --color-panel: #1b1b20;
@@ -110,10 +113,10 @@ footer a { text-decoration: none; }
 @media (max-width: 640px) {
   html, body { width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
   .step-title, .details-title { margin-top: 26px; font-size: 26px; }
-  .chooser { display: grid; width: 100%; max-width: none; min-height: 100vh; min-height: 100svh; grid-template-rows: 66px auto; overflow: visible; padding: 0; }
+  .chooser { display: grid; width: 100%; max-width: none; min-height: 100vh; min-height: calc(100 * var(--svh)); grid-template-rows: 66px auto; overflow: visible; padding: 0; }
   .topbar { padding-inline: 16px; }
   .flow { display: block; width: 100%; height: auto; min-width: 0; min-height: 0; overflow: visible; padding: 0 16px; }
-  .wizard-panel:not([hidden]) { display: flex; width: 100%; height: auto; min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); flex-direction: column; justify-content: center; overflow: visible; }
+  .wizard-panel:not([hidden]) { display: flex; width: 100%; height: auto; min-height: calc(100vh - 66px); min-height: calc(100 * var(--svh) - 66px); flex-direction: column; justify-content: center; overflow: visible; }
   .wizard-panel .wizard-nav { margin-top: auto; }
   .chooser > footer { display: none; }
   .topbar { height: 66px; }
@@ -168,7 +171,7 @@ footer a { text-decoration: none; }
     width: 100%;
     max-width: none;
     height: 100vh;
-    height: 100svh;
+    height: calc(100 * var(--svh));
     grid-template-rows: 86px minmax(0, 1fr) auto;
     overflow: hidden;
   }

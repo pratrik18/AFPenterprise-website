@@ -2,11 +2,14 @@
 //
 // Mobile browsers hide and show the address bar while the page scrolls. Every
 // time, window.innerHeight changes and a resize event fires. Layout derived
-// from them would move the page under the visitor's finger, so on touch
-// devices heights come from fixed CSS units and only a change of width (such
-// as rotating the phone) counts as a resize.
+// from them would move the page under the visitor's finger. Some browsers
+// (Chrome on iPhone, browsers inside apps) even change the svh and lvh units.
+// On touch devices the height is therefore measured once, shared with the
+// stylesheets as --svh, and measured again only when the width changes, such
+// as after rotating the phone.
 
-const touchDevice = window.matchMedia('(pointer: coarse)');
+export const isTouchDevice = () => window.matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
 const heights = new Map();
 const listeners = new Set();
 let lastWidth = window.innerWidth;
@@ -30,10 +33,19 @@ export const onLayoutResize = (listener) => {
   return () => listeners.delete(listener);
 };
 
+const freezeStylesheetHeight = () => {
+  const rootStyle = document.documentElement.style;
+  if (isTouchDevice()) rootStyle.setProperty('--svh', `${getViewportHeight('svh') / 100}px`);
+  else rootStyle.removeProperty('--svh');
+};
+
+freezeStylesheetHeight();
+
 window.addEventListener('resize', () => {
-  if (touchDevice.matches && window.innerWidth === lastWidth) return;
+  if (isTouchDevice() && window.innerWidth === lastWidth) return;
 
   lastWidth = window.innerWidth;
   heights.clear();
+  freezeStylesheetHeight();
   listeners.forEach((listener) => listener());
 }, { passive: true });

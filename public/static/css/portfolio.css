@@ -219,7 +219,7 @@
 
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(440px, min(82svh, 780px));
+    --portfolio-gallery-content-height: max(440px, min(calc(82 * var(--svh)), 780px));
   }
 
   .portfolio-scroll-stage__content {
@@ -239,7 +239,7 @@
 
 @media (max-width: 960px) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(440px, calc(100svh - 132px));
+    --portfolio-gallery-content-height: max(440px, calc(100 * var(--svh) - 132px));
   }
 
   .portfolio-scroll-stage__content {
@@ -251,7 +251,7 @@
   }
 
   .portfolio-gallery-viewport {
-    height: clamp(300px, 50svh, 420px);
+    height: clamp(300px, calc(50 * var(--svh)), 420px);
   }
 }
 
@@ -261,7 +261,7 @@
   }
 
   .portfolio-gallery-viewport {
-    height: clamp(260px, 44svh, 360px);
+    height: clamp(260px, calc(44 * var(--svh)), 360px);
     scroll-snap-type: x mandatory;
   }
 
@@ -274,7 +274,7 @@
 
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(360px, min(78svh, 640px));
+    --portfolio-gallery-content-height: max(360px, min(calc(78 * var(--svh)), 640px));
   }
 
   .portfolio-scroll-stage__content {
@@ -286,13 +286,13 @@
   }
 
   .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
-    height: clamp(230px, 40svh, 320px);
+    height: clamp(230px, calc(40 * var(--svh)), 320px);
   }
 }
 
 @media (max-width: 420px) and (prefers-reduced-motion: no-preference) {
   .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(300px, min(78svh, calc(100svh - 70px)));
+    --portfolio-gallery-content-height: max(300px, min(calc(78 * var(--svh)), calc(100 * var(--svh) - 70px)));
   }
 
   .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
@@ -300,14 +300,14 @@
   }
 
   .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
-    height: clamp(180px, 34svh, 230px);
+    height: clamp(180px, calc(34 * var(--svh)), 230px);
     min-height: 180px;
   }
 }
 
 @media (max-width: 420px) {
   .portfolio-gallery-viewport {
-    height: 40svh;
+    height: calc(40 * var(--svh));
     min-height: 240px;
   }
 

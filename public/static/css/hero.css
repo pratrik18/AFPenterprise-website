@@ -160,7 +160,7 @@
   right: 0;
   bottom: max(20px, env(safe-area-inset-bottom));
   /* Keep the hint above a visible mobile address bar. */
-  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 100lvh - 100svh);
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 100lvh - calc(100 * var(--svh)));
   left: 0;
   z-index: 3;
   display: block;

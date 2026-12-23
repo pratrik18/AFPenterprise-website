@@ -146,12 +146,35 @@
   }
 }
 
-.review-card:hover {
-  transform: translate(-3px, -3px);
+/* With a mouse the card under the pointer is highlighted. */
+@media (hover: hover) and (pointer: fine) and (min-width: 701px) {
+  .review-card:hover {
+    transform: translate(-3px, -3px);
 
-  box-shadow:
-    0 0 24px rgba(233, 180, 76, 0.08),
-    0 12px 30px rgba(0, 0, 0, 0.18);
+    box-shadow:
+      0 0 24px rgba(233, 180, 76, 0.08),
+      0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .review-card:hover :is(.review-card__stars, .review-card__author, .review-card__role) {
+    color: var(--accent);
+  }
+}
+
+/* On phones it is the review currently shown (set in main.js); tapping has no
+   effect. */
+@media (max-width: 700px) {
+  .review-card--active {
+    transform: translateY(-3px);
+
+    box-shadow:
+      0 0 24px rgba(233, 180, 76, 0.08),
+      0 12px 30px rgba(0, 0, 0, 0.18);
+  }
+
+  .review-card--active :is(.review-card__stars, .review-card__author, .review-card__role) {
+    color: var(--accent);
+  }
 }
 
 .review-card__stars {
@@ -181,12 +204,6 @@
   font-size: 13px;
   color: var(--text-dim);
   transition: color 0.25s ease;
-}
-
-.review-card:is(:hover, :active, :focus-within) .review-card__stars,
-.review-card:is(:hover, :active, :focus-within) .review-card__author,
-.review-card:is(:hover, :active, :focus-within) .review-card__role {
-  color: var(--accent);
 }
 
 @media (max-width: 700px) {

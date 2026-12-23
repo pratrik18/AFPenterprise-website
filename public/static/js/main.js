@@ -7,6 +7,7 @@ import './camera-scroll.js';
 import './hero-scroll-expand.js';
 import './project-scroll.js';
 import './holo-choices.js';
+import './reveal.js';
 
 import './effects/magic-bento.js';
 import './effects/specular-button.js';
@@ -70,10 +71,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const previousButton = document.querySelector('[data-reviews-prev]');
   const nextButton = document.querySelector('[data-reviews-next]');
 
-  if (!track || !previousButton || !nextButton) return;
+  if (!track) return;
 
   const originals = Array.from(track.querySelectorAll('.review-card'));
-  if (originals.length <= 3) return;
+  originals.forEach((card, index) => {
+    card.dataset.review = String(index);
+  });
+
+  // Highlight the review crossing the middle of the carousel, or of the screen
+  // when a few reviews are only stacked. Its loop copies change with it, so the
+  // highlight does not blink when the loop returns to the start.
+  let activeReview = '0';
+  let activeObserver = null;
+
+  const showActiveReview = () => {
+    track.querySelectorAll('.review-card').forEach((card) => {
+      card.classList.toggle('review-card--active', card.dataset.review === activeReview);
+    });
+  };
+
+  const observeActiveReview = (options) => {
+    showActiveReview();
+    if (!('IntersectionObserver' in window)) return;
+
+    activeObserver?.disconnect();
+    activeObserver = new IntersectionObserver((entries) => {
+      const shown = entries.find((entry) => entry.isIntersecting);
+      if (!shown || shown.target.dataset.review === activeReview) return;
+      activeReview = shown.target.dataset.review;
+      showActiveReview();
+    }, options);
+    track.querySelectorAll('.review-card').forEach((card) => activeObserver.observe(card));
+  };
+
+  if (!previousButton || !nextButton || originals.length <= 3) {
+    observeActiveReview({ rootMargin: '-49% 0px -49% 0px' });
+    return;
+  }
 
   let loopStep = 0;
   let loopLength = 0;
@@ -136,6 +170,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     loopLength = cardScrollPosition(trailingClones[0]) - cardScrollPosition(originals[0]);
     jumpWithoutAnimation(cardScrollPosition(originals[0]));
+    activeReview = '0';
+    observeActiveReview({ root: track, rootMargin: '0px -49% 0px -49%' });
   };
 
   const normalizeLoopPosition = () => {

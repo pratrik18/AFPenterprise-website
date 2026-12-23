@@ -44,10 +44,10 @@
         {% else %}
         <img
           {{ img_attrs(project.thumbnail) }}
-          sizes="(min-width: 1500px) 520px, 35vw"
+          sizes="(max-width: 760px) 60vw, (min-width: 1500px) 520px, 35vw"
           alt="{{ project.title }}"
           decoding="async"
-          {% if loop.index <= 3 %}loading="eager"{% else %}loading="lazy"{% endif %}
+          {% if loop.index <= 4 %}loading="eager"{% else %}loading="lazy"{% endif %}
           {% if loop.first %}fetchpriority="high"{% endif %}
         >
         {% endif %}

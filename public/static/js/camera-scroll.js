@@ -1,3 +1,5 @@
+import { getViewportHeight, onLayoutResize } from './viewport.js';
+
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('[data-camera-section]');
   const viewport = section?.querySelector('[data-camera-viewport]');
@@ -45,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let cameraTrigger;
   let messageTrigger;
   let cameraObserver;
-  let resizeHandler;
+  let stopLayoutResize;
   let visibilityHandler;
   let isLoading = false;
   let cameraVisible = !('IntersectionObserver' in window);
@@ -67,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.removeEventListener('resize', updateFromPageScroll);
     window.removeEventListener('scroll', updateMessageOcclusion);
     window.removeEventListener('resize', updateMessageOcclusion);
-    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+    stopLayoutResize?.();
     if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
     renderer?.dispose();
     section.remove();
@@ -76,11 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const getRotationDistance = () => prefersReducedMotion.matches
     ? 0
-    : Math.round(window.innerHeight * 2.2);
+    : Math.round(getViewportHeight() * 2.2);
 
   const getSectionDistance = () => prefersReducedMotion.matches
     ? 0
-    : getRotationDistance() + Math.round(window.innerHeight * postRotationHold);
+    : getRotationDistance() + Math.round(getViewportHeight() * postRotationHold);
 
   const syncSectionHeight = () => {
     section.style.setProperty('--camera-scroll-distance', `${getSectionDistance()}px`);
@@ -268,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTrigger: {
         trigger: messageSection,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * postRotationHold)}`,
+        end: () => `+=${Math.round(getViewportHeight() * postRotationHold)}`,
         scrub: scrollScrub,
         invalidateOnRefresh: true
       }
@@ -447,12 +449,11 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(loadCamera, 0);
   }
 
-  resizeHandler = () => {
+  stopLayoutResize = onLayoutResize(() => {
     syncSectionHeight();
     resizeRenderer();
     if (ScrollTrigger && (cameraTrigger || messageTrigger)) {
       ScrollTrigger.refresh();
     }
-  };
-  window.addEventListener('resize', resizeHandler, { passive: true });
+  });
 });

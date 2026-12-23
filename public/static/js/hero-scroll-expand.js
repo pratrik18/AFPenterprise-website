@@ -1,3 +1,5 @@
+import { getViewportHeight, onLayoutResize } from './viewport.js';
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 const smoothstep = (start, end, value) => {
@@ -101,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
   hero.classList.add('hero--scroll-expand');
 
   const measure = () => {
-    stageHeight = Math.max(window.innerHeight, 1);
+    stageHeight = Math.max(getViewportHeight('lvh'), 1);
     hero.style.setProperty('--hero-stage-height', `${stageHeight}px`);
     hero.style.setProperty(
       '--hero-track-height',
@@ -111,11 +113,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const readScrollState = () => {
     const heroBounds = hero.getBoundingClientRect();
-    const shouldPin = heroBounds.top <= 0 && heroBounds.bottom >= stageHeight;
-    const hasPassedEnd = heroBounds.top <= 0 && heroBounds.bottom < stageHeight;
-    hero.classList.toggle('hero--stage-fixed', shouldPin);
-    hero.classList.toggle('hero--stage-released', hasPassedEnd);
-
     const scrollSpan = stageHeight * scrollDistance;
     return clamp(-heroBounds.top / scrollSpan, 0, 1 + holdDistance);
   };
@@ -187,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   applyProgress(currentProgress);
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onResize, { passive: true });
+  onLayoutResize(onResize);
   window.addEventListener('pageshow', scheduleRestoredScrollSync);
   window.addEventListener('load', scheduleRestoredScrollSync, { once: true });
   scheduleRestoredScrollSync();

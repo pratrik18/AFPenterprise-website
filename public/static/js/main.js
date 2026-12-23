@@ -1,3 +1,4 @@
+import { onLayoutResize } from './viewport.js';
 import './navbar.js';
 import './contact.js';
 import './portfolio.js';
@@ -146,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
   previousButton.addEventListener('click', () => scrollByOneReview(-1));
   nextButton.addEventListener('click', () => scrollByOneReview(1));
   track.addEventListener('scroll', scheduleNormalization, { passive: true });
-  window.addEventListener('resize', () => {
+  onLayoutResize(() => {
     window.clearTimeout(normalizationTimer);
     window.clearTimeout(moveWatchdog);
     queuedMoves = 0;

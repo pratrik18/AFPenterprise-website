@@ -112,24 +112,14 @@
 }
 
 .hero--scroll-expand .hero__stage {
-  position: relative;
+  /* Pinned by the browser itself, so it cannot lag behind touch scrolling. */
+  position: sticky;
+  top: 0;
   display: block;
   height: var(--hero-stage-height, 100vh);
   min-height: 0;
   overflow: hidden;
   background: var(--text);
-}
-
-.hero--scroll-expand.hero--stage-fixed .hero__stage {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1;
-  width: 100%;
-}
-
-.hero--scroll-expand.hero--stage-released .hero__stage {
-  position: absolute;
-  inset: auto 0 0;
 }
 
 .hero--scroll-expand .hero__frame {
@@ -169,6 +159,8 @@
   position: absolute;
   right: 0;
   bottom: max(20px, env(safe-area-inset-bottom));
+  /* Keep the hint above a visible mobile address bar. */
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 100lvh - 100svh);
   left: 0;
   z-index: 3;
   display: block;
@@ -215,7 +207,7 @@
   }
 
   .hero--scroll-expand .hero__stage {
-    height: var(--hero-stage-height, 100svh);
+    height: var(--hero-stage-height, 100vh);
   }
 
   .hero--scroll-expand .hero__frame {

@@ -26,18 +26,37 @@ document.addEventListener('DOMContentLoaded', () => {
     // Language switching still works when browser storage is unavailable.
   }
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const menuItems = Array.from(header.querySelectorAll('.site-nav > *'));
+
   const setServicesMenuOpen = (isOpen) => {
-    if (!servicesToggle || !servicesMenu) return;
+    if (!servicesToggle || !servicesMenu || servicesMenu.hidden === !isOpen) return;
+
+    // On phones the submenu pushes the other items away. Let them glide to
+    // their new places instead of jumping there.
+    const glides = mobileMenuQuery.matches && !reducedMotion.matches &&
+      header.classList.contains('site-header--menu-open');
+    const before = glides ? menuItems.map((item) => item.offsetTop) : [];
+
     servicesToggle.setAttribute('aria-expanded', String(isOpen));
     servicesMenu.hidden = !isOpen;
+
+    before.forEach((top, index) => {
+      const distance = top - menuItems[index].offsetTop;
+      if (!distance) return;
+      menuItems[index].animate(
+        [{ translate: `0 ${distance}px` }, { translate: '0 0' }],
+        { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+    });
   };
 
   const setMobileMenuOpen = (isOpen) => {
     if (!menuToggle) return;
+    if (!isOpen) setServicesMenuOpen(false);
     header.classList.toggle('site-header--menu-open', isOpen);
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('site-menu-open', isOpen);
-    if (!isOpen) setServicesMenuOpen(false);
   };
 
   menuToggle?.addEventListener('click', () => {

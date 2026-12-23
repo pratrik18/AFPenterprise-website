@@ -280,8 +280,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: clamp(20px, 4vh, 32px);
+    justify-content: safe center;
+    gap: clamp(8px, 2.3vh, 26px);
     padding: 84px 24px 40px;
     overflow-y: auto;
     background: var(--bg);
@@ -324,7 +324,7 @@
   }
 
   .site-nav__link {
-    font-size: clamp(22px, 6vw, 32px);
+    font-size: clamp(36px, 13vw, 60px);
     padding: 6px 0;
   }
 
@@ -342,26 +342,70 @@
     position: static;
     justify-items: center;
     min-width: 0;
-    gap: 8px;
-    padding: 10px 0 0;
+    gap: 10px;
+    padding: 12px 0 0;
     text-align: center;
   }
 
   .site-nav__submenu a {
-    font-size: 14px;
+    padding: 6px 0;
+    font-size: clamp(22px, 7.6vw, 34px);
+    line-height: 1.25;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .language-switch {
-    gap: 10px;
+    gap: 16px;
     margin: 8px 0 0;
+  }
+
+  .site-nav .language-switch__option,
+  .site-nav .language-switch__separator {
+    font-size: clamp(23px, 7.3vw, 32px);
+  }
+
+  .site-nav .language-switch__option {
+    padding: 10px 4px;
   }
 
   body.site-menu-open {
     overflow: hidden;
   }
+
+  /* Items rise in one after another when the menu or its submenu opens. */
+  .site-header--menu-open .site-nav > *,
+  .site-header--menu-open .site-nav__submenu a {
+    animation: menu-item-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-header--menu-open .site-nav > :nth-child(1) { animation-delay: 60ms; }
+  .site-header--menu-open .site-nav > :nth-child(2) { animation-delay: 120ms; }
+  .site-header--menu-open .site-nav > :nth-child(3) { animation-delay: 180ms; }
+  .site-header--menu-open .site-nav > :nth-child(4) { animation-delay: 240ms; }
+  .site-header--menu-open .site-nav > :nth-child(5) { animation-delay: 300ms; }
+  .site-header--menu-open .site-nav__submenu a:nth-child(1) { animation-delay: 60ms; }
+  .site-header--menu-open .site-nav__submenu a:nth-child(2) { animation-delay: 130ms; }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header--menu-open .site-nav > *,
+  .site-header--menu-open .site-nav__submenu a {
+    animation: none;
+  }
+
   .site-header,
   .site-header__toggle-icon,
   .site-header__toggle-icon::before,

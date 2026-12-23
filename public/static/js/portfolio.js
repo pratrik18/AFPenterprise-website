@@ -44,17 +44,17 @@ document.addEventListener('DOMContentLoaded', () => {
     lastLightboxTrigger = null;
   });
 
-  document.querySelectorAll('.accordion-gallery').forEach((gallery) => {
-    gallery.addEventListener('click', (event) => {
-      const panel = event.target.closest('.accordion-gallery__panel');
-      const image = panel?.querySelector('img');
+  document.querySelectorAll('.photo-pile').forEach((pile) => {
+    pile.addEventListener('click', (event) => {
+      const photo = event.target.closest('.photo__front');
+      const image = photo?.querySelector('img');
 
-      if (!panel || !image || !lightbox || !lightboxImage) return;
+      if (!photo || !image || !lightbox || !lightboxImage) return;
 
-      lastLightboxTrigger = panel;
+      lastLightboxTrigger = photo;
       // Always open the original, not the smaller copy shown in the gallery.
       lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt || panel.getAttribute('aria-label') || '';
+      lightboxImage.alt = image.alt;
       lockBackgroundScroll();
 
       if (typeof lightbox.showModal === 'function') {

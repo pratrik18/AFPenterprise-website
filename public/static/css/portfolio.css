@@ -98,96 +98,163 @@
 
 
 /* ============================================================
-   SCROLL-DRIVEN PORTFOLIO GALLERY
+   CLIPPED PILE OF PHOTOS
+   Without the script: a row of prints to swipe through.
+   portfolio-scroll.js turns it into the pile.
 ============================================================ */
 
-.portfolio-scroll-stage {
+.photo-stage {
+  --photo-size: min(78vw, 420px);
+
   position: relative;
   background: var(--bg);
 }
 
-.portfolio-scroll-stage__content {
+.photo-stage .section__head {
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+.photo-clip {
+  display: none;
+}
+
+.photo-pile {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(18px, 3vh, 30px);
-}
-
-.portfolio-scroll-stage__content .section__head {
-  margin-bottom: 0;
-}
-
-.portfolio-gallery-viewport {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: clamp(320px, 56vh, 500px);
+  gap: 16px;
   overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
+  padding: 8px 24px 28px;
+  scroll-snap-type: x proximity;
   scrollbar-color: var(--accent) transparent;
   scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
 }
 
-.accordion-gallery {
-  --ag-card-width: clamp(360px, 44vw, 760px);
-  --ag-gap: clamp(12px, 1vw, 18px);
-
-  display: flex;
-  align-items: stretch;
+.photo {
   position: relative;
-  gap: var(--ag-gap);
-  width: max-content;
-  height: 100%;
-  will-change: transform;
+  flex: none;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  scroll-snap-align: center;
 }
 
-.accordion-gallery__panel {
-  position: relative;
+/* White border of the print. */
+.photo__front {
   display: block;
-  flex: 0 0 var(--ag-card-width);
-  width: var(--ag-card-width);
+  width: 100%;
   height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  padding: 0;
+  padding: 4.2%;
   border: 0;
-  border-radius: 0;
-  background: #0a0b0d;
+  border-radius: 2px;
+  background: #fbfaf7;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.32);
   cursor: zoom-in;
-  outline: none;
-  transform-origin: center center;
-  will-change: transform;
-  scroll-snap-align: start;
   -webkit-tap-highlight-color: transparent;
 }
 
-.accordion-gallery__panel:focus-visible {
-  box-shadow: 0 0 0 3px var(--accent);
+.photo__front:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.accordion-gallery__frame {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 0;
-}
-
-.accordion-gallery__media {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.accordion-gallery__media img {
-  display: block;
+.photo__front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.photo__front img[data-focus="right"] { object-position: 58% 50%; }
+.photo__front img[data-focus="up"] { object-position: 50% 42%; }
+
+.photo__back {
+  display: none;
+}
+
+.photo-stage--driven {
+  --photo-size: min(82vw, calc(100 * var(--svh) - 340px), 560px);
+  --photo-distance: calc(735 * var(--svh));
+
+  z-index: 3;
+  height: calc(100 * var(--svh) + var(--photo-distance));
+}
+
+.photo-stage--driven .photo-stage__view {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100 * var(--svh));
+  padding-top: 84px;
+  overflow: hidden;
+}
+
+.photo-stage--driven .section__head {
+  margin-bottom: 0;
+}
+
+.photo-stage--driven .photo-stage__table {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  /* Room for the clip above the photos. */
+  padding-top: calc(var(--photo-size) * 0.08);
+}
+
+.photo-stage--driven .photo-pile {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  padding: 0;
+  overflow: visible;
+}
+
+.photo-stage--driven .photo {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.photo-stage--driven .photo__front,
+.photo-stage--driven .photo__back {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Photo paper with the name of the studio printed across it. */
+.photo-stage--driven .photo__back {
+  display: block;
+  border-radius: 2px;
+  background: #f4f1ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='%23d3bb66' font-family='Optima,Candara,Gill Sans,Trebuchet MS,sans-serif' font-size='36' letter-spacing='1' text-anchor='middle'%3E%3Ctext transform='translate(110 90) rotate(-20)'%3Eafpstudio.eu%3C/text%3E%3Ctext transform='translate(310 240) rotate(-20)'%3Eafpstudio.eu%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 64% auto;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  /* The photo turns over its upper edge, so this keeps the text upright. */
+  transform: rotateX(180deg);
+}
+
+.photo-stage--driven .photo-clip {
+  --clip-height: calc(var(--photo-size) * 0.4);
+
+  position: absolute;
+  z-index: 1;
+  /* A quarter of the clip stays above the edge of the photos. */
+  top: calc(50% + var(--photo-size) * 0.04 - var(--photo-size) / 2 - var(--clip-height) * 0.25);
+  left: calc(50% - var(--photo-size) * 0.24);
+  display: block;
+  width: auto;
+  height: var(--clip-height);
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.photo-stage--driven .photo-clip--front {
+  z-index: 3;
+  filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.4));
 }
 
 .portfolio-gallery-heading {
@@ -197,47 +264,10 @@
 .portfolio-gallery-heading .section__index,
 .portfolio-gallery-title__reveal {
   clip-path: inset(0 calc(100% - var(--gallery-title-reveal)) 0 0);
-  will-change: clip-path;
 }
 
 .portfolio-gallery-title__reveal {
   display: inline-block;
-}
-
-.portfolio-scroll-stage--driven {
-  z-index: 3;
-  height: calc(
-    var(--portfolio-gallery-content-height) +
-    var(--portfolio-gallery-scroll-distance, 0px)
-  );
-}
-
-.portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
-  position: sticky;
-  top: 84px;
-}
-
-/* Phones: the browser slides the photos together with the scroll position, so
-   they stay exactly under the finger. Turned on by portfolio-scroll.js. */
-@supports (animation-timeline: scroll()) {
-  .portfolio-scroll-stage--native {
-    view-timeline: --portfolio-gallery block;
-  }
-
-  .portfolio-scroll-stage--native .accordion-gallery {
-    animation: portfolio-gallery-slide 1ms linear both;
-    animation-timeline: --portfolio-gallery;
-    animation-range: exit-crossing 0px exit-crossing var(--portfolio-gallery-distance);
-  }
-
-  .portfolio-scroll-stage--native .accordion-gallery__panel {
-    will-change: auto;
-  }
-}
-
-@keyframes portfolio-gallery-slide {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(calc(-1 * var(--portfolio-gallery-distance)), 0, 0); }
 }
 
 .portfolio-gallery-heading--revealed .section__index,
@@ -245,116 +275,99 @@
   transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(440px, min(calc(82 * var(--svh)), 780px));
-  }
-
-  .portfolio-scroll-stage__content {
-    height: var(--portfolio-gallery-content-height);
-  }
-}
-
-.portfolio-scroll-stage--driven .portfolio-gallery-viewport {
-  overflow: hidden;
-  scroll-snap-type: none;
-  scrollbar-width: none;
-}
-
-.portfolio-scroll-stage--driven .portfolio-gallery-viewport::-webkit-scrollbar {
-  display: none;
-}
-
-@media (max-width: 960px) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(440px, calc(100 * var(--svh) - 132px));
-  }
-
-  .portfolio-scroll-stage__content {
-    height: var(--portfolio-gallery-content-height);
-  }
-
-  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
-    top: 116px;
-  }
-
-  .portfolio-gallery-viewport {
-    height: clamp(300px, calc(50 * var(--svh)), 420px);
-  }
-}
-
 @media (max-width: 760px) {
-  .portfolio-scroll-stage__content {
-    gap: 22px;
+  .photo-stage--driven {
+    --photo-size: min(82vw, calc(100 * var(--svh) - 270px));
+    --photo-distance: calc(627 * var(--svh));
   }
 
-  .portfolio-gallery-viewport {
-    height: clamp(260px, calc(44 * var(--svh)), 360px);
-    scroll-snap-type: x mandatory;
-  }
-
-  .accordion-gallery {
-    --ag-card-width: 78vw;
-    --ag-gap: 8px;
-  }
-
-}
-
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(360px, min(calc(78 * var(--svh)), 640px));
-  }
-
-  .portfolio-scroll-stage__content {
-    height: var(--portfolio-gallery-content-height);
-  }
-
-  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
-    top: 72px;
-  }
-
-  .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
-    height: clamp(230px, calc(40 * var(--svh)), 320px);
+  .photo-stage--driven .photo-stage__view {
+    padding-top: 72px;
   }
 }
 
-@media (max-width: 420px) and (prefers-reduced-motion: no-preference) {
-  .portfolio-scroll-stage {
-    --portfolio-gallery-content-height: max(300px, min(calc(78 * var(--svh)), calc(100 * var(--svh) - 70px)));
-  }
 
-  .portfolio-scroll-stage--driven .portfolio-scroll-stage__content {
-    top: 56px;
-  }
+/* ── Motto by the last photo ─────────────────────────────── */
+.photo-message {
+  /* The font size follows from the width, so that the text fills one line.
+     --motto-length is the length of the text in units of the font size. */
+  --motto-width: min(84vw, 520px);
+  --motto-length: 9.4;
 
-  .portfolio-scroll-stage--driven .portfolio-gallery-viewport {
-    height: clamp(180px, calc(34 * var(--svh)), 230px);
-    min-height: 180px;
-  }
+  margin: 0;
+  padding: 0 24px;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: calc(var(--motto-width) / var(--motto-length));
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-@media (max-width: 420px) {
-  .portfolio-gallery-viewport {
-    height: calc(40 * var(--svh));
-    min-height: 240px;
-  }
-
+.photo-message:lang(en) {
+  --motto-length: 11.5;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .accordion-gallery {
-    will-change: auto;
-  }
+.motto-line {
+  display: inline-block;
+  white-space: nowrap;
+}
 
-  .accordion-gallery__media img {
-    transition: none;
-    will-change: auto;
-  }
+/* A part of the text whose letters turn over into other ones. The new part
+   lies over the old one and does not take any room. */
+.motto-swap {
+  position: relative;
+  display: inline-block;
+}
 
-  .portfolio-gallery-heading .section__index,
-  .portfolio-gallery-title__reveal {
-    clip-path: none;
-    will-change: auto;
+.motto-word,
+.motto-swap > span {
+  display: inline-block;
+}
+
+.motto-word {
+  color: var(--accent);
+}
+
+.motto-swap > span > span {
+  display: inline-block;
+}
+
+.motto-swap__new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
+
+.motto-clip {
+  display: block;
+  width: 1.52em;
+  height: 0.95em;
+  max-width: none;
+  margin-top: 0.1em;
+}
+
+.photo-stage--driven .motto-swap__new {
+  visibility: visible;
+}
+
+/* portfolio-scroll.js shows it together with the scroll. */
+.photo-stage--driven .photo-message {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  padding: 0;
+  translate: -50% 0;
+}
+
+@media (min-width: 900px) {
+  .photo-stage--driven .photo-message {
+    --motto-width: min(560px, calc(50vw - var(--photo-size) * 0.17 - 60px));
+
+    bottom: auto;
+    top: calc(50% + var(--photo-size) * 0.04);
+    left: calc(50% + var(--photo-size) * 0.17);
+    translate: 0 -50%;
   }
 }
 

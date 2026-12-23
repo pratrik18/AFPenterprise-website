@@ -1,259 +1,117 @@
 <section class="section" id="portfolio">
 
-  <div class="portfolio-scroll-stage" id="portfolioScrollStage">
+  {# The first photo lies on the top of the pile. Prints are square; "focus" moves
+     the visible part away from the middle, the viewer shows the whole photo. #}
+  {% set photos = [
+    ('images/whiteCar1.webp', 'portfolio.alt.white_car_1', 'tall', ''),
+    ('images/whiteCar.webp', 'portfolio.alt.white_car', 'tall', ''),
+    ('images/rs61.webp', 'portfolio.alt.mustang', 'tall', ''),
+    ('images/rs62.webp', 'portfolio.alt.bmw_1', 'tall', ''),
+    ('images/bmw3.webp', 'portfolio.alt.car_detail', 'wide', ''),
+    ('images/bmw2.webp', 'portfolio.alt.motorcycle_detail', 'wide', 'right'),
+    ('images/bmw4.webp', 'portfolio.alt.cars', 'wide', ''),
+    ('images/porsche1.webp', 'portfolio.alt.porsche', 'wide', ''),
+    ('images/porsche2.webp', 'portfolio.alt.porsche_detail', 'wide', 'right'),
+    ('images/porsche3.webp', 'portfolio.alt.porsche', 'tall', 'up'),
+  ] %}
 
-    <div class="container portfolio-scroll-stage__content">
+  <div class="photo-stage" data-photo-stage>
+    <div class="photo-stage__view" data-photo-view>
 
-      <div class="section__head portfolio-gallery-heading" data-gallery-title-reveal>
-        <span class="section__index">F03</span>
-        <h2 class="section-title section-title--text portfolio-gallery-title">
-          <span class="portfolio-gallery-title__reveal">
-            {{ t('portfolio.gallery_title') }}
-          </span>
-        </h2>
-      </div>
-
-      <div class="portfolio-gallery-viewport" data-gallery-viewport>
-        <div
-          class="accordion-gallery"
-          id="accordionGallery"
-          data-scroll-gallery
-          role="list"
-          aria-label="{{ t('portfolio.gallery_aria') }}"
-        >
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="0"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/whiteCar1.webp') }}
-                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
-                  alt="{{ t('portfolio.alt.white_car_1') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
+      <div class="container">
+        <div class="section__head portfolio-gallery-heading" data-gallery-title-reveal>
+          <span class="section__index">F03</span>
+          <h2 class="section-title section-title--text portfolio-gallery-title">
+            <span class="portfolio-gallery-title__reveal">
+              {{ t('portfolio.gallery_title') }}
             </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="1"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/whiteCar.webp') }}
-                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
-                  alt="{{ t('portfolio.alt.white_car') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="2"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/rs61.webp') }}
-                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
-                  alt="{{ t('portfolio.alt.mustang') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="3"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/rs62.webp') }}
-                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
-                  alt="{{ t('portfolio.alt.bmw_1') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="4"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/bmw3.webp') }}
-                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
-                  alt="{{ t('portfolio.alt.car_detail') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="5"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/bmw2.webp') }}
-                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
-                  alt="{{ t('portfolio.alt.motorcycle_detail') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="6"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/bmw4.webp') }}
-                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
-                  alt="{{ t('portfolio.alt.cars') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-
-            </span>
-
-          </button>
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="7"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/porsche1.webp') }}
-                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
-                  alt="{{ t('portfolio.alt.porsche') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-            </span>
-          </button>
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="8"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/porsche2.webp') }}
-                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
-                  alt="{{ t('portfolio.alt.porsche_detail') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-            </span>
-          </button>
-
-          <button
-            class="accordion-gallery__panel"
-            type="button"
-            data-index="9"
-            role="listitem"
-          >
-            <span class="accordion-gallery__frame">
-              <span class="accordion-gallery__media">
-                <img
-                  {{ img_attrs('images/porsche3.webp') }}
-                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
-                  alt="{{ t('portfolio.alt.porsche') }}"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                >
-              </span>
-            </span>
-          </button>
-
+          </h2>
         </div>
       </div>
 
-    </div>
+      <div class="photo-stage__table">
+        <img
+          class="photo-clip photo-clip--back"
+          src="{{ url_for('static', filename='images/clip-back.webp') }}"
+          width="300" height="820" alt="" loading="lazy" data-photo-clip
+        >
 
+        <div
+          class="photo-pile"
+          data-photo-pile
+          role="list"
+          aria-label="{{ t('portfolio.gallery_aria') }}"
+        >
+          {% for source, alt, shape, focus in photos %}
+          <div class="photo" role="listitem" data-photo>
+            <button class="photo__front photo__front--{{ shape }}" type="button">
+              <img
+                {{ img_attrs(source) }}
+                sizes="{{ '(max-width: 760px) 80vw, 560px' if shape == 'tall' else '(max-width: 760px) 120vw, 900px' }}"
+                alt="{{ t(alt) }}"
+                {% if focus %}data-focus="{{ focus }}"{% endif %}
+                loading="lazy"
+                fetchpriority="low"
+                decoding="async"
+              >
+            </button>
+            <span class="photo__back" aria-hidden="true"></span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <img
+          class="photo-clip photo-clip--front"
+          src="{{ url_for('static', filename='images/clip-front.webp') }}"
+          width="300" height="820" alt="" loading="lazy" data-photo-clip
+        >
+
+        {% macro letters(text) -%}
+          {%- for letter in text %}<span>{{ letter if letter != ' ' else '&nbsp;'|safe }}</span>{% endfor -%}
+        {%- endmacro %}
+        <p class="photo-message" data-photo-message>
+          <span class="scroll-float-sr">{{ t('portfolio.motto') }}</span>
+          <span class="motto-line" aria-hidden="true" data-motto-line>
+            <span class="motto-swap">
+              {{- '' -}}
+              <span data-motto-lead>{{ letters(t('portfolio.motto_lead')) }}</span>
+              {{- '' -}}
+              <span class="motto-swap__new" data-motto-end>{{ letters(t('portfolio.motto_end')) }}</span>
+              {{- '' -}}
+            </span>
+            <span class="motto-word" data-motto-word>
+              {{- '' -}}
+              <span class="motto-swap">
+                {{- '' -}}
+                <span data-motto-shared>{{ letters(t('portfolio.motto_shared')) }}</span>
+                {{- '' -}}
+                {# A paper clip bent into the sign "and". #}
+                <span class="motto-swap__new" data-motto-sign><span>
+                  {{- '' -}}
+                  <img
+                    class="motto-clip"
+                    src="{{ url_for('static', filename='images/clip-and.webp') }}"
+                    width="560" height="350" alt="" loading="lazy"
+                  >
+                  {{- '' -}}
+                </span></span>
+                {{- '' -}}
+              </span>
+              {{- '' -}}
+              <span class="motto-swap">
+                {{- '' -}}
+                <span data-motto-from>{{ letters(t('portfolio.motto_from')) }}</span>
+                {{- '' -}}
+                <span class="motto-swap__new" data-motto-to>{{ letters(t('portfolio.motto_to')) }}</span>
+                {{- '' -}}
+              </span>
+              {{- '' -}}
+            </span>
+          </span>
+        </p>
+      </div>
+
+    </div>
   </div>
 
   <dialog

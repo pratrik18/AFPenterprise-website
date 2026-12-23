@@ -161,9 +161,10 @@
 
 .scroll-float-text {
   display: inline-block;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.6rem, 8vw, 10rem);
   font-weight: 900;
+  font-synthesis: none;
   text-align: center;
   line-height: 1.5;
 }

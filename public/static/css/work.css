@@ -130,7 +130,7 @@ html.work-listing-page body::-webkit-scrollbar {
 
 .work-project-preview__brand {
   color: rgba(255, 255, 255, 0.84);
-  font: 600 clamp(27px, 2.85vw, 39px)/1.1 Arial, sans-serif;
+  font: 700 clamp(27px, 2.85vw, 39px)/1.1 Arial, sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
@@ -159,7 +159,7 @@ html.work-listing-page body::-webkit-scrollbar {
   left: 50%;
   width: min(86%, 320px);
   color: #fff;
-  font: 600 clamp(24px, 2.4vw, 34px)/1.1 Arial, sans-serif;
+  font: 700 clamp(24px, 2.4vw, 34px)/1.1 Arial, sans-serif;
   letter-spacing: 0.06em;
   text-align: center;
   text-wrap: balance;

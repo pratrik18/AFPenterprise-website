@@ -16,6 +16,9 @@
   --line-dark: rgba(18, 19, 22, 0.12);
 
   --font-display: Arial, sans-serif;
+  /* Heavy headings. Windows and macOS have Arial Black; phones do not, so they
+     load Archivo Black, which has the same weight and letter widths. */
+  --font-heading: 'Arial Black', 'Archivo Black', Arial, sans-serif;
   --font-body: 'Roboto Slab', serif;
   --font-mono: var(--font-body);
 
@@ -238,9 +241,10 @@ body::after {
 
 
 .section-title {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-heading);
 
   font-weight: 900;
+  font-synthesis: none;
 
   font-size: clamp(32px, 4.4vw, 44px);
 

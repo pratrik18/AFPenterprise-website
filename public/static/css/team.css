@@ -20,8 +20,9 @@
   height: auto;
 }
 .team-card h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-weight: 900;
+  font-synthesis: none;
   font-size: 28px;
   text-transform: uppercase;
   margin-bottom: 6px;

@@ -161,8 +161,9 @@
 
 .service-card h3 {
   margin: auto 0 10px;
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-weight: 900;
+  font-synthesis: none;
   font-size: 26px;
   line-height: 1.2;
   color: var(--text);

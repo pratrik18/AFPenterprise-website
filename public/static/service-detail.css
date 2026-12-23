@@ -4,6 +4,9 @@
   --text-dim: #9AA0A8;
   --accent: #714B69;
   --font-body: 'Roboto Slab', serif;
+  /* Heavy headings. Windows and macOS have Arial Black; phones do not, so they
+     load Archivo Black, which has the same weight and letter widths. */
+  --font-heading: 'Arial Black', 'Archivo Black', Arial, sans-serif;
 }
 
 *,
@@ -104,9 +107,10 @@ main {
 .service-detail-hero__heading h1 {
   margin: 0;
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.8rem, 7vw, 7rem);
   font-weight: 900;
+  font-synthesis: none;
   line-height: 0.98;
   letter-spacing: -0.045em;
   text-transform: uppercase;

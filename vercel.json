@@ -1,10 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "public/static/images/work_images/**"
-    }
-  },
   "headers": [
     {
       "source": "/static/(.*)\\.(css|js)",

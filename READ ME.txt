@@ -37,7 +37,8 @@ a promo služieb. Stránka je v slovenčine a angličtine.
 ├── scripts/
 │   └── build_images.py    # vytvorenie menších verzií fotiek
 ├── data/
-│   └── image_variants.json  # zoznam menších verzií (generovaný)
+│   ├── image_variants.json  # zoznam menších verzií (generovaný)
+│   └── work_projects.json   # zoznam projektov (generovaný)
 ├── api/index.py           # vstupný bod pre Vercel
 ├── templates/             # stránky, časti stránok sú v components/
 ├── public/static/         # CSS, JS, fotky, videá, 3D modely
@@ -100,7 +101,8 @@ python scripts/build_images.py
 ```
 
 Skript vytvorí verzie so šírkou 480 a 960 px pre mobily a náhľad 1200 × 630 px
-pre zdieľanie odkazov. Spoločný náhľad ostatných stránok určuje
+pre zdieľanie odkazov. Zapíše aj zoznam projektov — bez spustenia skriptu sa nový
+projekt na webe nezobrazí. Spoločný náhľad ostatných stránok určuje
 `DEFAULT_SHARE_IMAGE` v `config.py`. Spustite ho aj po
 výmene alebo zmazaní fotky a výsledok commitnite.
 

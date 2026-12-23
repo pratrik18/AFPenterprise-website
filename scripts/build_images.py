@@ -1,4 +1,7 @@
-"""Create smaller copies of photos for phones and previews for shared links.
+"""Prepare project photos for the website.
+
+Creates the list of projects, smaller copies of photos for phones and previews
+for shared links.
 
 Run after adding, replacing or removing photos:
 
@@ -21,9 +24,11 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from config import BASE_DIR, DEFAULT_SHARE_IMAGE, IMAGE_VARIANTS_FILE, STATIC_DIR  # noqa: E402
+from config import (  # noqa: E402
+    BASE_DIR, DEFAULT_SHARE_IMAGE, IMAGE_VARIANTS_FILE, STATIC_DIR, WORK_PROJECTS_FILE,
+)
 from images import share_source  # noqa: E402
-from services.work_projects import get_work_projects  # noqa: E402
+from services.work_projects import scan_work_projects  # noqa: E402
 
 WIDTHS = (480, 960)
 SHARE_SIZE = (1200, 630)
@@ -79,9 +84,15 @@ def build(source, share_names):
     return name, entry
 
 
+def write_json(path, data):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+
+
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    share_names = {DEFAULT_SHARE_IMAGE, *map(share_source, get_work_projects())}
+    projects = scan_work_projects()
+    share_names = {DEFAULT_SHARE_IMAGE, *map(share_source, projects)}
     with ThreadPoolExecutor(max_workers=4) as pool:
         manifest = dict(pool.map(lambda source: build(source, share_names), find_sources()))
 
@@ -91,10 +102,9 @@ def main():
         if path.relative_to(STATIC_DIR).as_posix() not in used:
             path.unlink()
 
-    IMAGE_VARIANTS_FILE.parent.mkdir(exist_ok=True)
-    IMAGE_VARIANTS_FILE.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(f'{len(manifest)} photos, {len(used)} generated files')
+    write_json(IMAGE_VARIANTS_FILE, manifest)
+    write_json(WORK_PROJECTS_FILE, projects)
+    print(f'{len(projects)} projects, {len(manifest)} photos, {len(used)} generated files')
 
 
 if __name__ == '__main__':

@@ -1,8 +1,13 @@
-"""Builds the Work gallery from folders in public/static/images/work_images."""
+"""Work gallery projects, described by folders in images/work_images.
+
+The folders are not available to the application on Vercel, so the website
+reads a list prepared from them by scripts/build_images.py.
+"""
+import json
 import re
 import unicodedata
 
-from config import STATIC_DIR
+from config import STATIC_DIR, WORK_PROJECTS_FILE
 
 WORK_IMAGE_EXTENSIONS = {'.avif', '.gif', '.jpeg', '.jpg', '.png', '.webp'}
 WORK_VIDEO_EXTENSIONS = {'.m4v', '.mov', '.mp4', '.ogv', '.webm'}
@@ -37,7 +42,12 @@ def work_media_sort_key(path, project_dir):
 
 
 def get_work_projects():
-    """Build the Work gallery and project pages from work_images folders."""
+    """Projects for the Work gallery and project pages."""
+    return json.loads(WORK_PROJECTS_FILE.read_text(encoding='utf-8'))
+
+
+def scan_work_projects():
+    """Build the list of projects from work_images folders."""
     static_root = STATIC_DIR
     projects_root = static_root / 'images' / 'work_images'
     if not projects_root.is_dir():

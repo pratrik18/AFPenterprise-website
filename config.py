@@ -8,6 +8,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / 'public' / 'static'
 IMAGE_VARIANTS_FILE = BASE_DIR / 'data' / 'image_variants.json'
+WORK_PROJECTS_FILE = BASE_DIR / 'data' / 'work_projects.json'
 
 SITE_URL = 'https://www.afpstudio.eu'
 # Photo shown when a page without its own project is shared on social networks.

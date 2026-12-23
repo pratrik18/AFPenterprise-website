@@ -1,0 +1,508 @@
+[
+ {
+  "slug": "beach-bar-autoshow",
+  "title": "BEACH BAR AUTOSHOW",
+  "brand": "BEACH BAR",
+  "model": "AUTOSHOW",
+  "thumbnail": "images/work_images/BEACH_BAR_AUTOSHOW/thumbnail/_DSC3178.webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "video",
+   "src": "images/work_images/BEACH_BAR_AUTOSHOW/background/BeachBar AutoShow 2026 - @tomacekjakub .mp4",
+   "poster": "images/work_images/BEACH_BAR_AUTOSHOW/thumbnail/_DSC3178.webp"
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/_DSC3121.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/_DSC3621.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "video",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/background/BeachBar AutoShow 2026 - @tomacekjakub .mp4",
+    "poster": "images/work_images/BEACH_BAR_AUTOSHOW/thumbnail/_DSC3178.webp"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/DSC06449.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/DSC07071.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/DSC07509.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/DSC07751.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BEACH_BAR_AUTOSHOW/thumbnail/_DSC3178.webp",
+    "alt": "BEACH_BAR_AUTOSHOW — fotografia"
+   }
+  ]
+ },
+ {
+  "slug": "bmw-e30",
+  "title": "BMW E30",
+  "brand": "BMW",
+  "model": "E30",
+  "thumbnail": "images/work_images/BMW_E30/thumbnail/e30 (1 of 1)-3.webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "image",
+   "src": "images/work_images/BMW_E30/background/e30 (1 of 1)-5(1).webp",
+   "poster": null
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/background/e30 (1 of 1)-5(1).webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30  (1 of 1)-2.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30  (1 of 1)-4.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30  (1 of 1)-5.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30  (1 of 1)-6.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-2.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-4.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-4(1).webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-6.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-7.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-8.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-9.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-11.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30 (1 of 1)-13.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/e30-insta10.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/thumbnail/e30 (1 of 1)-3.webp",
+    "alt": "BMW_E30 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E30/vintage e30 (1 of 1).webp",
+    "alt": "BMW_E30 — fotografia"
+   }
+  ]
+ },
+ {
+  "slug": "bmw-e36",
+  "title": "BMW E36",
+  "brand": "BMW",
+  "model": "E36",
+  "thumbnail": "images/work_images/BMW_E36/thumbnail/bmw e36 panelak (1 of 1).webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "image",
+   "src": "images/work_images/BMW_E36/background/bmw e36 panelak (1 of 1)-7.webp",
+   "poster": null
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/background/bmw e36 panelak (1 of 1)-7.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-5.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-11.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-13.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-14.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-15.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-17.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-18.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-19.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-21.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-22.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/bmw e36 panelak (1 of 1)-23.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/e36night-insta.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/e36night-insta3.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/e36night-insta4.webp",
+    "alt": "BMW_E36 — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_E36/thumbnail/bmw e36 panelak (1 of 1).webp",
+    "alt": "BMW_E36 — fotografia"
+   }
+  ]
+ },
+ {
+  "slug": "bmw-m3-wagon",
+  "title": "BMW M3 WAGON",
+  "brand": "BMW",
+  "model": "M3 WAGON",
+  "thumbnail": "images/work_images/BMW_M3_WAGON/thumbnail/done touring (1 of 1).webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "image",
+   "src": "images/work_images/BMW_M3_WAGON/background/done touring (1 of 1)-34.webp",
+   "poster": null
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/background/done touring (1 of 1)-34.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-3.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-4.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-10.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-19.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-20.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-22.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-24.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-32.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-33.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-36.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-37.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/done touring (1 of 1)-38.webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/BMW_M3_WAGON/thumbnail/done touring (1 of 1).webp",
+    "alt": "BMW_M3_WAGON — fotografia"
+   }
+  ]
+ },
+ {
+  "slug": "koncert-gleb-13k",
+  "title": "KONCERT GLEB & 13K",
+  "brand": "KONCERT",
+  "model": "GLEB & 13K",
+  "thumbnail": "images/work_images/KONCERT_GLEB_&_13K/thumbnail/DSC02317.webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "image",
+   "src": "images/work_images/KONCERT_GLEB_&_13K/background/DSC04524.webp",
+   "poster": null
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/background/DSC04524.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02441.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02489.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02571.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02579.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02671.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02676.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02709.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC02911.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC03299.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC03353.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC04038.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC04192.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/DSC04498.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/KONCERT_GLEB_&_13K/thumbnail/DSC02317.webp",
+    "alt": "KONCERT_GLEB_&_13K — fotografia"
+   }
+  ]
+ },
+ {
+  "slug": "mustang-dark-horse",
+  "title": "MUSTANG DARK HORSE",
+  "brand": "MUSTANG",
+  "model": "DARK HORSE",
+  "thumbnail": "images/work_images/MUSTANG_DARK_HORSE/thumbnail/darkhorse (1 of 1)-2.webp",
+  "thumbnail_type": "image",
+  "thumbnail_poster": null,
+  "hero_background": {
+   "type": "image",
+   "src": "images/work_images/MUSTANG_DARK_HORSE/background/darkhorse (1 of 1)-14.webp",
+   "poster": null
+  },
+  "media": [
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/background/darkhorse (1 of 1)-14.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1).webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-4.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-5.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-6.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-9.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-10.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-12.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-15.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-17.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/darkhorse (1 of 1)-24.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   },
+   {
+    "type": "image",
+    "src": "images/work_images/MUSTANG_DARK_HORSE/thumbnail/darkhorse (1 of 1)-2.webp",
+    "alt": "MUSTANG_DARK_HORSE — fotografia"
+   }
+  ]
+ }
+]

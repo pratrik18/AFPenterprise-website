@@ -102,6 +102,19 @@ document.addEventListener('DOMContentLoaded', () => {
     titleReveal.style.setProperty('--gallery-title-reveal', `${(easedReveal * 100).toFixed(2)}%`);
   };
 
+  // Photos beyond the edge of the horizontal gallery would otherwise load only
+  // once they slide into view. Start them all shortly before the section.
+  if ('IntersectionObserver' in window) {
+    const imageLoader = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      track.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+        image.loading = 'eager';
+      });
+      imageLoader.disconnect();
+    }, { rootMargin: '1200px 0px' });
+    imageLoader.observe(stage);
+  }
+
   measureGallery();
 
   viewport.addEventListener('scroll', () => {
@@ -174,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
         trigger: stage,
         start: 'top top',
         end: () => `+=${Math.max(syncGalleryDistance(), 1)}`,
-        scrub: 0.8,
+        scrub: true,
         invalidateOnRefresh: true,
         onRefreshInit: syncGalleryDistance,
         onRefresh: () => {

@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!panel || !image || !lightbox || !lightboxImage) return;
 
       lastLightboxTrigger = panel;
-      lightboxImage.src = image.currentSrc || image.src;
+      // Always open the original, not the smaller copy shown in the gallery.
+      lightboxImage.src = image.src;
       lightboxImage.alt = image.alt || panel.getAttribute('aria-label') || '';
       lockBackgroundScroll();
 

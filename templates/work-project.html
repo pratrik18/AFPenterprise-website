@@ -37,7 +37,8 @@
       {% else %}
       <img
         class="work-project-hero__image"
-        src="{{ url_for('static', filename=project.hero_background.src) }}"
+        {{ img_attrs(project.hero_background.src) }}
+        sizes="max(100vw, 178vh)"
         alt=""
         fetchpriority="high"
       >
@@ -55,7 +56,7 @@
             <video
               playsinline
               preload="metadata"
-              {% if item.poster %}poster="{{ url_for('static', filename=item.poster) }}"{% endif %}
+              {% if item.poster %}poster="{{ poster_url(item.poster) }}"{% endif %}
               aria-label="{{ t('work.project.video').replace('{title}', project.title) }}"
             >
               <source src="{{ url_for('static', filename=item.src) }}">
@@ -74,7 +75,8 @@
           </div>
           {% else %}
           <img
-            src="{{ url_for('static', filename=item.src) }}"
+            {{ img_attrs(item.src) }}
+            sizes="(max-width: 560px) 100vw, (max-width: 1500px) 50vw, 690px"
             alt="{{ t('work.project.photo_alt').replace('{title}', project.title).replace('{number}', loop.index|string) }}"
             loading="lazy"
             decoding="async"

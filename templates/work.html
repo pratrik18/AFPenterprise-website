@@ -35,16 +35,15 @@
           preload="metadata"
           aria-hidden="true"
           tabindex="-1"
-          {% if project.thumbnail_poster %}poster="{{ url_for('static', filename=project.thumbnail_poster) }}"{% endif %}
+          {% if project.thumbnail_poster %}poster="{{ poster_url(project.thumbnail_poster) }}"{% endif %}
         >
           <source src="{{ url_for('static', filename=project.thumbnail) }}">
         </video>
         {% else %}
         <img
-          src="{{ url_for('static', filename=project.thumbnail) }}"
+          {{ img_attrs(project.thumbnail) }}
+          sizes="(min-width: 1500px) 520px, 35vw"
           alt="{{ project.title }}"
-          width="900"
-          height="1600"
           decoding="async"
           {% if loop.index <= 3 %}loading="eager"{% else %}loading="lazy"{% endif %}
           {% if loop.first %}fetchpriority="high"{% endif %}

@@ -1,7 +1,7 @@
 """Work gallery projects, described by folders in images/work_images.
 
 The folders are not available to the application on Vercel, so the website
-reads a list prepared from them by scripts/build_projects.py.
+reads a list prepared from them by scripts/build_images.py.
 """
 import json
 import re

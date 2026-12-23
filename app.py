@@ -5,6 +5,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 import config
 import errors
 import i18n
+import images
 from extensions import limiter
 from routes.contact import contact
 from routes.language import language
@@ -24,6 +25,7 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 
 limiter.init_app(app)
 i18n.init_app(app)
+images.init_app(app)
 errors.init_app(app)
 
 # Every page exists twice: Slovak at /... and English at /en/...

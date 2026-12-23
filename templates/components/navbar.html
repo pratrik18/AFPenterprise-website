@@ -1,61 +1,54 @@
-<header class="site-header" id="top">
-  <div class="container site-header__inner">
-
-    <a href="#hero" class="logo">
-      <img
-        src="{{ url_for('static', filename='images/AFP-logo-light-512.png') }}"
-        alt="AFP Studio"
-        class="logo__image"
-      >
-    </a>
-
-    <nav class="nav" id="nav" aria-label="{{ t('nav.main') }}">
-      <a href="#ponuka">{{ t('nav.offer') }}</a>
-      <a href="#portfolio">{{ t('nav.portfolio') }}</a>
-      <a href="#recenzie">{{ t('nav.reviews') }}</a>
-      <a href="#tim">{{ t('nav.team') }}</a>
-      <a href="#kontakt">{{ t('nav.contact') }}</a>
-
-      <div class="language-switch" role="group" aria-label="{{ t('nav.change_language') }}">
-        {% if lang == 'sk' %}
-        <span class="language-switch__option is-active" lang="sk" aria-current="true">SK</span>
-        {% else %}
-        <a
-          class="language-switch__option"
-          href="{{ url_for('language.set_language', language='sk', next=request.full_path.rstrip('?')) }}"
-          lang="sk"
-          hreflang="sk"
-          data-language-switch
-        >SK</a>
-        {% endif %}
-
-        <span class="language-switch__separator" aria-hidden="true">|</span>
-
-        {% if lang == 'en' %}
-        <span class="language-switch__option is-active" lang="en" aria-current="true">EN</span>
-        {% else %}
-        <a
-          class="language-switch__option"
-          href="{{ url_for('language.set_language', language='en', next=request.full_path.rstrip('?')) }}"
-          lang="en"
-          hreflang="en"
-          data-language-switch
-        >EN</a>
-        {% endif %}
-      </div>
-    </nav>
-
+<header class="site-header" id="top" data-site-header>
+  <div class="site-header__inner">
     <button
-      class="nav-toggle"
-      id="navToggle"
-      aria-expanded="false"
-      aria-controls="nav"
+      class="site-header__toggle"
+      type="button"
       aria-label="{{ t('nav.menu') }}"
+      aria-expanded="false"
+      aria-controls="siteNav"
     >
-      <span></span>
-      <span></span>
-      <span></span>
+      <span class="site-header__toggle-icon" aria-hidden="true"><span></span></span>
     </button>
 
+    <nav class="site-nav" id="siteNav" aria-label="{{ t('nav.main') }}">
+      <a
+        class="site-nav__link{% if current_page == 'home' %} is-active{% endif %}"
+        href="{{ page_url('home') }}#hero"
+        {% if current_page == 'home' %}aria-current="page"{% endif %}
+      >{{ t('nav.home') }}</a>
+
+      <div class="site-nav__services">
+        <button
+          class="site-nav__link site-nav__services-toggle{% if current_page in ['auto_moto_service', 'promo_service'] %} is-active{% endif %}"
+          type="button"
+          aria-expanded="false"
+          aria-controls="servicesMenu"
+          {% if current_page in ['auto_moto_service', 'promo_service'] %}aria-current="page"{% endif %}
+        >
+          {{ t('nav.services') }}
+        </button>
+        <div class="site-nav__submenu" id="servicesMenu" hidden>
+          <a
+            class="{% if current_page == 'auto_moto_service' %}is-active{% endif %}"
+            href="{{ page_url('auto_moto_service') }}"
+            {% if current_page == 'auto_moto_service' %}aria-current="page"{% endif %}
+          >{{ t('service.automotive') }}</a>
+          <a
+            class="{% if current_page == 'promo_service' %}is-active{% endif %}"
+            href="{{ page_url('promo_service') }}"
+            {% if current_page == 'promo_service' %}aria-current="page"{% endif %}
+          >{{ t('service.promo') }}</a>
+        </div>
+      </div>
+
+      <a
+        class="site-nav__link{% if current_page == 'simplified' %} is-active{% endif %}"
+        href="{{ page_url('simplified') }}"
+        {% if current_page == 'simplified' %}aria-current="page"{% endif %}
+      >{{ t('nav.order') }}</a>
+
+      {% include 'components/language-switch.html' %}
+    </nav>
   </div>
 </header>
+

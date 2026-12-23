@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}" class="home-page">
 
 <head>
 
@@ -61,7 +61,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto+Slab:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap"
     rel="stylesheet"
   >
 
@@ -69,6 +69,7 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='css/main.css') }}"
   >
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
@@ -93,7 +94,7 @@
 </head>
 
 
-<body>
+<body id="pageScroller">
 
   <!-- Global effects -->
 
@@ -103,6 +104,7 @@
   <!-- Navigation -->
 
   {% include 'components/navbar.html' %}
+  {% include 'components/scroll-car-cursor.html' %}
 
 
   <main>

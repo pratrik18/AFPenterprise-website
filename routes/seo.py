@@ -6,7 +6,7 @@ from i18n import page_url
 
 seo = Blueprint('seo', __name__)
 
-SITEMAP_PAGES = ('home',)
+SITEMAP_PAGES = ('home', 'auto_moto_service', 'promo_service', 'simplified')
 
 
 @seo.get('/sitemap.xml')

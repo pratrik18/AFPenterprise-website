@@ -1,0 +1,27 @@
+<div class="language-switch" role="group" aria-label="{{ t('nav.change_language') }}">
+  {% if lang == 'sk' %}
+  <span class="language-switch__option is-active" lang="sk" aria-current="page">SK</span>
+  {% else %}
+  <a
+    class="language-switch__option"
+    href="{{ url_for('language.set_language', language='sk', next=request.full_path.rstrip('?')) }}"
+    lang="sk"
+    hreflang="sk"
+    data-language-switch
+  >SK</a>
+  {% endif %}
+
+  <span class="language-switch__separator" aria-hidden="true">|</span>
+
+  {% if lang == 'en' %}
+  <span class="language-switch__option is-active" lang="en" aria-current="page">EN</span>
+  {% else %}
+  <a
+    class="language-switch__option"
+    href="{{ url_for('language.set_language', language='en', next=request.full_path.rstrip('?')) }}"
+    lang="en"
+    hreflang="en"
+    data-language-switch
+  >EN</a>
+  {% endif %}
+</div>

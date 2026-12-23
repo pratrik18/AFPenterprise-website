@@ -1,5 +1,6 @@
 const form = document.querySelector('#serviceForm');
 const status = document.querySelector('#formMessage');
+const uiText = form?.dataset || {};
 
 document.querySelectorAll('.chooser button').forEach((button) => {
   button.classList.add('specular-submit');
@@ -22,15 +23,46 @@ document.querySelectorAll('.chooser button').forEach((button) => {
 });
 
 function updateSummary() {
-  const types = [...(form?.querySelectorAll('[name="type"]:checked') || [])].map((input) => input.value);
+  const types = [...(form?.querySelectorAll('[name="type"]:checked') || [])]
+    .map((input) => input.dataset.label || input.value);
   const name = form?.elements.name?.value.trim();
   const email = form?.elements.email?.value.trim();
-  document.querySelector('#summaryType').textContent = types.join(', ') || 'Zatiaľ nevybraný';
-  document.querySelector('#summaryContact').textContent = name && email ? `${name} · ${email}` : 'Doplňte meno a e-mail';
+  document.querySelector('#summaryType').textContent = types.join(', ') || uiText.typeEmpty;
+  document.querySelector('#summaryContact').textContent = name && email ? `${name} · ${email}` : uiText.contactEmpty;
 }
 
-form?.addEventListener('input', updateSummary);
+form?.addEventListener('input', (event) => {
+  const input = event.target;
+  if (input instanceof HTMLInputElement && input.matches('.choice input[type="checkbox"]')) {
+    const choice = input.closest('.choice');
+    if (choice) {
+      if (input.checked) {
+        form.querySelectorAll('.choice input[type="checkbox"]').forEach((otherInput) => {
+          if (otherInput !== input) otherInput.checked = false;
+        });
+      }
+
+      choice.classList.toggle('choice--just-deselected', !input.checked);
+    }
+  }
+
+  updateSummary();
+});
 form?.addEventListener('change', updateSummary);
+
+document.querySelectorAll('.choice').forEach((choice) => {
+  const resumeChoiceEffects = (event) => {
+    if (event.isTrusted) choice.classList.remove('choice--just-deselected');
+  };
+
+  choice.addEventListener('pointerdown', resumeChoiceEffects);
+  choice.addEventListener('keydown', resumeChoiceEffects);
+  choice.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') resumeChoiceEffects(event);
+  });
+  choice.addEventListener('focusin', resumeChoiceEffects);
+});
+
 const wizardSteps = [...document.querySelectorAll('[data-wizard-step]')];
 
 function showWizardStep(stepNumber) {
@@ -76,9 +108,10 @@ updateSummary();
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
-  const selectedTypes = [...form.querySelectorAll('[name="type"]:checked')].map((input) => input.value);
+  const selectedTypes = [...form.querySelectorAll('[name="type"]:checked')]
+    .map((input) => input.dataset.label || input.value);
   if (!selectedTypes.length) {
-    form.querySelector('[name="type"]')?.setCustomValidity('Vyberte aspoň jednu možnosť.');
+    form.querySelector('[name="type"]')?.setCustomValidity(uiText.chooseService);
     form.reportValidity();
     return;
   }
@@ -93,19 +126,19 @@ form?.addEventListener('submit', async (event) => {
   const buttonLabel = button.querySelector('.specular-submit__label');
   const originalLabel = buttonLabel?.textContent || button.textContent;
   button.disabled = true;
-  if (buttonLabel) buttonLabel.textContent = 'Odosielam…';
-  else button.textContent = 'Odosielam…';
-  if (status) status.textContent = 'Odosielame váš dopyt.';
+  if (buttonLabel) buttonLabel.textContent = uiText.sending;
+  else button.textContent = uiText.sending;
+  if (status) status.textContent = uiText.sendingStatus;
 
   try {
     const response = await fetch('/api/contact', { method: 'POST', body: data });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Dopyt sa nepodarilo odoslať.');
-    form.innerHTML = `<div class="success"><span class="eyebrow">AFP / ĎAKUJEME</span><h2>Požiadavka bola<br><em>odoslaná.</em></h2><p>${escapeHtml(result.message)}</p><p class="success__exit">Túto stránku môžete teraz bezpečne opustiť alebo zavrieť.</p></div>`;
+    if (!response.ok) throw new Error(result.error || uiText.sendFailed);
+    form.innerHTML = `<div class="success"><span class="eyebrow">${escapeHtml(uiText.successEyebrow)}</span><h2>${escapeHtml(uiText.successTitle)}</h2><p>${escapeHtml(result.message)}</p><p class="success__exit">${escapeHtml(uiText.successExit)}</p></div>`;
     form.scrollIntoView({ behavior: 'smooth', block: 'center' });
   } catch (error) {
     if (status) {
-      status.textContent = error.message || 'Nastala chyba. Skúste to znova.';
+      status.textContent = error.message || uiText.genericError;
       status.style.color = '#ff9b9b';
     }
     button.disabled = false;

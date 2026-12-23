@@ -1,0 +1,36 @@
+html::before {
+  position: fixed;
+  z-index: 999;
+  inset: 0 0 auto;
+  height: clamp(88px, 11vh, 124px);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.76) 34%,
+    rgba(0, 0, 0, 0.34) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+html.home-page::before {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+html.home-page.home-gradient-visible::before {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  html::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page::before {
+    transition: none;
+  }
+}

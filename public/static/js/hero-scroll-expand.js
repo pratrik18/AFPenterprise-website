@@ -32,23 +32,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const media = hero.querySelector('.molten-metal-bg');
   const brand = hero.querySelector('.hero__brand');
   const overlay = hero.querySelector('.hero__overlay');
+  const navbar = document.querySelector('[data-site-header]');
+  const slogan = hero.querySelector('[data-hero-scroll-text]');
   const hint = hero.querySelector('.hero__scroll-hint');
   if (!stage || !frame || !media || !brand || !overlay || !hint) return;
 
   const scrollDistance = 1;
-  const holdDistance = 0.18;
+  const holdDistance = 0.75;
   const mediaZoom = 1.25;
-  const smoothing = 0.1;
   const mobileLayout = window.matchMedia('(max-width: 600px)');
   const rootStyles = window.getComputedStyle(document.documentElement);
-  const purpleBackground = parseHexColor(rootStyles.getPropertyValue('--accent'), [113, 75, 105]);
+  const introBackground = parseHexColor(rootStyles.getPropertyValue('--text'), [244, 242, 237]);
   const pageBackground = parseHexColor(rootStyles.getPropertyValue('--bg'), [18, 19, 22]);
 
   let stageHeight = 0;
-  let targetProgress = 0;
   let currentProgress = 0;
-  let animationFrame = 0;
-  let isAnimating = false;
+  let sloganTimeline = null;
+
+  const setupSloganAnimation = () => {
+    const gsap = window.gsap;
+    const phrase = slogan?.textContent.trim();
+    if (!gsap || !phrase) return;
+
+    const segments = phrase.match(/\s+|[^\s]+/gu) || [];
+    const fragment = document.createDocumentFragment();
+    segments.forEach((segment) => {
+      if (/^\s+$/u.test(segment)) {
+        fragment.append(document.createTextNode(segment));
+        return;
+      }
+
+      const word = document.createElement('span');
+      word.className = 'scroll-float-word';
+      Array.from(segment).forEach((character) => {
+        const char = document.createElement('span');
+        char.className = 'scroll-float-char';
+        char.textContent = character;
+        word.append(char);
+      });
+      fragment.append(word);
+    });
+
+    slogan.replaceChildren(fragment);
+    const characters = Array.from(slogan.querySelectorAll('.scroll-float-char'));
+    if (!characters.length) return;
+
+    const stretch = 2.3;
+    gsap.set(characters, {
+      willChange: 'opacity, transform',
+      opacity: 0,
+      yPercent: 120,
+      scaleY: stretch,
+      scaleX: stretch ** -0.43,
+      transformOrigin: '50% 0%'
+    });
+
+    sloganTimeline = gsap.timeline({ paused: true }).to(characters, {
+      duration: 1,
+      stagger: 0.03,
+      ease: 'back.inOut(2)',
+      opacity: 1,
+      yPercent: 0,
+      scaleY: 1,
+      scaleX: 1
+    });
+  };
 
   hero.classList.add('hero--scroll-expand');
 
@@ -69,13 +117,13 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.classList.toggle('hero--stage-released', hasPassedEnd);
 
     const scrollSpan = stageHeight * scrollDistance;
-    return clamp(-heroBounds.top / scrollSpan, 0, 1);
+    return clamp(-heroBounds.top / scrollSpan, 0, 1 + holdDistance);
   };
 
   const applyProgress = (progress) => {
     const expanded = smoothstep(0, 1, progress);
     const backgroundProgress = smoothstep(0.35, 0.68, progress);
-    stage.style.backgroundColor = mixRgb(purpleBackground, pageBackground, backgroundProgress);
+    stage.style.backgroundColor = mixRgb(introBackground, pageBackground, backgroundProgress);
     const startWidth = mobileLayout.matches ? 84 : 42;
     const startHeight = mobileLayout.matches ? 60 : 58;
     const width = startWidth + (100 - startWidth) * expanded;
@@ -96,6 +144,10 @@ document.addEventListener('DOMContentLoaded', () => {
     hint.style.transform = `translate3d(0, ${8 * hintExit}px, 0)`;
 
     const overlayEnter = smoothstep(0.68, 1, progress);
+    sloganTimeline?.progress(smoothstep(0.42, 1 + holdDistance, progress));
+    const darkNavbar = progress >= 0.68;
+    navbar?.classList.toggle('site-header--on-dark', darkNavbar);
+    document.documentElement.classList.toggle('home-gradient-visible', darkNavbar);
     overlay.style.opacity = `${overlayEnter}`;
     overlay.style.transform = `translate3d(0, ${18 * (1 - overlayEnter)}px, 0)`;
     overlay.style.pointerEvents = overlayEnter > 0.95 ? 'auto' : 'none';
@@ -103,37 +155,17 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.setAttribute('aria-hidden', overlayEnter > 0.95 ? 'false' : 'true');
   };
 
-  const animate = () => {
-    const follow = 1 - Math.exp(-1 / (60 * smoothing));
-    currentProgress += (targetProgress - currentProgress) * follow;
-
-    if (Math.abs(targetProgress - currentProgress) < 0.0004) {
-      currentProgress = targetProgress;
-      isAnimating = false;
-    }
-
-    applyProgress(currentProgress);
-    animationFrame = isAnimating ? requestAnimationFrame(animate) : 0;
-  };
-
   const onScroll = () => {
-    const nextProgress = readScrollState();
-    if (Math.abs(nextProgress - targetProgress) < 0.0001) return;
+    const progress = readScrollState();
+    if (Math.abs(progress - currentProgress) < 0.0001) return;
 
-    targetProgress = nextProgress;
-    if (!isAnimating) {
-      isAnimating = true;
-      if (!animationFrame) animationFrame = requestAnimationFrame(animate);
-    }
+    currentProgress = progress;
+    applyProgress(progress);
   };
 
   const onResize = () => {
     measure();
-    targetProgress = readScrollState();
-    currentProgress = targetProgress;
-    isAnimating = false;
-    if (animationFrame) cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
+    currentProgress = readScrollState();
     applyProgress(currentProgress);
   };
 
@@ -141,11 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // run. Re-read it after pageshow so the pinned hero starts at the right progress.
   const syncToRestoredScroll = () => {
     measure();
-    targetProgress = readScrollState();
-    currentProgress = targetProgress;
-    isAnimating = false;
-    if (animationFrame) cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
+    currentProgress = readScrollState();
     applyProgress(currentProgress);
   };
 
@@ -153,9 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => requestAnimationFrame(syncToRestoredScroll));
   };
 
+  setupSloganAnimation();
   measure();
-  targetProgress = readScrollState();
-  currentProgress = targetProgress;
+  currentProgress = readScrollState();
   applyProgress(currentProgress);
 
   window.addEventListener('scroll', onScroll, { passive: true });

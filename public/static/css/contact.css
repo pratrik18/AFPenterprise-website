@@ -1,6 +1,13 @@
 /* ============================================================
    KONTAKT
 ============================================================ */
+#kontakt {
+  --bg: #fff;
+  --text: #121316;
+  --text-dim: var(--ink-dim);
+  --line: rgba(18, 19, 22, 0.14);
+}
+
 .kontakt__grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -12,7 +19,7 @@
 
 .contact-form { display: flex; flex-direction: column; gap: 18px; }
 .form-row { display: flex; flex-direction: column; gap: 8px; }
-.form-row label { font-family: var(--font-mono); font-size: 14px; color: #fff; }
+.form-row label { font-family: var(--font-mono); font-size: 14px; color: var(--text); }
 
 /* ── Výber služby ─────────────────────────────────────────── */
 .service-selector {
@@ -25,7 +32,7 @@
 .service-selector legend {
   font-family: var(--font-mono);
   font-size: 14px;
-  color: #fff;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
@@ -61,7 +68,7 @@
   background: transparent;
   border: 3px solid var(--line);
   border-radius: var(--radius);
-  color: #fff;
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.35;
@@ -75,9 +82,9 @@
 }
 
 .service-option input:checked + span {
-  background: #fff;
-  border-color: #fff;
-  color: #000;
+  background: #121316;
+  border-color: #121316;
+  color: #fff;
   box-shadow: 4px 4px 0 var(--ink);
   transform: translate(-2px, -2px);
 }
@@ -102,20 +109,24 @@
 .form-row textarea {
   background: var(--bg);
   border: 3px solid var(--line);
-  color: #fff;
+  color: var(--text);
   padding: 12px 14px;
   border-radius: var(--radius);
 }
 
 .form-row input::placeholder,
 .form-row textarea::placeholder {
-  color: #fff;
+  color: var(--text);
   opacity: 1;
 }
 .form-row input:focus,
 .form-row select:focus,
-.form-row textarea:focus { border-color: #fff; }
+.form-row textarea:focus { border-color: #121316; }
 .contact-form .btn { align-self: flex-start; margin-top: 8px; }
+#kontakt .specular-submit {
+  --sb-text-color: var(--text);
+  --sb-line-color: #121316;
+}
 
 /* ============================================================
 
@@ -135,7 +146,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.55;
-  color: #fff;
+  color: var(--text);
 }
 
 .privacy-consent input {
@@ -167,7 +178,7 @@
   inset: -2px 0 0;
   display: grid;
   place-items: center;
-  color: var(--ink);
+  color: #fff;
   font-size: 13px;
   font-weight: 700;
 }
@@ -219,8 +230,8 @@
   margin-top: 14px;
   padding: 16px 18px;
   border-left: 3px solid var(--accent);
-  background: rgba(255, 255, 255, 0.025);
-  color: #fff;
+  background: rgba(0, 0, 0, 0.025);
+  color: var(--text);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -290,12 +301,12 @@
   background:
     radial-gradient(
       var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-      rgba(255, 255, 255, calc(var(--glow-intensity) * 0.18)),
+      rgba(0, 0, 0, calc(var(--glow-intensity) * 0.18)),
       transparent 62%
     ),
-    rgba(18, 19, 22, 0.96);
+    rgba(255, 255, 255, 0.96);
   box-shadow:
-    0 10px 30px -18px rgba(255, 255, 255, 0.28);
+    0 10px 30px -18px rgba(0, 0, 0, 0.28);
   transform-style: preserve-3d;
   will-change: transform;
   transition:
@@ -313,8 +324,8 @@
   border-radius: inherit;
   background: radial-gradient(
     var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-    rgba(255, 255, 255, calc(var(--glow-intensity) * 0.9)) 0%,
-    rgba(255, 255, 255, calc(var(--glow-intensity) * 0.25)) 25%,
+    rgba(0, 0, 0, calc(var(--glow-intensity) * 0.9)) 0%,
+    rgba(0, 0, 0, calc(var(--glow-intensity) * 0.25)) 25%,
     transparent 58%
   );
   -webkit-mask:
@@ -371,7 +382,7 @@
   display: block;
   font-family: var(--font-mono);
   font-size: 14px;
-  color: #fff;
+  color: var(--text);
   margin-bottom: 8px;
 }
 

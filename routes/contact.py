@@ -24,10 +24,8 @@ def submit_contact():
     privacy_acknowledgement = request.form.get('privacy_acknowledgement')
 
     allowed_categories = {
-        'Oficiálne slávnosti',
         'Promo služieb',
         'Auto & moto estetika',
-        'Strih videa & úprava fotiek',
         'Iné',
     }
 

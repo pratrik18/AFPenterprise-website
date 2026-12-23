@@ -4,6 +4,8 @@ import './portfolio.js';
 import './portfolio-scroll.js';
 import './camera-scroll.js';
 import './hero-scroll-expand.js';
+import './project-scroll.js';
+import './holo-choices.js';
 
 import './effects/magic-bento.js';
 import './effects/specular-button.js';

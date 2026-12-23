@@ -12,7 +12,7 @@
   --line: rgba(244, 242, 237, 0.14);
   --line-dark: rgba(18, 19, 22, 0.12);
 
-  --font-display: 'Bungee', cursive;
+  --font-display: Arial, sans-serif;
   --font-body: 'Roboto Slab', serif;
   --font-mono: var(--font-body);
 
@@ -211,9 +211,9 @@ body::after {
 
 
 .section-title {
-  font-family: var(--font-display);
+  font-family: Arial, sans-serif;
 
-  font-weight: 400;
+  font-weight: 900;
 
   font-size: clamp(32px, 4.4vw, 44px);
 
@@ -409,24 +409,6 @@ body::after {
     display: none;
   }
 
-  .site-header {
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 110px;
-
-    z-index: 1000;
-  }
-
-
-  .site-header__inner {
-    position: relative;
-  }
-
-
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -467,11 +449,6 @@ body::after {
 ============================================================ */
 
 @media (max-width: 560px) {
-
-  .site-header__inner {
-    padding: 14px 20px;
-  }
-
 
   .section {
     padding: 64px 0;

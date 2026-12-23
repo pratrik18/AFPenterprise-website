@@ -2,6 +2,10 @@
    FOOTER
 ============================================================ */
 .site-footer {
+  --bg: #fff;
+  --text: #121316;
+  --text-dim: var(--ink-dim);
+  --line: rgba(18, 19, 22, 0.14);
   background: var(--bg);
   border-top: 1px solid var(--line);
   padding: 32px 0 24px;
@@ -19,6 +23,11 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+}
+
+.site-footer__brand .logo__image--footer {
+  width: 96px;
+  height: auto;
 }
 
 .site-footer__email {

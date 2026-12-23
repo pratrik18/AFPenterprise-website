@@ -34,12 +34,13 @@ const ratingInputs = document.querySelectorAll('input[name="rating"]');
 const ratingStars = document.querySelectorAll('.rating__star');
 const ratingValue = document.getElementById('ratingValue');
 
+const ratingGroup = document.querySelector('.rating');
 const ratingLabels = {
-  1: '1 hviezdička',
-  2: '2 hviezdičky',
-  3: '3 hviezdičky',
-  4: '4 hviezdičky',
-  5: '5 hviezdičiek'
+  1: ratingGroup?.dataset.ratingOne || '',
+  2: ratingGroup?.dataset.ratingTwo || '',
+  3: ratingGroup?.dataset.ratingFew?.replace('{count}', '3') || '',
+  4: ratingGroup?.dataset.ratingFew?.replace('{count}', '4') || '',
+  5: ratingGroup?.dataset.ratingMany?.replace('{count}', '5') || ''
 };
 
 function updateStars(selectedValue) {
@@ -108,7 +109,8 @@ form.addEventListener('submit', async (e) => {
     });
 
     if (!response.ok) {
-      throw new Error('Odoslanie recenzie zlyhalo.');
+      const errorText = (await response.text()).trim();
+      throw new Error(errorText || form.dataset.submitError);
     }
 
     // Skrytie formulára
@@ -133,7 +135,7 @@ form.addEventListener('submit', async (e) => {
 
     if (formMessage) {
       formMessage.textContent =
-        'Recenziu sa nepodarilo odoslať. Skúste to znova.';
+        error.message || form.dataset.submitError;
     }
   }
 });

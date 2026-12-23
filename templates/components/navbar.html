@@ -22,7 +22,7 @@
         {% else %}
         <a
           class="language-switch__option"
-          href="{{ url_for('set_language', language='sk', next=request.full_path.rstrip('?')) }}"
+          href="{{ url_for('language.set_language', language='sk', next=request.full_path.rstrip('?')) }}"
           lang="sk"
           hreflang="sk"
           data-language-switch
@@ -36,7 +36,7 @@
         {% else %}
         <a
           class="language-switch__option"
-          href="{{ url_for('set_language', language='en', next=request.full_path.rstrip('?')) }}"
+          href="{{ url_for('language.set_language', language='en', next=request.full_path.rstrip('?')) }}"
           lang="en"
           hreflang="en"
           data-language-switch

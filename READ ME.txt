@@ -113,6 +113,8 @@ výmene alebo zmazaní fotky a výsledok commitnite.
   `security.py`, inak ju prehliadač zablokuje.
 - **3D fotoaparát:** po výmene `camera.glb` spustite
   `python scripts/build_mobile_model.py`, telefóny používajú ľahkú kópiu.
-- **Cache:** CSS a JS si prehliadač pamätá 1 hodinu, fotky, videá a 3D modely
-  7 dní. Keď treba výmenu ukázať hneď, dajte súboru nový názov.
+- **Cache:** CSS a JS si prehliadač pri každej návšteve overí (nezmenené znova
+  nesťahuje), fotky, videá a 3D modely si pamätá 7 dní. Keď treba výmenu ukázať hneď, dajte súboru nový názov.
 - **Recenzie** sa zobrazia až po nastavení `approved` na `true` v Supabase.
+- **Skákanie pri posúvaní na telefóne:** otvorte domovskú stránku s `?debug` na
+  konci adresy. Tlačidlo Diagnostika ukáže, čo sa v danom momente zmenilo.

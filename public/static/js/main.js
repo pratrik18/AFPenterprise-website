@@ -58,6 +58,12 @@ document.fonts?.ready.then(refreshRestoredScrollEffects);
 onLayoutResize(refreshRestoredScrollEffects);
 
 
+// Diagnostics of scroll jumps for testing on a phone: open the page with ?debug.
+if (new URLSearchParams(window.location.search).has('debug')) {
+  window.addEventListener('load', () => import('./scroll-debug.js'));
+}
+
+
 // Reviews carousel loops endlessly. Desktop shows three cards; mobile is swipeable.
 document.addEventListener('DOMContentLoaded', () => {
   const track = document.querySelector('#reviewsTrack');

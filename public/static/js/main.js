@@ -148,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const styles = window.getComputedStyle(track);
     const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-    loopStep = originals[0].getBoundingClientRect().width + gap;
+    loopStep = originals[0].offsetWidth + gap;
     const visibleCards = Math.ceil(track.clientWidth / loopStep);
     const cloneCount = Math.max(visibleCards * 2, visibleCards + 1);
     const makeClone = (review) => {
@@ -189,8 +189,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // Moving the loop back to its start under a finger, or while the browser is
+  // still gliding to the nearest review, would stop the motion.
+  let trackTouched = false;
+  ['touchstart', 'touchend', 'touchcancel'].forEach((type) => {
+    track.addEventListener(type, (event) => {
+      trackTouched = event.touches.length > 0;
+      if (!trackTouched) scheduleNormalization();
+    }, { passive: true });
+  });
+
+  const isSettled = () => !mobileLayout.matches ||
+    Array.from(track.children).some((card) => Math.abs(cardScrollPosition(card) - track.scrollLeft) < 2);
+
   const finishMove = () => {
     window.clearTimeout(normalizationTimer);
+    if (trackTouched) return;
+    if (!isSettled()) {
+      scheduleNormalization();
+      return;
+    }
     window.clearTimeout(moveWatchdog);
     normalizeLoopPosition();
     isMoving = false;
@@ -199,7 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const scheduleNormalization = () => {
     window.clearTimeout(normalizationTimer);
-    normalizationTimer = window.setTimeout(finishMove, 140);
+    normalizationTimer = window.setTimeout(finishMove, mobileLayout.matches ? 220 : 140);
   };
 
   const processQueuedMove = () => {

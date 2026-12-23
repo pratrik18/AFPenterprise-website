@@ -164,6 +164,17 @@
 /* On phones it is the review currently shown (set in main.js); tapping has no
    effect. */
 @media (max-width: 700px) {
+  .review-card,
+  .review-card :is(.review-card__stars, .review-card__author, .review-card__role) {
+    transition-duration: 450ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* The turning light is large; run it only on the review being read. */
+  .review-card:not(.review-card--active)::before {
+    animation-play-state: paused;
+  }
+
   .review-card--active {
     transform: translateY(-3px);
 
@@ -224,6 +235,7 @@
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     touch-action: pan-x pan-y;
+    scroll-behavior: auto;
   }
 
   .reviews-carousel:not(.reviews-carousel--static) .reviews-carousel__arrow {
@@ -247,11 +259,36 @@
     flex: 0 0 88%;
     width: 88%;
     scroll-snap-align: center;
+    scroll-snap-stop: always;
     border-color: rgba(244, 242, 237, 0.3);
   }
 
   .reviews-carousel--static .review-card {
     flex: initial;
+  }
+}
+
+/* Neighbouring reviews fade and shrink with the movement of the finger. The
+   browser does it itself, without a script. */
+@supports (animation-timeline: view(inline)) {
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .reviews-carousel:not(.reviews-carousel--static) .review-card {
+      animation: review-pass 1ms linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes review-pass {
+  0%,
+  100% {
+    opacity: 0.4;
+    scale: 0.92;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1;
   }
 }
 

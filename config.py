@@ -11,6 +11,8 @@ IMAGE_VARIANTS_FILE = BASE_DIR / 'data' / 'image_variants.json'
 WORK_PROJECTS_FILE = BASE_DIR / 'data' / 'work_projects.json'
 
 SITE_URL = 'https://www.afpstudio.eu'
+# Photo shown when a page without its own project is shared on social networks.
+DEFAULT_SHARE_IMAGE = 'images/work_images/BMW_E30/background/e30 (1 of 1)-5(1).webp'
 MAX_CONTENT_LENGTH = 16 * 1024  # 16 KB per request
 
 CONTACT_NOTIFICATION_RECIPIENTS = [

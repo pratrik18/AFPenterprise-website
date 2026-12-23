@@ -55,6 +55,8 @@
     content="{{ t('meta.description') }}"
   >
 
+  {% set page_title = t('meta.title') %}
+  {% set page_description = t('meta.description') %}
   {% include 'components/seo-links.html' %}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{{ project.title }} | AFP Studio</title>
   <meta name="description" content="{{ t('work.project.description').replace('{title}', project.title) }}">
+  {% set page_title = project.title ~ ' | AFP Studio' %}
+  {% set page_description = t('work.project.description').replace('{title}', project.title) %}
   {% include 'components/seo-links.html' %}
   <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">

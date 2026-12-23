@@ -8,7 +8,7 @@ import json
 from flask import url_for
 from markupsafe import Markup
 
-from config import IMAGE_VARIANTS_FILE
+from config import DEFAULT_SHARE_IMAGE, IMAGE_VARIANTS_FILE, SITE_URL
 
 POSTER_MAX_WIDTH = 960
 
@@ -49,8 +49,29 @@ def poster_url(filename):
     return _static(max(suitable, key=lambda item: item['width'])['src'] if suitable else filename)
 
 
+def share_source(project=None):
+    """Photo that represents a page when its link is shared (Open Graph)."""
+    if project:
+        hero = project['hero_background']
+        if hero['type'] == 'image':
+            return hero['src']
+        if project['thumbnail_type'] == 'image':
+            return project['thumbnail']
+    return DEFAULT_SHARE_IMAGE
+
+
+def share_image_url(project=None):
+    """Absolute URL of the 1200x630 preview, or None if it was not generated."""
+    for source in (share_source(project), DEFAULT_SHARE_IMAGE):
+        preview = VARIANTS.get(source, {}).get('share')
+        if preview:
+            return SITE_URL + _static(preview)
+    return None
+
+
 def init_app(app):
     app.jinja_env.globals.update(
         img_attrs=img_attrs,
         poster_url=poster_url,
+        share_image_url=share_image_url,
     )

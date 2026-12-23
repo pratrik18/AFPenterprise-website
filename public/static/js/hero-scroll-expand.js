@@ -1,4 +1,4 @@
-import { getViewportHeight, onLayoutResize } from './viewport.js';
+import { getViewportHeight, isTouchDevice, onLayoutResize } from './viewport.js';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -156,9 +156,37 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.setAttribute('aria-hidden', overlayEnter > 0.95 ? 'false' : 'true');
   };
 
+  // A finger moves the page in uneven steps. Touch devices follow it smoothly
+  // on every frame instead of jumping from step to step.
+  const smoothingMs = 70;
+  let targetProgress = 0;
+  let smoothingFrame = 0;
+  let previousTime = 0;
+
+  const smoothProgress = (time) => {
+    const elapsed = Math.max(0, Math.min(time - previousTime, 50));
+    previousTime = time;
+    currentProgress += (targetProgress - currentProgress) * (1 - Math.exp(-elapsed / smoothingMs));
+
+    const settled = Math.abs(targetProgress - currentProgress) < 0.0005;
+    if (settled) currentProgress = targetProgress;
+    applyProgress(currentProgress);
+    smoothingFrame = settled ? 0 : requestAnimationFrame(smoothProgress);
+  };
+
   const onScroll = () => {
     if (!heroNearby) return;
     const progress = readScrollState();
+
+    if (isTouchDevice()) {
+      targetProgress = progress;
+      if (!smoothingFrame && Math.abs(targetProgress - currentProgress) >= 0.0001) {
+        previousTime = performance.now();
+        smoothingFrame = requestAnimationFrame(smoothProgress);
+      }
+      return;
+    }
+
     if (Math.abs(progress - currentProgress) < 0.0001) return;
 
     currentProgress = progress;

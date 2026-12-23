@@ -1,4 +1,4 @@
-import { getViewportHeight, onLayoutResize } from './viewport.js';
+import { getViewportHeight, isTouchDevice, onLayoutResize } from './viewport.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('[data-camera-section]');
@@ -60,7 +60,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const zoomState = { progress: 0 };
   const initialCameraDistance = 3.6;
   const zoomCameraDistance = 0.72;
-  const scrollScrub = true;
+  // A finger moves the page in uneven steps. On touch devices the animation
+  // catches up over a moment, which fills in the frames between the steps.
+  const scrollScrub = isTouchDevice() ? 0.3 : true;
   const postRotationHold = 1.35;
 
   const removeCameraExperience = () => {

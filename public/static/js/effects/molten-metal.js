@@ -29,8 +29,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const MAX_DPR = isCoarsePointer ? 1 : 1.25;
 
       // Animácia pozadia zostáva plynulá pri nižšej záťaži GPU.
-      const TARGET_FPS = isCoarsePointer ? 24 : 30;
-      const FRAME_TIME = 1000 / TARGET_FPS;
+      const TARGET_FPS = isCoarsePointer ? 60 : 30;
+      let frameTime = 1000 / TARGET_FPS;
+      // Screen refreshes are not perfectly regular. Without a tolerance every
+      // slightly early one would be skipped and the motion would stutter.
+      const FRAME_TOLERANCE = 3;
 
 
       // ======================================================
@@ -723,6 +726,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let lastFrame = 0;
 
+      let averageFrame = 1000 / TARGET_FPS;
+
       const startTime =
         performance.now();
 
@@ -742,13 +747,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
         // ================================================
-        // 30 FPS LIMIT
+        // FPS LIMIT
         // ================================================
 
+        const elapsed = time - lastFrame;
+
         if (
-          time -
-          lastFrame <
-          FRAME_TIME
+          elapsed <
+          frameTime - FRAME_TOLERANCE
         ) {
 
           raf =
@@ -760,6 +766,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         }
 
+
+        // A phone that cannot keep 60 FPS looks smoother at an even 30.
+        if (isCoarsePointer && elapsed < 250) {
+          averageFrame += (elapsed - averageFrame) * 0.03;
+          if (averageFrame > 24) frameTime = 1000 / 30;
+        }
 
         lastFrame =
           time;

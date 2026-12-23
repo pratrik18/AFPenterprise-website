@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{{ t('service.promo.meta_title') }}</title>
   <meta name="description" content="{{ t('service.promo.meta_description') }}">
-  <link rel="canonical" href="https://www.afpstudio.eu/promo-sluzieb">
+  {% include 'components/seo-links.html' %}
   <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

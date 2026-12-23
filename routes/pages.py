@@ -1,16 +1,22 @@
-"""Public pages."""
-from flask import Blueprint, abort, render_template
+"""Public pages. Registered twice, for Slovak and for English URLs."""
+from flask import Blueprint, abort, redirect, render_template, request
 
-from i18n import PAGES
+from i18n import SLOVAK_PAGES, cookie_language, page_url
 from services.reviews import get_approved_reviews
 from services.work_projects import get_work_projects
 
-pages = Blueprint(PAGES, __name__)
+pages = Blueprint(SLOVAK_PAGES, __name__)
 
 
 @pages.get('/')
 def home():
-    return render_template('index.html', reviews=get_approved_reviews())
+    # Returning visitors who chose English go straight to the English homepage.
+    if request.blueprint == SLOVAK_PAGES and cookie_language() == 'en':
+        query = request.query_string.decode('utf-8', errors='replace')
+        response = redirect(page_url('home', 'en') + (f'?{query}' if query else ''))
+    else:
+        response = render_template('index.html', reviews=get_approved_reviews())
+    return response, {'Vary': 'Cookie'}
 
 
 @pages.get('/work')

@@ -1,7 +1,7 @@
 """Language switch: remembers the choice and returns to the same page."""
 from flask import Blueprint, make_response, redirect, request
 
-from i18n import LANGUAGE_COOKIE, page_url
+from i18n import LANGUAGE_COOKIE, localize_path, page_url
 from translations import SUPPORTED_LANGUAGES
 
 language = Blueprint('language', __name__)
@@ -26,7 +26,7 @@ def set_language(language):
         return redirect(page_url('home', 'sk'))
 
     destination = safe_local_path(request.args.get('next', '/'))
-    response = make_response(redirect(destination))
+    response = make_response(redirect(localize_path(destination, language)))
     response.set_cookie(
         LANGUAGE_COOKIE,
         language,

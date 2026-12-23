@@ -12,10 +12,11 @@ SITEMAP_PAGES = ('home', 'work', 'auto_moto_service', 'promo_service', 'simplifi
 
 @seo.get('/sitemap.xml')
 def sitemap_xml():
-    urls = [SITE_URL + page_url(page) for page in SITEMAP_PAGES]
-    urls += [
-        SITE_URL + page_url('work_project', project_slug=project['slug'])
-        for project in get_work_projects()
+    entries = [(page, {}) for page in SITEMAP_PAGES]
+    entries += [('work_project', {'project_slug': item['slug']}) for item in get_work_projects()]
+    urls = [
+        {language: SITE_URL + page_url(page, language, **values) for language in ('sk', 'en')}
+        for page, values in entries
     ]
 
     response = current_app.response_class(

@@ -26,7 +26,10 @@ limiter.init_app(app)
 i18n.init_app(app)
 errors.init_app(app)
 
+# Every page exists twice: Slovak at /... and English at /en/...
 app.register_blueprint(pages)
+app.register_blueprint(pages, url_prefix='/en', name=i18n.ENGLISH_PAGES)
+
 app.register_blueprint(language)
 app.register_blueprint(contact)
 app.register_blueprint(reviews)

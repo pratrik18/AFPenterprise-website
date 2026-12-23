@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{{ project.title }} | AFP Studio</title>
   <meta name="description" content="{{ t('work.project.description').replace('{title}', project.title) }}">
-  <link rel="canonical" href="https://www.afpstudio.eu{{ page_url('work_project', project_slug=project.slug) }}">
+  {% include 'components/seo-links.html' %}
   <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

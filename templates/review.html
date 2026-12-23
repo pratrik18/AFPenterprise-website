@@ -7,6 +7,7 @@
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png') }}">
   <title>{{ t('review.meta.title') }}</title>
   <meta name="description" content="{{ t('review.meta.description') }}">
+  {% include 'components/seo-links.html' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">

@@ -108,13 +108,15 @@
 }
 
 .camera-message-section {
+  --camera-lens-color: #080808;
+  --camera-message-final-color: var(--bg);
   --camera-message-distance: 135svh;
 
   position: relative;
   z-index: 2;
-  margin-top: -100svh;
+  margin-top: -235svh;
   height: calc(100svh + var(--camera-message-distance));
-  background: var(--bg);
+  background: transparent;
 }
 
 .camera-message__viewport {
@@ -126,20 +128,15 @@
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background: var(--bg);
+  background: transparent;
 }
 
-.camera-message__viewport::before {
+.camera-message__backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(
-    ellipse at 50% 50%,
-    rgba(113, 75, 105, 0.2) 0%,
-    rgba(113, 75, 105, 0.06) 38%,
-    transparent 70%
-  );
-  content: "";
+  background: var(--camera-lens-color);
+  opacity: 1;
   pointer-events: none;
 }
 

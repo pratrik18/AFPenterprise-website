@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ lang }}" class="simplified-page">
+<html lang="{{ lang }}" class="order-page">
 
 <head>
 
@@ -37,13 +37,9 @@
 
   <link
     rel="stylesheet"
-    href="{{ url_for('static', filename='simplified.css') }}"
+    href="{{ url_for('static', filename='order.css') }}"
   >
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
-  <link
-    rel="stylesheet"
-    href="{{ url_for('static', filename='css/top-gradient.css') }}"
-  >
   <link
     rel="stylesheet"
     href="{{ url_for('static', filename='css/effects/specular-button.css') }}"
@@ -56,17 +52,6 @@
   {% include 'components/navbar.html' %}
 
   <main class="chooser">
-
-    <header class="topbar">
-      <a class="brand" href="{{ page_url('home') }}" aria-label="{{ t('chooser.brand') }}">
-        <img
-          src="{{ url_for('static', filename='images/AFP-logo-light-512.png') }}"
-          alt="AFP Studio"
-        >
-      </a>
-
-      <span class="topbar__note">{{ t('chooser.note') }}</span>
-    </header>
 
     <form
       id="serviceForm"
@@ -87,7 +72,6 @@
 
       <section class="wizard-panel" data-wizard-step="1" aria-labelledby="typeTitle">
       <h2 class="step-title" id="typeTitle" tabindex="-1">
-        <span>01</span>
         {{ t('chooser.step.services') }}
       </h2>
 
@@ -124,7 +108,6 @@
 
       <section class="wizard-panel" data-wizard-step="2" aria-labelledby="detailsTitle" hidden>
       <h2 class="details-title" id="detailsTitle" tabindex="-1">
-        <span>02</span>
         {{ t('chooser.step.details') }}
       </h2>
 
@@ -200,7 +183,7 @@
   </main>
 
   <script
-    src="{{ url_for('static', filename='simplified.js') }}"
+    src="{{ url_for('static', filename='order.js') }}"
     defer
   ></script>
   <script type="module" src="{{ url_for('static', filename='js/viewport.js') }}"></script>

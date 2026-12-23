@@ -56,7 +56,7 @@ a promo služieb. Stránka je v slovenčine a angličtine.
 | `/work/project/<projekt>` | `/en/work/project/<projekt>` | detail projektu |
 | `/auto-moto-estetika` | `/en/auto-moto-estetika` | služba |
 | `/promo-sluzieb` | `/en/promo-sluzieb` | služba |
-| `/simplified` | `/en/simplified` | objednávka služby |
+| `/order` | `/en/order` | objednávka služby (stará adresa `/simplified` sem presmeruje) |
 | `/review` | `/en/review` | formulár na recenziu |
 
 Jazyk určuje adresa. V šablónach preto odkazujte na stránky cez

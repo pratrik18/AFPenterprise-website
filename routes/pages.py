@@ -42,9 +42,15 @@ def promo_service():
     return render_template('promo-sluzieb.html')
 
 
+@pages.get('/order')
+def order():
+    return render_template('order.html')
+
+
 @pages.get('/simplified')
-def simplified():
-    return render_template('simplified.html')
+def old_order():
+    # Former address of the order page, kept for old links and search engines.
+    return redirect(page_url('order'), 301)
 
 
 @pages.get('/review')

@@ -7,7 +7,7 @@ from services.work_projects import get_work_projects
 
 seo = Blueprint('seo', __name__)
 
-SITEMAP_PAGES = ('home', 'work', 'auto_moto_service', 'promo_service', 'simplified')
+SITEMAP_PAGES = ('home', 'work', 'auto_moto_service', 'promo_service', 'order')
 
 
 @seo.get('/sitemap.xml')

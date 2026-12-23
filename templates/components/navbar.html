@@ -47,9 +47,9 @@
       </div>
 
       <a
-        class="site-nav__link{% if current_page == 'simplified' %} is-active{% endif %}"
-        href="{{ page_url('simplified') }}"
-        {% if current_page == 'simplified' %}aria-current="page"{% endif %}
+        class="site-nav__link{% if current_page == 'order' %} is-active{% endif %}"
+        href="{{ page_url('order') }}"
+        {% if current_page == 'order' %}aria-current="page"{% endif %}
       >{{ t('nav.order') }}</a>
 
       {% include 'components/language-switch.html' %}

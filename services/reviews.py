@@ -1,14 +1,14 @@
 """Reading and storing customer reviews."""
 from flask import current_app
 
-from supabase_client import supabase
+from supabase_client import get_supabase
 
 
 def get_approved_reviews():
     """Approved reviews, newest first. An outage must not break the homepage."""
     try:
         response = (
-            supabase
+            get_supabase()
             .table("reviews")
             .select("name, rating, review, service, created_at")
             .eq("approved", True)
@@ -23,7 +23,7 @@ def get_approved_reviews():
 
 def save_review(name, rating, review, service):
     """Store a review; it is published only after manual approval."""
-    supabase.table("reviews").insert({
+    get_supabase().table("reviews").insert({
         "name": name,
         "rating": rating,
         "review": review,

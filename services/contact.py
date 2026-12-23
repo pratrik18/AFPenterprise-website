@@ -5,11 +5,11 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from config import CONTACT_NOTIFICATION_RECIPIENTS
-from supabase_client import supabase
+from supabase_client import get_supabase
 
 
 def save_contact_request(name, email, category, message):
-    supabase.table('contact_requests').insert({
+    get_supabase().table('contact_requests').insert({
         'Name': name,
         'Email': email,
         'Category': category,

@@ -124,6 +124,8 @@ def set_language(language):
         not destination.startswith('/')
         or destination.startswith('//')
         or '\\' in destination
+        # Browsers strip tabs/newlines, which can turn '/\t/host' into '//host'.
+        or any(ord(char) < 32 or ord(char) == 127 for char in destination)
     ):
         destination = '/'
 

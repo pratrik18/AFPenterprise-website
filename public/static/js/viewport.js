@@ -41,6 +41,24 @@ export const onLayoutResize = (listener) => {
   return () => listeners.delete(listener);
 };
 
+// Demanding preparations hold the page up for a moment. This waits until the
+// visitor stops scrolling, or until isUrgent() says there is no time left.
+export const whenStill = (isUrgent) => new Promise((resolve) => {
+  let timer = 0;
+  const finish = () => {
+    window.clearTimeout(timer);
+    window.removeEventListener('scroll', wait);
+    resolve();
+  };
+  const wait = () => {
+    window.clearTimeout(timer);
+    if (isUrgent()) finish();
+    else timer = window.setTimeout(finish, 140);
+  };
+  window.addEventListener('scroll', wait, { passive: true });
+  wait();
+});
+
 const freezeStylesheetHeight = () => {
   const rootStyle = document.documentElement.style;
   if (isTouchDevice()) rootStyle.setProperty('--svh', `${getViewportHeight('svh') / 100}px`);

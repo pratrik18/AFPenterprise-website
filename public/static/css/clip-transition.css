@@ -1,0 +1,47 @@
+/* ============================================================
+   TEAM → CONTACT: FALLING PAPER CLIP
+   The scene is drawn by js/clip-transition.js.
+============================================================ */
+
+.clip-transition {
+  --clip-paper: #fff;
+  /* The script sets the height with the mobile address bar hidden. */
+  --clip-stage-height: calc(100 * var(--svh));
+  /* How long the clip falls: about 3 to 4 seconds of scrolling. */
+  --clip-scroll-distance: calc(240 * var(--svh));
+
+  position: relative;
+  height: calc(var(--clip-stage-height) + var(--clip-scroll-distance));
+  /* The light strip hides a possible hairline above the contact section. */
+  background: linear-gradient(var(--bg) calc(100% - 2px), var(--clip-paper) 0);
+}
+
+.clip-transition__stage {
+  position: sticky;
+  top: 0;
+  height: var(--clip-stage-height);
+  overflow: hidden;
+}
+
+.clip-transition__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clip-transition[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .clip-transition {
+    --clip-scroll-distance: calc(210 * var(--svh));
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .clip-transition {
+    display: none;
+  }
+}

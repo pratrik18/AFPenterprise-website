@@ -1,6 +1,7 @@
 import { isTouchDevice, onLayoutResize } from './viewport.js';
 import './navbar.js';
 import './contact.js';
+import './contact-logo.js';
 import './portfolio.js';
 import './portfolio-scroll.js';
 import './camera-scroll.js';
@@ -8,6 +9,7 @@ import './hero-scroll-expand.js';
 import './project-scroll.js';
 import './holo-choices.js';
 import './reveal.js';
+import './clip-transition.js';
 
 import './effects/magic-bento.js';
 import './effects/specular-button.js';

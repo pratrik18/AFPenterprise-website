@@ -5,7 +5,7 @@
 
   <meta charset="UTF-8">
 
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     (() => {
       const navigation = performance.getEntriesByType?.('navigation')?.[0];
       const isReload = navigation?.type === 'reload' ||
@@ -82,7 +82,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/effects/specular-button.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/camera-scroll.css') }}">
 
-  <script type="importmap">
+  <script type="importmap" nonce="{{ csp_nonce() }}">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",

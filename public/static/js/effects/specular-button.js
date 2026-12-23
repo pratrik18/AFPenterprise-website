@@ -39,7 +39,7 @@
   }
 
 
-  import('https://esm.sh/ogl')
+  import('https://esm.sh/ogl@1.0.11')
     .then(
       ({
         Renderer,

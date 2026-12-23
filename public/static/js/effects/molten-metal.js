@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
 
-  import('https://esm.sh/ogl')
+  import('https://esm.sh/ogl@1.0.11')
     .then(({ Renderer, Program, Mesh, Triangle }) => {
 
       if (!moltenBg.isConnected) return;

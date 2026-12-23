@@ -12,10 +12,73 @@
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 64px;
+  position: relative;
 }
 .contact-info { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
 .contact-info a { font-family: var(--font-mono); font-size: 17px; color: var(--text); }
 .contact-info a:hover { color: var(--accent); }
+
+.contact-logo {
+  display: block;
+  width: min(100%, 360px);
+  height: auto;
+  margin-top: 40px;
+}
+
+/* Note under the logo and the arrow from it to the name field. */
+.contact-note {
+  display: block;
+  width: min(92%, 305px);
+  height: auto;
+  margin: 26px 0 0 18px;
+}
+
+.contact-arrow {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.contact-note path,
+.contact-arrow path {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contact-note path {
+  stroke-width: 6.5;
+}
+
+.contact-arrow path {
+  stroke-width: 2.2;
+}
+
+.is-unwritten path {
+  opacity: 0;
+}
+
+.contact-logo--waiting polyline {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+
+@media (max-width: 760px) {
+  .contact-logo {
+    width: min(82%, 300px);
+    margin-top: 28px;
+  }
+
+  .contact-note {
+    width: min(72%, 250px);
+    margin: 20px 0 0 8px;
+  }
+}
 
 .contact-form { display: flex; flex-direction: column; gap: 18px; }
 .form-row { display: flex; flex-direction: column; gap: 8px; }

@@ -1,8 +1,9 @@
 """Public pages."""
-from flask import Blueprint, render_template
+from flask import Blueprint, abort, render_template
 
 from i18n import PAGES
 from services.reviews import get_approved_reviews
+from services.work_projects import get_work_projects
 
 pages = Blueprint(PAGES, __name__)
 
@@ -10,6 +11,19 @@ pages = Blueprint(PAGES, __name__)
 @pages.get('/')
 def home():
     return render_template('index.html', reviews=get_approved_reviews())
+
+
+@pages.get('/work')
+def work():
+    return render_template('work.html', projects=get_work_projects())
+
+
+@pages.get('/work/project/<project_slug>')
+def work_project(project_slug):
+    project = next((item for item in get_work_projects() if item['slug'] == project_slug), None)
+    if project is None:
+        abort(404)
+    return render_template('work-project.html', project=project)
 
 
 @pages.get('/auto-moto-estetika')

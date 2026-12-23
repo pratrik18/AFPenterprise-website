@@ -7,6 +7,7 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / 'public' / 'static'
+WORK_PROJECTS_FILE = BASE_DIR / 'data' / 'work_projects.json'
 
 SITE_URL = 'https://www.afpstudio.eu'
 MAX_CONTENT_LENGTH = 16 * 1024  # 16 KB per request

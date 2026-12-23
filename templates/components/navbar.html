@@ -16,6 +16,11 @@
         href="{{ page_url('home') }}#hero"
         {% if current_page == 'home' %}aria-current="page"{% endif %}
       >{{ t('nav.home') }}</a>
+      <a
+        class="site-nav__link{% if current_page in ['work', 'work_project'] %} is-active{% endif %}"
+        href="{{ page_url('work') }}"
+        {% if current_page in ['work', 'work_project'] %}aria-current="page"{% endif %}
+      >{{ t('nav.work') }}</a>
 
       <div class="site-nav__services">
         <button

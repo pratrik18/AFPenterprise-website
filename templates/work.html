@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="work-listing-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ t('work.meta.title') }}</title>
+  <meta name="description" content="{{ t('work.meta.description') }}">
+  <link rel="canonical" href="https://www.afpstudio.eu/work">
+  <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/work.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
+</head>
+<body class="work-page-body">
+  {% include 'components/navbar.html' %}
+
+  <main class="work-gallery">
+    <div class="work-project-grid" aria-label="{{ t('work.meta.title') }}">
+      {% for project in projects %}
+      <a
+        class="work-project-preview work-project-preview--{{ project.slug }}"
+        href="{{ page_url('work_project', project_slug=project.slug) }}"
+        aria-label="{{ project.title }}"
+      >
+        {% if project.thumbnail_type == 'video' %}
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+          tabindex="-1"
+          {% if project.thumbnail_poster %}poster="{{ url_for('static', filename=project.thumbnail_poster) }}"{% endif %}
+        >
+          <source src="{{ url_for('static', filename=project.thumbnail) }}">
+        </video>
+        {% else %}
+        <img
+          src="{{ url_for('static', filename=project.thumbnail) }}"
+          alt="{{ project.title }}"
+          width="900"
+          height="1600"
+          decoding="async"
+          {% if loop.index <= 3 %}loading="eager"{% else %}loading="lazy"{% endif %}
+          {% if loop.first %}fetchpriority="high"{% endif %}
+        >
+        {% endif %}
+        {% if project.brand and project.model %}
+        <span class="work-project-preview__details" aria-hidden="true">
+          <span class="work-project-preview__brand">{{ project.brand }}</span>
+          <span class="work-project-preview__model">{{ project.model }}</span>
+        </span>
+        {% endif %}
+        <span class="work-project-preview__action" aria-hidden="true">{{ t('work.project.preview') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </main>
+
+  <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+</body>
+</html>

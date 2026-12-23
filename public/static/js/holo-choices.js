@@ -276,7 +276,62 @@ void main() {
 
 // Vanilla WebGL2 HoloCard renderer adapted for the service choice cards.
 (() => {
-  const cards = [...document.querySelectorAll('.choice')];
+  const cards = [...document.querySelectorAll('.choice, .service-card--holo')];
+  const serviceCards = cards.filter(card => card.matches('.service-card--holo'));
+  const serviceNavigationKey = 'afp:service-card-navigation';
+  let navigatedFromServiceCard = false;
+
+  serviceCards.forEach(card => {
+    if (!card.matches('a[href]')) return;
+
+    card.addEventListener('click', event => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        card.target === '_blank'
+      ) return;
+
+      navigatedFromServiceCard = true;
+      try {
+        sessionStorage.setItem(serviceNavigationKey, '1');
+      } catch {}
+    });
+  });
+
+  window.addEventListener('pageshow', () => {
+    let returningFromService = navigatedFromServiceCard;
+    navigatedFromServiceCard = false;
+
+    try {
+      if (sessionStorage.getItem(serviceNavigationKey) === '1') {
+        returningFromService = true;
+        sessionStorage.removeItem(serviceNavigationKey);
+      }
+    } catch {}
+
+    if (!returningFromService) return;
+
+    serviceCards.forEach(card => {
+      card.classList.add('service-card--neutral-return');
+      if (document.activeElement === card) card.blur();
+
+      const resumeCardEffects = event => {
+        if (!event.isTrusted) return;
+        card.classList.remove('service-card--neutral-return');
+        card.removeEventListener('pointermove', resumeCardEffects);
+        card.removeEventListener('pointerdown', resumeCardEffects);
+        card.removeEventListener('focus', resumeCardEffects);
+      };
+
+      card.addEventListener('pointermove', resumeCardEffects);
+      card.addEventListener('pointerdown', resumeCardEffects);
+      card.addEventListener('focus', resumeCardEffects);
+    });
+  });
+
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
   const foilColor = [0.76, 0.79, 0.83];

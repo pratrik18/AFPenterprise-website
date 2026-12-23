@@ -2,7 +2,31 @@
 // SPECULAR SUBMIT BUTTON
 // ============================================================
 
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
+  const pointerHandlers = new Set();
+  let pointerListenerAttached = false;
+
+  const dispatchPointerMove = (event) => {
+    pointerHandlers.forEach((handler) => handler(event));
+  };
+
+  const registerPointerHandler = (handler) => {
+    pointerHandlers.add(handler);
+    if (pointerListenerAttached) return;
+
+    window.addEventListener('pointermove', dispatchPointerMove, { passive: true });
+    pointerListenerAttached = true;
+  };
+
+  const unregisterPointerHandler = (handler) => {
+    pointerHandlers.delete(handler);
+    if (pointerHandlers.size || !pointerListenerAttached) return;
+
+    window.removeEventListener('pointermove', dispatchPointerMove);
+    pointerListenerAttached = false;
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
 
   const specularButtons =
     document.querySelectorAll(
@@ -15,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  import('https://esm.sh/ogl')
+  import('https://esm.sh/ogl@1.0.11')
     .then(
       ({
         Renderer,
@@ -298,8 +322,11 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
 
+          const buttonStyles = getComputedStyle(btn);
           const lineColor =
-            new Color('#ffffff');
+            new Color(
+              buttonStyles.getPropertyValue('--sb-line-color').trim() || '#ffffff'
+            );
 
 
           const baseColor =
@@ -443,6 +470,13 @@ document.addEventListener('DOMContentLoaded', () => {
               btn.getBoundingClientRect();
             const fxRect =
               fx.getBoundingClientRect();
+            const buttonStyle =
+              window.getComputedStyle(btn);
+            const radiusValue =
+              parseFloat(buttonStyle.borderTopLeftRadius) || 0;
+            const radius = buttonStyle.borderTopLeftRadius.includes('%')
+              ? radiusValue / 100 * Math.min(rect.width, rect.height)
+              : radiusValue;
 
 
             renderer.setSize(
@@ -469,6 +503,13 @@ document.addEventListener('DOMContentLoaded', () => {
                   rect.height / 2
                 ) * dpr
               ];
+
+            program.uniforms
+              .uRadius.value = Math.min(
+                radius,
+                rect.width / 2,
+                rect.height / 2
+              ) * dpr;
 
           };
 
@@ -582,11 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
             };
 
 
-          window.addEventListener(
-            'pointermove',
-            onPointerMove,
-            { passive: true }
-          );
+          registerPointerHandler(onPointerMove);
 
 
           const visibilityObserver =
@@ -619,7 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (rafId) cancelAnimationFrame(rafId);
             resizeObserver.disconnect();
             visibilityObserver?.disconnect();
-            window.removeEventListener('pointermove', onPointerMove);
+            unregisterPointerHandler(onPointerMove);
             document.removeEventListener('visibilitychange', onVisibilityChange);
             gl.getExtension('WEBGL_lose_context')?.loseContext();
           }, { once: true });
@@ -634,4 +671,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
-});
+  });
+})();

@@ -13,7 +13,7 @@
   --radius:    10px;
   --transition: 0.25s ease;
 
-  --font-display: 'Bungee', cursive;
+  --font-display: Arial, sans-serif;
   --font-body: 'Arvo', serif;
   --font-mono: var(--font-body);
 }
@@ -184,6 +184,23 @@ body::after {
 .review-card__head {
   max-width: 680px;
   margin-bottom: 44px;
+}
+
+.review-language-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.review-language-row .section__index {
+  margin-bottom: 12px;
+}
+
+.review-language-row .language-switch {
+  flex: none;
+  margin: 0;
+  color: var(--text);
 }
 
 .section__index {

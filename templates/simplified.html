@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="{{ lang }}" class="simplified-page">
 
 <head>
 
@@ -10,12 +10,16 @@
     content="width=device-width, initial-scale=1.0, viewport-fit=cover"
   >
 
-  <title>AFP výber služby</title>
+  <title>{{ t('chooser.meta.title') }}</title>
 
   <meta
     name="description"
-    content="Vyberte si fotografickú alebo video službu AFP a pošlite nám nezáväzný dopyt."
+    content="{{ t('chooser.meta.description') }}"
   >
+
+  {% set page_title = t('chooser.meta.title') %}
+  {% set page_description = t('chooser.meta.description') %}
+  {% include 'components/seo-links.html' %}
 
   <link
     rel="icon"
@@ -27,13 +31,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Bungee&family=Arvo:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=Roboto+Slab:wght@400;700&display=swap"
     rel="stylesheet"
   >
 
   <link
     rel="stylesheet"
     href="{{ url_for('static', filename='simplified.css') }}"
+  >
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/top-gradient.css') }}"
   >
   <link
     rel="stylesheet"
@@ -44,145 +53,138 @@
 
 <body>
 
+  {% include 'components/navbar.html' %}
+
   <main class="chooser">
 
     <header class="topbar">
-      <a class="brand" href="/" aria-label="AFP Studio — domov">
+      <a class="brand" href="{{ page_url('home') }}" aria-label="{{ t('chooser.brand') }}">
         <img
           src="{{ url_for('static', filename='images/AFP-logo-light-512.png') }}"
           alt="AFP Studio"
         >
       </a>
 
-      <span class="topbar__note">Foto &amp; video štúdio · Slovensko</span>
+      <span class="topbar__note">{{ t('chooser.note') }}</span>
     </header>
 
-    <section class="intro" aria-labelledby="title" data-wizard-step="0">
-      <div class="ghost-fibers-container" aria-hidden="true">
-        <canvas class="ghost-fibers-canvas"></canvas>
-      </div>
+    <form
+      id="serviceForm"
+      class="flow"
+      data-type-empty="{{ t('chooser.summary.type_empty') }}"
+      data-contact-empty="{{ t('chooser.summary.contact_empty') }}"
+      data-choose-service="{{ t('chooser.choose_service') }}"
+      data-sending="{{ t('chooser.sending') }}"
+      data-sending-status="{{ t('chooser.sending_status') }}"
+      data-send-failed="{{ t('chooser.send_failed') }}"
+      data-generic-error="{{ t('chooser.generic_error') }}"
+      data-success-eyebrow="{{ t('chooser.success_eyebrow') }}"
+      data-success-title="{{ t('chooser.success_title') }}"
+      data-success-exit="{{ t('chooser.success_exit') }}"
+    >
 
-      <h1 id="title" tabindex="-1">
-        Čo pre vás
-        <em>spravíme?</em>
-      </h1>
-      <button
-        class="intro__start specular-submit specular-submit--lg"
-        type="button"
-        data-next="1"
-        style="--sb-radius: 18px; --sb-tint: #ffffff; --sb-tint-opacity: .04; --sb-text-color: #f5f5f5;"
-      >
-        <span class="specular-submit__fx" aria-hidden="true"></span>
-        <span class="specular-submit__label">Poďme na to</span>
-      </button>
-    </section>
+      <input type="hidden" name="language" value="{{ lang }}">
 
-    <form id="serviceForm" class="flow">
-
-      <section class="wizard-panel" data-wizard-step="1" aria-labelledby="typeTitle" hidden>
+      <section class="wizard-panel" data-wizard-step="1" aria-labelledby="typeTitle">
       <h2 class="step-title" id="typeTitle" tabindex="-1">
         <span>01</span>
-        Čo potrebujete?
+        {{ t('chooser.step.services') }}
       </h2>
 
       <fieldset class="step" aria-labelledby="typeTitle">
 
         <div class="choices">
           <label class="choice">
-            <input type="checkbox" name="type" value="Fotografie">
-            <span class="choice__icon" aria-hidden="true">◉</span>
-            <span class="choice__title">Fotografie</span>
+            <input type="checkbox" name="type" value="Auto a moto estetika" data-label="{{ t('chooser.service.automotive') }}">
+            <span class="choice__title">{{ t('chooser.service.automotive') }}</span>
             <span class="choice__check" aria-hidden="true">✓</span>
             <canvas class="choice__foil" aria-hidden="true"></canvas>
           </label>
 
           <label class="choice">
-            <input type="checkbox" name="type" value="Video">
-            <span class="choice__icon" aria-hidden="true">▶</span>
-            <span class="choice__title">Video</span>
+            <input type="checkbox" name="type" value="Promo služieb" data-label="{{ t('chooser.service.promo') }}">
+            <span class="choice__title">{{ t('chooser.service.promo') }}</span>
             <span class="choice__check" aria-hidden="true">✓</span>
             <canvas class="choice__foil" aria-hidden="true"></canvas>
           </label>
 
           <label class="choice">
-            <input type="checkbox" name="type" value="Edit">
-            <span class="choice__icon" aria-hidden="true">✎</span>
-            <span class="choice__title">Edit</span>
+            <input type="checkbox" name="type" value="Chcem to po svojom" data-label="{{ t('chooser.service.custom') }}">
+            <span class="choice__title">{{ t('chooser.service.custom') }}</span>
             <span class="choice__check" aria-hidden="true">✓</span>
             <canvas class="choice__foil" aria-hidden="true"></canvas>
           </label>
         </div>
       </fieldset>
 
-      <nav class="wizard-nav" aria-label="Navigácia formulára">
-        <button type="button" class="wizard-nav__back" data-back="0">Späť</button>
-        <button type="button" class="wizard-nav__next" data-next="2">Ďalej</button>
+      <nav class="wizard-nav" aria-label="{{ t('chooser.steps_aria') }}">
+        <button type="button" class="wizard-nav__next" data-next="2">{{ t('chooser.next') }}</button>
       </nav>
       </section>
 
       <section class="wizard-panel" data-wizard-step="2" aria-labelledby="detailsTitle" hidden>
       <h2 class="details-title" id="detailsTitle" tabindex="-1">
         <span>02</span>
-        Povedzte nám základné informácie
+        {{ t('chooser.step.details') }}
       </h2>
 
       <fieldset class="step step--details" aria-labelledby="detailsTitle">
 
         <div class="fields">
           <label>
-            Meno a priezvisko
-            <input name="name" autocomplete="name" maxlength="120" placeholder="Ako vás oslovujeme?" required>
+            {{ t('chooser.name') }}
+            <input name="name" autocomplete="name" maxlength="120" placeholder="{{ t('chooser.name_placeholder') }}" required>
           </label>
 
           <label>
-            E-mail
-            <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="vas@email.sk" required>
+            {{ t('chooser.email') }}
+            <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="{{ t('chooser.email_placeholder') }}" required>
           </label>
 
           <label class="wide">
-            Čo plánujete?
-            <textarea name="message" rows="4" maxlength="4900" placeholder="Opíšte, čo potrebujete, kde a kedy." required></textarea>
+            {{ t('chooser.message_label') }}
+            <textarea name="message" rows="4" maxlength="4900" placeholder="{{ t('chooser.message_placeholder') }}" required></textarea>
           </label>
         </div>
 
         <label class="consent">
           <input type="checkbox" name="privacy_acknowledgement" required>
           <span>
-            Oboznámil/a som sa s informáciami o spracúvaní osobných údajov.
-            <a href="/#kontakt">Viac informácií</a>
+            {{ t('chooser.privacy_consent') }}
+            <a href="{{ page_url('home') }}#kontakt">{{ t('chooser.privacy_more') }}</a>
           </span>
         </label>
       </fieldset>
 
-      <nav class="wizard-nav" aria-label="Navigácia formulára">
-        <button type="button" class="wizard-nav__back" data-back="1">Späť</button>
-        <button type="button" class="wizard-nav__next" data-next="3">Ďalej</button>
+      <nav class="wizard-nav" aria-label="{{ t('chooser.steps_aria') }}">
+        <button type="button" class="wizard-nav__back" data-back="1">{{ t('chooser.back') }}</button>
+        <button type="button" class="wizard-nav__next" data-next="3">{{ t('chooser.next') }}</button>
       </nav>
       </section>
 
       <section class="wizard-panel" data-wizard-step="3" aria-labelledby="summaryTitle" hidden>
       <section class="summary" aria-labelledby="summaryTitle">
         <div class="summary__head">
-          <h2 id="summaryTitle" tabindex="-1">Váš výber</h2>
+          <h2 id="summaryTitle" tabindex="-1">{{ t('chooser.summary.title') }}</h2>
         </div>
 
         <div class="summary__row">
-          <span>Typ</span>
-          <b id="summaryType">Zatiaľ nevybraný</b>
-          <button type="button" data-go-to="1">Upraviť</button>
+          <span>{{ t('chooser.summary.type') }}</span>
+          <b id="summaryType">{{ t('chooser.summary.type_empty') }}</b>
+          <button type="button" data-go-to="1">{{ t('chooser.edit') }}</button>
         </div>
 
         <div class="summary__row">
-          <span>Kontakt</span>
-          <b id="summaryContact">Doplňte meno a e-mail</b>
-          <button type="button" data-go-to="2">Upraviť</button>
+          <span>{{ t('chooser.summary.contact') }}</span>
+          <b id="summaryContact">{{ t('chooser.summary.contact_empty') }}</b>
+          <button type="button" data-go-to="2">{{ t('chooser.edit') }}</button>
         </div>
       </section>
 
       <div class="submit-row">
-        <button type="button" class="wizard-nav__back" data-back="2">Späť</button>
+        <button type="button" class="wizard-nav__back" data-back="2">{{ t('chooser.back') }}</button>
         <button type="submit">
-          Odoslať požiadavku
+          {{ t('chooser.submit') }}
         </button>
         <p id="formMessage" role="status" aria-live="polite"></p>
       </div>
@@ -192,7 +194,7 @@
 
     <footer>
       <a href="mailto:info@afpstudio.eu">info@afpstudio.eu</a>
-      <span>© AFP Studio. Všetky práva vyhradené.</span>
+      <span>{{ t('chooser.footer_copyright') }}</span>
     </footer>
 
   </main>
@@ -201,8 +203,9 @@
     src="{{ url_for('static', filename='simplified.js') }}"
     defer
   ></script>
+  <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
   <script
-    src="{{ url_for('static', filename='js/ghost-fibers.js') }}"
+    src="{{ url_for('static', filename='js/navbar.js') }}"
     defer
   ></script>
   <script

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ t('service.automotive.meta_title') }}</title>
+  <meta name="description" content="{{ t('service.automotive.meta_description') }}">
+  {% set page_title = t('service.automotive.meta_title') %}
+  {% set page_description = t('service.automotive.meta_description') %}
+  {% include 'components/seo-links.html' %}
+  <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='service-detail.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
+</head>
+<body class="service-detail-page">
+  {% include 'components/navbar.html' %}
+  <main>
+    <section class="service-detail-hero service-detail-hero--automotive" aria-labelledby="autoMotoTitle">
+      <div class="service-detail-hero__media" aria-hidden="true">
+        <div class="service-detail-hero__panel">
+          <video autoplay muted loop playsinline preload="metadata" tabindex="-1">
+            <source src="{{ url_for('static', filename='videos/bmwVid1.mp4') }}" type="video/mp4">
+          </video>
+        </div>
+        <div class="service-detail-hero__panel">
+          <video autoplay muted loop playsinline preload="metadata" tabindex="-1">
+            <source src="{{ url_for('static', filename='videos/Care30.mp4') }}" type="video/mp4">
+          </video>
+        </div>
+        <div class="service-detail-hero__panel">
+          <video autoplay muted loop playsinline preload="metadata" tabindex="-1">
+            <source src="{{ url_for('static', filename='videos/motorkaVid1.mp4') }}" type="video/mp4">
+          </video>
+        </div>
+      </div>
+
+      <div class="service-detail-hero__overlay" aria-hidden="true"></div>
+
+      <div class="service-detail-hero__content">
+        <header class="service-detail-hero__heading">
+          <h1 id="autoMotoTitle">{{ t('services.automotive.title') }}</h1>
+          <p>{{ t('service.automotive.subtitle') }}</p>
+        </header>
+
+        <div class="service-detail-hero__details">
+          <p>{{ t('service.automotive.detail') }}</p>
+          <a class="service-detail-hero__cta" href="{{ page_url('simplified') }}">
+            {{ t('service.order') }}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+</body>
+</html>

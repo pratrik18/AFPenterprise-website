@@ -10,8 +10,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const messageSection = document.querySelector('[data-camera-message]');
   const messageText = messageSection?.querySelector('[data-scroll-float-text]');
   const messageAccessibleText = messageSection?.querySelector('.scroll-float-sr');
+  const messageBackdrop = messageSection?.querySelector('.camera-message__backdrop');
 
   if (!section || !viewport || !canvas || !loadingMessage) return;
+
+  let webglContext;
+  try {
+    webglContext = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power'
+    });
+  } catch {
+    webglContext = null;
+  }
+
+  if (!webglContext) {
+    section.remove();
+    messageSection?.remove();
+    return;
+  }
 
   const modelUrl = canvas.dataset.modelSrc;
   const gsap = window.gsap;
@@ -24,13 +42,37 @@ document.addEventListener('DOMContentLoaded', () => {
   let rotatingGroup;
   let modelBoundsSize;
   let baseModelScale = 1;
-  let galleryTrigger;
+  let cameraTrigger;
   let messageTrigger;
+  let cameraObserver;
+  let resizeHandler;
+  let visibilityHandler;
   let isLoading = false;
   let cameraVisible = !('IntersectionObserver' in window);
+  let messageCoversCamera = false;
+  let messageRevealProgress = 0;
+  const messageViewport = messageSection?.querySelector('.camera-message__viewport');
   const rotationState = { y: Math.PI };
-  const scrollScrub = 1;
-  const postRotationHold = 1;
+  const zoomState = { progress: 0 };
+  const initialCameraDistance = 3.6;
+  const zoomCameraDistance = 0.72;
+  const scrollScrub = true;
+  const postRotationHold = 1.35;
+
+  const removeCameraExperience = () => {
+    cameraTrigger?.kill();
+    messageTrigger?.kill();
+    cameraObserver?.disconnect();
+    window.removeEventListener('scroll', updateFromPageScroll);
+    window.removeEventListener('resize', updateFromPageScroll);
+    window.removeEventListener('scroll', updateMessageOcclusion);
+    window.removeEventListener('resize', updateMessageOcclusion);
+    if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+    if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
+    renderer?.dispose();
+    section.remove();
+    messageSection?.remove();
+  };
 
   const getRotationDistance = () => prefersReducedMotion.matches
     ? 0
@@ -45,23 +87,44 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const render = (prepareOffscreenFrame = false) => {
-    if ((cameraVisible || prepareOffscreenFrame) && !document.hidden && renderer && scene && camera) {
+    if (
+      (cameraVisible || prepareOffscreenFrame) &&
+      !messageCoversCamera &&
+      !document.hidden &&
+      renderer && scene && camera
+    ) {
       renderer.render(scene, camera);
     }
+  };
+
+  const updateMessageOcclusion = () => {
+    if (!messageViewport) return;
+
+    const bounds = messageViewport.getBoundingClientRect();
+    const cameraBounds = viewport.getBoundingClientRect();
+    const coversCamera = messageRevealProgress >= 0.999 &&
+      bounds.top <= cameraBounds.top + 1 &&
+      bounds.bottom >= cameraBounds.bottom - 1;
+    if (coversCamera === messageCoversCamera) return;
+
+    messageCoversCamera = coversCamera;
+    if (!messageCoversCamera) render();
   };
 
   const observeCameraVisibility = () => {
     if (!('IntersectionObserver' in window)) return;
 
-    const observer = new IntersectionObserver((entries) => {
+    cameraObserver = new IntersectionObserver((entries) => {
       cameraVisible = entries.some((entry) => entry.isIntersecting);
       if (cameraVisible) render();
     });
 
-    observer.observe(viewport);
-    document.addEventListener('visibilitychange', () => {
+    cameraObserver.observe(viewport);
+    visibilityHandler = () => {
       if (!document.hidden && cameraVisible) render();
-    });
+    };
+    document.addEventListener('visibilitychange', visibilityHandler);
+
   };
 
   const resizeRenderer = () => {
@@ -78,20 +141,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (rotatingGroup && modelBoundsSize) {
       const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-      const visibleWidth = camera.position.z * 2 * Math.tan(verticalFov / 2) * camera.aspect;
+      const visibleWidth = initialCameraDistance * 2 * Math.tan(verticalFov / 2) * camera.aspect;
       const modelWidth = Math.max(modelBoundsSize.x, modelBoundsSize.z, 0.001);
       const widthFitScale = visibleWidth * 0.84 / modelWidth;
       rotatingGroup.scale.setScalar(Math.min(baseModelScale, widthFitScale));
     }
 
     render();
-  };
-
-  const showLoadError = () => {
-    loadingMessage.hidden = false;
-    loadingMessage.classList.add('is-error');
-    if (loadingLabel) loadingLabel.textContent = loadingMessage.dataset.errorText;
-    if (progressBar) progressBar.dataset.state = 'error';
   };
 
   const updateLoadingProgress = (event) => {
@@ -114,21 +170,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const applyRotation = () => {
     if (!rotatingGroup) return;
     rotatingGroup.rotation.y = rotationState.y;
+    camera.position.z = initialCameraDistance +
+      (zoomCameraDistance - initialCameraDistance) * zoomState.progress;
     render();
   };
 
-  const updateFromPageScroll = () => {
-    const distance = getRotationDistance();
-    const progress = distance > 0
-      ? Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance))
-      : 0;
-    rotationState.y = Math.PI * (1 - progress);
+  const applyCameraProgress = (progress) => {
+    const distance = getSectionDistance();
+    const scrolledDistance = Math.max(0, Math.min(1, progress)) * distance;
+    const rotationDistance = getRotationDistance();
+    const zoomDistance = Math.max(1, distance - rotationDistance);
+    const rotationProgress = rotationDistance > 0
+      ? Math.max(0, Math.min(1, scrolledDistance / rotationDistance))
+      : 1;
+
+    rotationState.y = Math.PI * (1 - rotationProgress);
+    const rawZoomProgress = Math.max(0, Math.min(1, (scrolledDistance - rotationDistance) / zoomDistance));
+    // Ease the dolly in and out so the approach to the lens reads as one deliberate move.
+    zoomState.progress = rawZoomProgress * rawZoomProgress * (3 - 2 * rawZoomProgress);
     applyRotation();
   };
 
+  const updateFromPageScroll = () => {
+    const distance = getSectionDistance();
+    const progress = distance > 0
+      ? Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance))
+      : 0;
+    applyCameraProgress(progress);
+  };
+
   const setupMessageAnimation = () => {
-    if (!messageSection || !messageText || !messageAccessibleText || prefersReducedMotion.matches) return;
-    if (!gsap || !ScrollTrigger) return;
+    if (!messageSection || !messageViewport || !messageBackdrop || !messageText || !messageAccessibleText) return;
+    if (prefersReducedMotion.matches || !gsap || !ScrollTrigger) {
+      messageBackdrop.style.opacity = '1';
+      messageRevealProgress = 1;
+      updateMessageOcclusion();
+      return;
+    }
 
     const phrase = messageAccessibleText.textContent.trim();
     const segments = phrase.match(/\s+|[^\s]+/gu) || [];
@@ -163,11 +241,24 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
     const stretch = 2.3;
     const squeeze = stretch ** -0.43;
+    const textRevealStart = 0.56;
+    const textRevealDuration = 1 - textRevealStart;
+    const backgroundRevealStart = 0.76;
+    const backgroundRevealDuration = 1 - backgroundRevealStart;
+    const backgroundColorStart = 0.82;
+    const backgroundColorDuration = 1 - backgroundColorStart;
+    const finalBackgroundColor = getComputedStyle(messageSection)
+      .getPropertyValue('--camera-message-final-color')
+      .trim();
+    const characterStagger = Math.min(0.008, textRevealDuration / Math.max(1, characters.length));
+    const characterDuration = textRevealDuration - (characters.length - 1) * characterStagger;
 
+    gsap.set(messageBackdrop, { opacity: 0 });
+    gsap.set(messageText, { scale: 0.06, transformOrigin: '50% 50%' });
     gsap.set(characters, {
       willChange: 'opacity, transform',
       opacity: 0,
-      yPercent: 120,
+      yPercent: 40,
       scaleY: stretch,
       scaleX: squeeze,
       transformOrigin: '50% 0%'
@@ -177,21 +268,44 @@ document.addEventListener('DOMContentLoaded', () => {
       scrollTrigger: {
         trigger: messageSection,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * 0.9)}`,
+        end: () => `+=${Math.round(window.innerHeight * postRotationHold)}`,
         scrub: scrollScrub,
         invalidateOnRefresh: true
       }
     });
 
+    textTimeline.to(messageBackdrop, {
+      opacity: 1,
+      duration: backgroundRevealDuration,
+      ease: 'power2.inOut'
+    }, backgroundRevealStart);
+
+    textTimeline.to(messageBackdrop, {
+      backgroundColor: finalBackgroundColor,
+      duration: backgroundColorDuration,
+      ease: 'power2.inOut'
+    }, backgroundColorStart);
+
+    textTimeline.to(messageText, {
+      scale: 1,
+      duration: textRevealDuration,
+      ease: 'power2.inOut'
+    }, textRevealStart);
+
     textTimeline.to(characters, {
-      duration: 1,
-      stagger: 0.03,
-      ease: 'back.inOut(2)',
+      duration: characterDuration,
+      stagger: characterStagger,
+      ease: 'power2.inOut',
       opacity: 1,
       yPercent: 0,
       scaleY: 1,
       scaleX: 1
-    }, 0);
+    }, textRevealStart);
+
+    textTimeline.eventCallback('onUpdate', () => {
+      messageRevealProgress = textTimeline.progress();
+      updateMessageOcclusion();
+    });
 
     messageTrigger = textTimeline.scrollTrigger;
   };
@@ -201,23 +315,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (gsap && ScrollTrigger && !prefersReducedMotion.matches) {
       gsap.registerPlugin(ScrollTrigger);
-      const rotationTween = gsap.to(rotationState, {
-        // The camera completes the requested 180° turn before the message section starts.
-        y: 0,
+      const cameraScrollState = { progress: 0 };
+      const cameraTween = gsap.to(cameraScrollState, {
+        progress: 1,
         ease: 'none',
-        onUpdate: applyRotation,
+        onUpdate: () => applyCameraProgress(cameraScrollState.progress),
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: () => `+=${getRotationDistance()}`,
+          end: () => `+=${getSectionDistance()}`,
           scrub: scrollScrub,
           invalidateOnRefresh: true,
-          onRefreshInit: syncSectionHeight,
-          onUpdate: applyRotation
+          onRefreshInit: syncSectionHeight
         }
       });
 
-      galleryTrigger = rotationTween.scrollTrigger;
+      cameraTrigger = cameraTween.scrollTrigger;
       return;
     }
 
@@ -244,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scene.background = null;
 
       camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      camera.position.set(0, 0, 3.6);
+      camera.position.set(0, 0, initialCameraDistance);
 
       scene.add(new THREE.HemisphereLight(0xe9e9f2, 0x19141b, 2.2));
 
@@ -262,6 +375,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       renderer = new THREE.WebGLRenderer({
         canvas,
+        context: webglContext,
         antialias: true,
         alpha: true,
         powerPreference: 'low-power'
@@ -276,6 +390,23 @@ document.addEventListener('DOMContentLoaded', () => {
         modelUrl,
         (gltf) => {
           const modelScene = gltf.scene;
+          modelScene.traverse((object) => {
+            if (!object.isMesh || !object.material) return;
+
+            const materials = Array.isArray(object.material)
+              ? object.material
+              : [object.material];
+
+            materials.forEach((material) => {
+              material.transparent = false;
+              material.opacity = 1;
+              material.depthWrite = true;
+              material.depthTest = true;
+              material.side = THREE.FrontSide;
+              material.needsUpdate = true;
+            });
+          });
+
           const bounds = new THREE.Box3().setFromObject(modelScene);
           const modelSize = bounds.getSize(new THREE.Vector3());
           const modelCenter = bounds.getCenter(new THREE.Vector3());
@@ -295,14 +426,18 @@ document.addEventListener('DOMContentLoaded', () => {
           render(true);
         },
         updateLoadingProgress,
-        showLoadError
+        removeCameraExperience
       );
     } catch (error) {
-      showLoadError();
+      removeCameraExperience();
     }
   };
 
+  canvas.addEventListener('webglcontextlost', removeCameraExperience, { once: true });
   observeCameraVisibility();
+  window.addEventListener('scroll', updateMessageOcclusion, { passive: true });
+  window.addEventListener('resize', updateMessageOcclusion, { passive: true });
+  updateMessageOcclusion();
   setupScrollAnimation();
   setupMessageAnimation();
 
@@ -312,11 +447,12 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(loadCamera, 0);
   }
 
-  window.addEventListener('resize', () => {
+  resizeHandler = () => {
     syncSectionHeight();
     resizeRenderer();
-    if (ScrollTrigger && (galleryTrigger || messageTrigger)) {
+    if (ScrollTrigger && (cameraTrigger || messageTrigger)) {
       ScrollTrigger.refresh();
     }
-  }, { passive: true });
+  };
+  window.addEventListener('resize', resizeHandler, { passive: true });
 });

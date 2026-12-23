@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}" class="home-page">
 
 <head>
 
   <meta charset="UTF-8">
 
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     (() => {
       const navigation = performance.getEntriesByType?.('navigation')?.[0];
       const isReload = navigation?.type === 'reload' ||
@@ -55,13 +55,15 @@
     content="{{ t('meta.description') }}"
   >
 
-  <link rel="canonical" href="https://www.afpstudio.eu/">
+  {% set page_title = t('meta.title') %}
+  {% set page_description = t('meta.description') %}
+  {% include 'components/seo-links.html' %}
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Bungee&family=Roboto+Slab:wght@400;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap"
     rel="stylesheet"
   >
 
@@ -69,6 +71,7 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='css/main.css') }}"
   >
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
@@ -81,7 +84,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/effects/specular-button.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/camera-scroll.css') }}">
 
-  <script type="importmap">
+  <script type="importmap" nonce="{{ csp_nonce() }}">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
@@ -93,7 +96,7 @@
 </head>
 
 
-<body>
+<body id="pageScroller">
 
   <!-- Global effects -->
 
@@ -103,6 +106,7 @@
   <!-- Navigation -->
 
   {% include 'components/navbar.html' %}
+  {% include 'components/scroll-car-cursor.html' %}
 
 
   <main>

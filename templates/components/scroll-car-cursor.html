@@ -1,0 +1,23 @@
+<aside
+  class="scroll-car-cursor"
+  data-scroll-car-cursor
+  role="scrollbar"
+  tabindex="0"
+  aria-label="{{ t('scroll.cursor_aria') }}"
+  aria-controls="pageScroller"
+  aria-orientation="vertical"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  aria-valuenow="0"
+>
+  <span class="scroll-car-cursor__track" data-scroll-car-track aria-hidden="true"></span>
+  <div class="scroll-car-cursor__thumb" data-scroll-car-thumb>
+    <canvas
+      class="scroll-car-cursor__canvas"
+      data-scroll-car-canvas
+      data-model-src="{{ url_for('static', filename='3D_models/porsche_911.glb') }}"
+      aria-hidden="true"
+    ></canvas>
+  </div>
+</aside>
+<script type="module" src="{{ url_for('static', filename='js/scroll-car-cursor.js') }}"></script>

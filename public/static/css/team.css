@@ -17,10 +17,11 @@
   margin: 0 auto;
   max-width: 200px;
   max-height: 200px;
+  height: auto;
 }
 .team-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 900;
   font-size: 28px;
   text-transform: uppercase;
   margin-bottom: 6px;

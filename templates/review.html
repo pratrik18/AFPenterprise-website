@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='favicon.png') }}">
-  <title>AFP — Recenzia</title>
-  <meta name="description" content="Zanechajte AFP svoju spätnú väzbu.">
+  <title>{{ t('review.meta.title') }}</title>
+  <meta name="description" content="{{ t('review.meta.description') }}">
+  {% set page_title = t('review.meta.title') %}
+  {% set page_description = t('review.meta.description') %}
+  {% include 'components/seo-links.html' %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Arvo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/effects/specular-button.css') }}">
 </head>
 <body>
@@ -21,27 +26,32 @@
     <section class="review-card">
 
       <div class="review-card__head">
-        <span class="section__index">AFP / RECENZIA</span>
+        <div class="review-language-row">
+          <span class="section__index">{{ t('review.index') }}</span>
+          {% include 'components/language-switch.html' %}
+        </div>
 
-        <h1>Ohodnoťte<br>našu prácu</h1>
+        <h1>{{ t('review.heading') }}</h1>
 
-        <p>
-          Vaša spätná väzba nám pomáha zlepšovať služby a ukázať ďalším klientom,
-          čo môžu od AFP očakávať.
-        </p>
+        <p>{{ t('review.intro') }}</p>
       </div>
 
-      <form class="review-form" id="reviewForm" novalidate>
+      <form class="review-form" id="reviewForm" data-submit-error="{{ t('review.error.submit') }}" novalidate>
+        <input type="hidden" name="language" value="{{ lang }}">
 
         <!-- HODNOTENIE -->
         <fieldset class="form-row rating-field">
 
-          <legend>Hodnotenie</legend>
+          <legend>{{ t('review.rating') }}</legend>
 
           <div
             class="rating"
             role="radiogroup"
-            aria-label="Hodnotenie od 1 do 5 hviezdičiek"
+            aria-label="{{ t('review.rating.aria') }}"
+            data-rating-one="{{ t('review.rating.one') }}"
+            data-rating-two="{{ t('review.rating.two') }}"
+            data-rating-few="{{ t('review.rating.few') }}"
+            data-rating-many="{{ t('review.rating.many') }}"
           >
 
             <label class="rating__option">
@@ -52,7 +62,7 @@
                 required
               >
               <span class="rating__star" aria-hidden="true">★</span>
-              <span class="sr-only">1 hviezdička</span>
+              <span class="sr-only">{{ t('review.rating.one') }}</span>
             </label>
 
             <label class="rating__option">
@@ -62,7 +72,7 @@
                 value="2"
               >
               <span class="rating__star" aria-hidden="true">★</span>
-              <span class="sr-only">2 hviezdičky</span>
+              <span class="sr-only">{{ t('review.rating.two') }}</span>
             </label>
 
             <label class="rating__option">
@@ -72,7 +82,7 @@
                 value="3"
               >
               <span class="rating__star" aria-hidden="true">★</span>
-              <span class="sr-only">3 hviezdičky</span>
+              <span class="sr-only">{{ t('review.rating.few').replace('{count}', '3') }}</span>
             </label>
 
             <label class="rating__option">
@@ -82,7 +92,7 @@
                 value="4"
               >
               <span class="rating__star" aria-hidden="true">★</span>
-              <span class="sr-only">4 hviezdičky</span>
+              <span class="sr-only">{{ t('review.rating.few').replace('{count}', '4') }}</span>
             </label>
 
             <label class="rating__option">
@@ -92,13 +102,13 @@
                 value="5"
               >
               <span class="rating__star" aria-hidden="true">★</span>
-              <span class="sr-only">5 hviezdičiek</span>
+              <span class="sr-only">{{ t('review.rating.many').replace('{count}', '5') }}</span>
             </label>
 
           </div>
 
           <p class="rating__value" id="ratingValue">
-            Vyberte hodnotenie
+            {{ t('review.rating.choose') }}
           </p>
 
         </fieldset>
@@ -107,7 +117,7 @@
         <!-- SLUŽBA -->
         <fieldset class="form-row service-selector">
 
-          <legend>Služba</legend>
+          <legend>{{ t('review.service') }}</legend>
 
           <div class="service-selector__options">
 
@@ -118,7 +128,7 @@
                 value="Oficiálne slávnosti"
                 required
               >
-              <span>Oficiálne slávnosti</span>
+              <span>{{ t('review.service.official') }}</span>
             </label>
 
             <label class="service-option">
@@ -127,7 +137,7 @@
                 name="service"
                 value="Promo služieb"
               >
-              <span>Promo služieb</span>
+              <span>{{ t('review.service.promo') }}</span>
             </label>
 
             <label class="service-option">
@@ -136,7 +146,7 @@
                 name="service"
                 value="Auto &amp; moto estetika"
               >
-              <span>Auto &amp; moto estetika</span>
+              <span>{{ t('review.service.automotive') }}</span>
             </label>
 
             <label class="service-option">
@@ -145,7 +155,7 @@
                 name="service"
                 value="Strih videa &amp; úprava fotiek"
               >
-              <span>Strih videa &amp; úprava fotiek</span>
+              <span>{{ t('review.service.editing') }}</span>
             </label>
 
             <label class="service-option">
@@ -154,7 +164,7 @@
                 name="service"
                 value="Iné"
               >
-              <span>Iné</span>
+              <span>{{ t('review.service.other') }}</span>
             </label>
 
           </div>
@@ -166,7 +176,7 @@
         <div class="form-row form-row--two">
 
           <div class="form-row">
-            <label for="firstName">Meno</label>
+            <label for="firstName">{{ t('review.first_name') }}</label>
 
             <input
               type="text"
@@ -179,7 +189,7 @@
           </div>
 
           <div class="form-row">
-            <label for="lastName">Priezvisko</label>
+            <label for="lastName">{{ t('review.last_name') }}</label>
 
             <input
               type="text"
@@ -198,7 +208,7 @@
         <div class="form-row">
 
           <label for="reviewText">
-            Vaša recenzia
+            {{ t('review.text_label') }}
           </label>
 
           <textarea
@@ -206,7 +216,7 @@
             name="review_text"
             rows="7"
             maxlength="2000"
-            placeholder="Napíšte nám, ako ste boli spokojní so službou..."
+            placeholder="{{ t('review.text_placeholder') }}"
             required
           ></textarea>
 
@@ -230,7 +240,7 @@
             >
 
             <span>
-              Oboznámil/a som sa s informáciami o spracúvaní osobných údajov vrátane možnosti zverejnenia recenzie po jej schválení.
+              {{ t('review.privacy_consent') }}
             </span>
 
           </label>
@@ -239,58 +249,22 @@
           <details class="privacy-details">
 
             <summary>
-              Informácie o spracúvaní osobných údajov
+              {{ t('review.privacy_summary') }}
             </summary>
 
             <div class="privacy-details__content">
 
-              <p>
-                Prevádzkovateľmi osobných údajov sú fyzické osoby
-                <strong>Patrik Vrabec, Andrej Janega a Filip Lezo</strong>.
-                V prípade otázok alebo uplatnenia vašich práv nás môžete kontaktovať
-                na adrese <a href="mailto:info@afpstudio.eu">info@afpstudio.eu</a>.
-              </p>
+              <p>{{ t('review.privacy.p1') }} <a href="mailto:info@afpstudio.eu">info@afpstudio.eu</a>.</p>
 
-              <p>
-                Pri odoslaní recenzie spracúvame vaše meno a priezvisko, zvolenú
-                službu, počet hviezdičiek, text recenzie a dátum jej prijatia.
-                Údaje používame na prijatie, evidenciu, kontrolu, správu a
-                zverejnenie schválených recenzií. Právnym základom je náš
-                oprávnený záujem na získavaní a správe spätnej väzby. Recenzie
-                pred zverejnením kontrolujeme a na našej
-                webovej stránke zobrazíme iba tie, ktoré schválime. Pri schválenej
-                recenzii sa môže zverejniť vaše meno a priezvisko, zvolená služba,
-                hodnotenie a text recenzie.
-              </p>
+              <p>{{ t('review.privacy.p2') }}</p>
 
-              <p>
-                Údaje uchovávame po dobu, počas ktorej sú primerane potrebné na
-                správu a evidenciu recenzie, plnenie zákonných povinností alebo
-                ochranu našich právnych nárokov. Potrebu ďalšieho uchovávania
-                pravidelne prehodnocujeme. Keď údaje už nie sú potrebné, vymažeme
-                ich alebo ich anonymizujeme, ak nám ich ďalšie uchovávanie
-                neukladá zákon.
-              </p>
+              <p>{{ t('review.privacy.p3') }}</p>
 
-              <p>
-                K údajom môžu mať v nevyhnutnom rozsahu prístup poskytovatelia
-                technického zabezpečenia webovej stránky, hostingu a databázy,
-                ktorí nám pomáhajú službu prevádzkovať a spracúvajú údaje podľa
-                našich pokynov.
-              </p>
+              <p>{{ t('review.privacy.p4') }}</p>
 
-              <p>
-                Máte právo požiadať o prístup k svojim údajom, ich opravu,
-                vymazanie alebo obmedzenie spracúvania a v prípadoch stanovených
-                GDPR aj namietať proti spracúvaniu. Máte tiež právo podať sťažnosť
-                na Úrad na ochranu osobných údajov Slovenskej republiky.
-              </p>
+              <p>{{ t('review.privacy.p5') }}</p>
 
-              <p class="privacy-details__footer">
-                Odoslaním recenzie potvrdzujete, že ste sa oboznámili aj s možnosťou
-                jej zverejnenia po schválení. Recenzie, ktoré neschválime, sa na
-                webovej stránke nezobrazia.
-              </p>
+              <p class="privacy-details__footer">{{ t('review.privacy.footer') }}</p>
 
             </div>
 
@@ -305,7 +279,7 @@
           class="specular-submit specular-submit--compact"
         >
           <span class="specular-submit__fx" aria-hidden="true"></span>
-          <span class="specular-submit__label">Odoslať recenziu</span>
+          <span class="specular-submit__label">{{ t('review.submit') }}</span>
         </button>
 
         <p
@@ -330,19 +304,19 @@
       >
 
         <span class="section__index">
-          AFP / ĎAKUJEME
+          {{ t('review.success.index') }}
         </span>
 
         <h2 id="reviewSuccessTitle">
-          Recenzia bola<br>úspešne odoslaná
+          {{ t('review.success.title') }}
         </h2>
 
         <p>
-          Ďakujeme za váš čas a spätnú väzbu. Recenziu sme úspešne prijali.
+          {{ t('review.success.message') }}
         </p>
 
         <p class="review-success__exit">
-          Túto stránku môžete teraz bezpečne opustiť alebo zavrieť.
+          {{ t('review.success.exit') }}
         </p>
 
       </section>
@@ -351,6 +325,7 @@
   </main>
 
 
+  <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
   <script type="module" src="{{ url_for('static', filename='review.js') }}"></script>
 
 </body>

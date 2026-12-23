@@ -1,33 +1,113 @@
-# Pro Taekwon — Club Website
+# AFP Studio — webová stránka
 
-My first website for the Pro Taekwon taekwondo club (Senec). Flask backend,
-data sourced from Google Sheets, deployed on Vercel.
+Web štúdia AFP (https://www.afpstudio.eu): fotografia a video pre autá, motorky
+a promo služieb. Stránka je v slovenčine a angličtine.
 
-## Tech stack
+## Technológie
 
 - **Backend:** Python / Flask
-- **Data:** Google Sheets API (via `sheets_service.py`)
-- **Frontend:** HTML (Jinja2 templates) + custom CSS/JS (no framework)
-- **Hosting:** Vercel (serverless)
+- **Databáza:** Supabase (kontaktné dopyty a recenzie)
+- **E-maily:** Resend (upozornenie tímu na nový dopyt)
+- **Frontend:** Jinja2 šablóny, vlastné CSS a JavaScript bez frameworku
+- **Efekty:** three.js (3D modely), GSAP ScrollTrigger, OGL
+- **Hosting:** Vercel
 
-## Project structure
+## Štruktúra
 
 ```
-bcknd/
-├── api/
-│   └── index.py          # Vercel serverless entry point (imports app.py)
-├── static/
-│   ├── images/            # images (logo, hero figure, poster, footer)
-│   ├── style.css          # main styles
-│   ├── smooth.css         # animations / supplementary styles
-│   └── smooth.js          # interactivity (scroll reveal, form, belt scrollbar...)
-├── templates/
-│   └── index.html         # main page (Jinja2 template)
-├── app.py                 # Flask app, routes (/ and /submit)
-├── config.py              # app configuration
-├── sheets_service.py      # Google Sheets API integration
-├── requirements.txt       # Python dependencies
-├── vercel.json            # Vercel routing/build configuration
-├── .gitignore
-└── .vercelignore
+├── app.py                 # vytvorenie aplikácie a spojenie všetkých častí
+├── config.py              # nastavenia (adresa webu, príjemcovia dopytov, cesty)
+├── extensions.py          # limit počtu požiadaviek (Flask-Limiter)
+├── i18n.py                # jazyk stránky a adresy pre sk / en
+├── translations.py        # všetky texty v oboch jazykoch
+├── images.py              # pomocníci šablón pre menšie verzie fotiek
+├── security.py            # bezpečnostné hlavičky (CSP)
+├── errors.py              # odpovede 429 a 413
+├── supabase_client.py     # pripojenie k Supabase
+├── routes/
+│   ├── pages.py           # verejné stránky
+│   ├── contact.py         # POST /api/contact
+│   ├── reviews.py         # POST /review
+│   ├── language.py        # prepínač jazyka
+│   └── seo.py             # sitemap.xml a robots.txt
+├── services/
+│   ├── contact.py         # uloženie dopytu a e-mail tímu
+│   ├── reviews.py         # čítanie a ukladanie recenzií
+│   └── work_projects.py   # projekty z priečinkov s fotkami
+├── scripts/
+│   └── build_images.py    # vytvorenie menších verzií fotiek
+├── data/
+│   └── image_variants.json  # zoznam menších verzií (generovaný)
+├── api/index.py           # vstupný bod pre Vercel
+├── templates/             # stránky, časti stránok sú v components/
+├── public/static/         # CSS, JS, fotky, videá, 3D modely
+│   └── responsive/        # menšie verzie fotiek (generované)
+└── vercel.json            # nastavenie Vercelu a cache súborov
 ```
+
+## Stránky
+
+| Slovensky | Anglicky | Obsah |
+|---|---|---|
+| `/` | `/en/` | domovská stránka |
+| `/work` | `/en/work` | prehľad projektov |
+| `/work/project/<projekt>` | `/en/work/project/<projekt>` | detail projektu |
+| `/auto-moto-estetika` | `/en/auto-moto-estetika` | služba |
+| `/promo-sluzieb` | `/en/promo-sluzieb` | služba |
+| `/simplified` | `/en/simplified` | objednávka služby |
+| `/review` | `/en/review` | formulár na recenziu |
+
+Jazyk určuje adresa. V šablónach preto odkazujte na stránky cez
+`page_url('work')`, nie cez `url_for`.
+
+## Spustenie na počítači
+
+```
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements-dev.txt
+python app.py
+```
+
+Web beží na http://127.0.0.1:5000. Potrebuje súbor `.env`, ktorý nepatrí do
+gitu:
+
+```
+SUPABASE_URL=
+SUPABASE_KEY=
+RESEND_API_KEY=
+CONTACT_FROM_EMAIL=
+RATELIMIT_STORAGE_URI=    # nepovinné, napr. adresa Redis databázy
+```
+
+Pozor: lokálne odoslaný formulár sa uloží do databázy nastavenej v `.env`.
+Bez `RATELIMIT_STORAGE_URI` sa limity počítajú len v pamäti, čo na Verceli
+nie je spoľahlivé.
+
+## Pridanie projektu
+
+Vytvorte priečinok v `public/static/images/work_images/`, napríklad `BMW_E30`:
+
+- `thumbnail/` — presne jeden súbor, inak sa projekt nezobrazí
+- `background/` — nepovinné pozadie detailu projektu
+- ostatné fotky a videá priamo v priečinku
+- `nazov-poster.webp` — nepovinný náhľad pre video `nazov.mp4`
+
+Názov priečinka tvorí názov projektu aj jeho adresu. Potom spustite:
+
+```
+python scripts/build_images.py
+```
+
+Skript vytvorí verzie so šírkou 480 a 960 px pre mobily a náhľad 1200 × 630 px
+pre zdieľanie odkazov. Spoločný náhľad ostatných stránok určuje
+`DEFAULT_SHARE_IMAGE` v `config.py`. Spustite ho aj po
+výmene alebo zmazaní fotky a výsledok commitnite.
+
+## Na čo myslieť pri zmenách
+
+- **Nová externá služba** (skript, písmo, video): pridajte jej adresu do CSP v
+  `security.py`, inak ju prehliadač zablokuje.
+- **Cache:** CSS a JS si prehliadač pamätá 1 hodinu, fotky, videá a 3D modely
+  7 dní. Keď treba výmenu ukázať hneď, dajte súboru nový názov.
+- **Recenzie** sa zobrazia až po nastavení `approved` na `true` v Supabase.

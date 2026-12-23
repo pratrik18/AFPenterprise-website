@@ -52,7 +52,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!panel || !image || !lightbox || !lightboxImage) return;
 
       lastLightboxTrigger = panel;
-      lightboxImage.src = image.currentSrc || image.src;
+      // Always open the original, not the smaller copy shown in the gallery.
+      lightboxImage.src = image.src;
       lightboxImage.alt = image.alt || panel.getAttribute('aria-label') || '';
       lockBackgroundScroll();
 
@@ -65,11 +66,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('.portfolio-video').forEach((card) => {
+  const portfolioVideos = Array.from(document.querySelectorAll('.portfolio-video'));
+  const videoVisibilityObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.intersectionRatio >= 0.1) return;
+          const video = entry.target;
+          if (!video.paused) video.pause();
+        });
+      }, { threshold: [0, 0.1] })
+    : null;
+
+  const pauseVideosOutsideViewport = () => {
+    portfolioVideos.forEach((card) => {
+      const video = card.querySelector('video');
+      if (!video || video.paused) return;
+
+      const rect = video.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) video.pause();
+    });
+  };
+
+  portfolioVideos.forEach((card) => {
     const video = card.querySelector('video');
     const playButton = card.querySelector('.portfolio-video__play');
 
     if (!video || !playButton) return;
+    videoVisibilityObserver?.observe(video);
 
     playButton.addEventListener('click', async () => {
       playButton.disabled = true;
@@ -95,6 +118,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
+  });
+
+  if (!videoVisibilityObserver) {
+    window.addEventListener('scroll', pauseVideosOutsideViewport, { passive: true });
+    window.addEventListener('resize', pauseVideosOutsideViewport, { passive: true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      portfolioVideos.forEach((card) => {
+        const video = card.querySelector('video');
+        if (video && !video.paused) video.pause();
+      });
+    }
   });
 
 });

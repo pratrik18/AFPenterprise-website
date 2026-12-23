@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="work-project-detail-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ project.title }} | AFP Studio</title>
+  <meta name="description" content="{{ t('work.project.description').replace('{title}', project.title) }}">
+  {% set page_title = project.title ~ ' | AFP Studio' %}
+  {% set page_description = t('work.project.description').replace('{title}', project.title) %}
+  {% include 'components/seo-links.html' %}
+  <link rel="icon" type="image/png" sizes="256x256" href="{{ url_for('static', filename='favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/work.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
+</head>
+<body class="work-page-body">
+  {% include 'components/navbar.html' %}
+
+  <main class="work-project-page">
+    <section class="work-project-hero" aria-labelledby="workProjectTitle">
+      {% if project.hero_background.type == 'video' %}
+      <video
+        class="work-project-hero__video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        tabindex="-1"
+        {% if project.hero_background.poster %}poster="{{ url_for('static', filename=project.hero_background.poster) }}"{% endif %}
+      >
+        <source src="{{ url_for('static', filename=project.hero_background.src) }}">
+      </video>
+      {% else %}
+      <img
+        class="work-project-hero__image"
+        {{ img_attrs(project.hero_background.src) }}
+        sizes="max(100vw, 178vh)"
+        alt=""
+        fetchpriority="high"
+      >
+      {% endif %}
+      <div class="work-project-hero__shade" aria-hidden="true"></div>
+      <h1 class="work-project-hero__title" id="workProjectTitle">{{ project.title }}</h1>
+    </section>
+
+    <section class="work-project-gallery" aria-label="{{ t('work.project.materials').replace('{title}', project.title) }}">
+      <div class="work-project-gallery__grid">
+        {% for item in project.media %}
+        <figure class="work-project-media work-project-media--{{ item.type }}">
+          {% if item.type == 'video' %}
+          <div class="work-project-media__frame">
+            <video
+              playsinline
+              preload="metadata"
+              {% if item.poster %}poster="{{ poster_url(item.poster) }}"{% endif %}
+              aria-label="{{ t('work.project.video').replace('{title}', project.title) }}"
+            >
+              <source src="{{ url_for('static', filename=item.src) }}">
+              {{ t('work.project.video_unsupported') }}
+            </video>
+            <button
+              class="work-project-media__play"
+              type="button"
+              aria-label="{{ t('work.project.play').replace('{title}', project.title) }}"
+            >
+              <svg class="work-project-media__play-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.58)" stroke="rgba(255,255,255,.82)" stroke-width=".6" />
+                <path d="M10 7.5v9l7-4.5z" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+          {% else %}
+          <img
+            {{ img_attrs(item.src) }}
+            sizes="(max-width: 560px) 100vw, (max-width: 1500px) 50vw, 690px"
+            alt="{{ t('work.project.photo_alt').replace('{title}', project.title).replace('{number}', loop.index|string) }}"
+            loading="lazy"
+            decoding="async"
+          >
+          {% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <script defer src="{{ url_for('static', filename='js/work-media.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+</body>
+</html>

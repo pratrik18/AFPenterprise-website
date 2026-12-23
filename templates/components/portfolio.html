@@ -32,9 +32,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/whiteCar1.webp') }}"
+                  {{ img_attrs('images/whiteCar1.webp') }}
+                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
                   alt="{{ t('portfolio.alt.white_car_1') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -55,9 +56,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/whiteCar.webp') }}"
+                  {{ img_attrs('images/whiteCar.webp') }}
+                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
                   alt="{{ t('portfolio.alt.white_car') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -78,9 +80,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/rs61.webp') }}"
+                  {{ img_attrs('images/rs61.webp') }}
+                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
                   alt="{{ t('portfolio.alt.mustang') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -101,9 +104,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/rs62.webp') }}"
+                  {{ img_attrs('images/rs62.webp') }}
+                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
                   alt="{{ t('portfolio.alt.bmw_1') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -124,9 +128,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/bmw3.webp') }}"
+                  {{ img_attrs('images/bmw3.webp') }}
+                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
                   alt="{{ t('portfolio.alt.car_detail') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -147,9 +152,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/bmw2.webp') }}"
+                  {{ img_attrs('images/bmw2.webp') }}
+                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
                   alt="{{ t('portfolio.alt.motorcycle_detail') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -170,9 +176,10 @@
 
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/bmw4.webp') }}"
+                  {{ img_attrs('images/bmw4.webp') }}
+                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
                   alt="{{ t('portfolio.alt.cars') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -191,9 +198,10 @@
             <span class="accordion-gallery__frame">
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/porsche1.webp') }}"
+                  {{ img_attrs('images/porsche1.webp') }}
+                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
                   alt="{{ t('portfolio.alt.porsche') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -210,9 +218,10 @@
             <span class="accordion-gallery__frame">
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/porsche2.webp') }}"
+                  {{ img_attrs('images/porsche2.webp') }}
+                  sizes="(max-width: 760px) 71vh, max(44vw, 110vh)"
                   alt="{{ t('portfolio.alt.porsche_detail') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -229,9 +238,10 @@
             <span class="accordion-gallery__frame">
               <span class="accordion-gallery__media">
                 <img
-                  src="{{ url_for('static', filename='images/porsche3.webp') }}"
+                  {{ img_attrs('images/porsche3.webp') }}
+                  sizes="(max-width: 760px) 78vw, clamp(360px, 44vw, 760px)"
                   alt="{{ t('portfolio.alt.porsche') }}"
-                  loading="eager"
+                  loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                 >
@@ -283,7 +293,7 @@
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
             aria-label="{{ t('portfolio.video_bmw') }}"
-            poster="{{ url_for('static', filename='images/motorkaBMW.webp') }}">
+            poster="{{ poster_url('images/motorkaBMW.webp') }}">
 
             <source
               src="{{ url_for('static', filename='videos/bmwVid1.mp4') }}"
@@ -308,7 +318,7 @@
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
             aria-label="{{ t('portfolio.video_motorsport') }}"
-            poster="{{ url_for('static', filename='images/motorka.webp') }}">
+            poster="{{ poster_url('images/motorka.webp') }}">
 
             <source
               src="{{ url_for('static', filename='videos/motorkaVid1.mp4') }}"
@@ -333,7 +343,7 @@
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
             aria-label="{{ t('portfolio.video_car_cinematic') }}"
-            poster="{{ url_for('static', filename='images/IFTVid.jpg') }}">
+            poster="{{ poster_url('images/IFTVid.jpg') }}">
 
             <source
               src="{{ url_for('static', filename='videos/IFTVid1.mp4') }}"
@@ -358,7 +368,7 @@
         <div class="portfolio-video__frame">
           <video preload="none" playsinline
             aria-label="{{ t('portfolio.video_taekwondo') }}"
-            poster="{{ url_for('static', filename='images/TaekwondoVid.png') }}">
+            poster="{{ poster_url('images/TaekwondoVid.png') }}">
 
             <source
               src="{{ url_for('static', filename='videos/TaekwondoVid1.mp4') }}"

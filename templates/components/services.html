@@ -18,25 +18,33 @@
     <div class="services-grid">
 
       <!-- 01 -->
-      <article class="service-card">
+      <a
+        class="service-card service-card--holo"
+        href="{{ page_url('auto_moto_service') }}"
+        aria-label="Zobraziť službu Auto a moto estetika"
+      >
 
-        <span class="service-card__num">01</span>
+        <canvas class="choice__foil service-card__foil" aria-hidden="true"></canvas>
 
         <h3>
-          {{ t('services.official.title') }}
+          {{ t('services.automotive.title') }}
         </h3>
 
         <p>
-          {{ t('services.official.description') }}
+          {{ t('services.automotive.description') }}
         </p>
 
-      </article>
+      </a>
 
 
       <!-- 02 -->
-      <article class="service-card">
+      <a
+        class="service-card service-card--holo"
+        href="{{ page_url('promo_service') }}"
+        aria-label="Zobraziť službu Promo služieb"
+      >
 
-        <span class="service-card__num">02</span>
+        <canvas class="choice__foil service-card__foil" aria-hidden="true"></canvas>
 
         <h3>
           {{ t('services.promo.title_first') }}<br>
@@ -47,39 +55,7 @@
           {{ t('services.promo.description') }}
         </p>
 
-      </article>
-
-
-      <!-- 03 -->
-      <article class="service-card">
-
-        <span class="service-card__num">03</span>
-
-        <h3>
-          {{ t('services.automotive.title') }}
-        </h3>
-
-        <p>
-          {{ t('services.automotive.description') }}
-        </p>
-
-      </article>
-
-
-      <!-- 04 -->
-      <article class="service-card">
-
-        <span class="service-card__num">04</span>
-
-        <h3>
-          {{ t('services.editing.title') }}
-        </h3>
-
-        <p>
-          {{ t('services.editing.description') }}
-        </p>
-
-      </article>
+      </a>
 
     </div>
 

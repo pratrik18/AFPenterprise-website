@@ -55,17 +55,12 @@
 ============================================================ */
 
 .services-grid {
-
   position: relative;
-
   display: grid;
-
-  grid-template-columns: repeat(3, 350px);
-
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
-
-  width: 100%;
-
+  width: min(100%, 700px);
+  margin-inline: auto;
 }
 
 
@@ -75,79 +70,86 @@
 
 ============================================================ */
 
-@property --service-border-progress {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
 .service-card {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
 
   position: relative;
-  display: block;
-
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-
-  padding: 26px 24px 32px;
-
-  background: var(--bg);
-
+  min-width: 0;
+  aspect-ratio: 63 / 88;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #ffffff24;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #26232f 0%, #17151d 60%, #211c2c 100%);
   color: var(--text);
-
-  border: 3px solid transparent;
-  border-bottom-color: #fff;
-
-  border-radius: var(--radius);
-
-  --service-border-progress: 0deg;
-  background-image:
-    linear-gradient(var(--bg), var(--bg)),
-    conic-gradient(
-      from 225deg,
-      #fff 0deg var(--service-border-progress),
-      transparent var(--service-border-progress) 360deg
-    );
-  background-origin: padding-box, border-box;
-  background-clip: padding-box, border-box;
-
+  transform: perspective(1100px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) scale(var(--hover-scale, 1));
+  transform-style: preserve-3d;
+  box-shadow: 0 8px 18px #0005;
   transition:
-    transform 0.15s ease,
-    box-shadow 0.15s ease,
-    --service-border-progress 720ms cubic-bezier(0.45, 0, 0.55, 1);
-
+    transform 0.12s ease-out,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
 }
 
-.service-card:is(:hover, :active, :focus-visible) {
-  --service-border-progress: 270deg;
-}
-
-.service-card:hover {
-
-  transform: translate(-3px, -3px);
-
-}
-
-
-/* ============================================================
-
-   NUMBER
-
-============================================================ */
-
-.service-card__num {
-
+.service-card__foil {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
   display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  opacity: 0.28;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
 
-  font-family: var(--font-mono);
+.service-card > :not(.service-card__foil) {
+  position: relative;
+  z-index: 1;
+}
 
-  font-size: 15px;
+.service-card:is(:hover, :active, :focus-within) {
+  border-color: color-mix(in srgb, var(--accent) 70%, white);
+  box-shadow:
+    0 24px 42px rgba(0, 0, 0, 0.55),
+    0 0 30px color-mix(in srgb, var(--accent) 44%, transparent);
+}
 
+.service-card:is(:hover, :active, :focus-within) .service-card__foil {
+  opacity: 1;
+}
+
+.service-card:is(:hover, :active, :focus-within) p {
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.service-card--neutral-return {
+  transform: none !important;
+}
+
+.service-card--neutral-return:is(:hover, :active, :focus-within) {
+  border-color: #ffffff24;
+  box-shadow: 0 8px 18px #0005;
+}
+
+.service-card--neutral-return:is(:hover, :active, :focus-within) .service-card__foil {
+  opacity: 0.28;
+}
+
+.service-card--neutral-return:is(:hover, :active, :focus-within) p {
   color: var(--text-dim);
-
-  transition: color 0.28s ease;
-
-  margin-bottom: 20px;
-
+  text-shadow: none;
 }
 
 
@@ -158,21 +160,13 @@
 ============================================================ */
 
 .service-card h3 {
-
-  margin: 0 0 10px;
-
+  margin: auto 0 10px;
   font-family: var(--font-display);
-
-  font-weight: 400;
-
+  font-weight: 900;
   font-size: 26px;
-
   line-height: 1.2;
-
   color: var(--text);
-
   text-transform: uppercase;
-
 }
 
 
@@ -183,44 +177,18 @@
 ============================================================ */
 
 .service-card p {
-
   margin: 0;
-
   font-family: var(--font-body);
-
   font-size: 16px;
-
   line-height: 1.6;
-
   color: var(--text-dim);
-
-  transition: color 0.28s ease;
-
 }
-
-.service-card:is(:hover, :active, :focus-visible) .service-card__num,
-.service-card:is(:hover, :active, :focus-visible) p {
-  color: var(--accent);
-}
-
 
 /* ============================================================
 
    RESPONSIVE
-   Pôvodne: 3 → 2 → 1 kartička
 
 ============================================================ */
-
-@media (max-width: 1200px) {
-
-  .services-grid {
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  }
-
-}
-
 
 @media (max-width: 900px) {
 
@@ -233,9 +201,7 @@
   }
 
   .service-card {
-
-    padding: 22px 24px 28px;
-
+    padding: 18px;
   }
 
   .service-card h3 {
@@ -259,6 +225,8 @@
 
     grid-template-columns: 1fr;
 
+    width: min(100%, 320px);
+
     gap: 18px;
 
     margin-top: 30px;
@@ -266,9 +234,8 @@
   }
 
   .service-card {
-
-    padding: 18px 20px 24px;
-
+    padding: 15px 13px;
+    border-radius: 12px;
   }
 
   .service-card h3 {

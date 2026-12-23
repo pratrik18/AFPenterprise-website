@@ -228,7 +228,10 @@
 
   .reviews-carousel:not(.reviews-carousel--static) .reviews-grid {
     display: flex;
-    gap: 14px;
+    gap: 12px;
+    /* Full screen width (.container has 24px on each side), so that parts of
+       the neighbouring reviews are always visible at the edges. */
+    margin-inline: -24px;
     overflow-x: auto;
     overflow-y: hidden;
     padding: 8px 0 14px;
@@ -256,8 +259,8 @@
   }
 
   .reviews-carousel:not(.reviews-carousel--static) .review-card {
-    flex: 0 0 88%;
-    width: 88%;
+    flex: 0 0 80%;
+    width: 80%;
     scroll-snap-align: center;
     scroll-snap-stop: always;
     border-color: rgba(244, 242, 237, 0.3);
@@ -282,8 +285,8 @@
 @keyframes review-pass {
   0%,
   100% {
-    opacity: 0.4;
-    scale: 0.92;
+    opacity: 0.55;
+    scale: 0.96;
   }
 
   50% {

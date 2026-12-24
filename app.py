@@ -13,6 +13,7 @@ from routes.language import language
 from routes.pages import pages
 from routes.reviews import reviews
 from routes.seo import seo
+from services import spam
 
 app = Flask(
     __name__,
@@ -28,6 +29,7 @@ limiter.init_app(app)
 i18n.init_app(app)
 images.init_app(app)
 security.init_app(app)
+spam.init_app(app)
 errors.init_app(app)
 
 # Every page exists twice: Slovak at /... and English at /en/...

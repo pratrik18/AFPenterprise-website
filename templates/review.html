@@ -38,6 +38,7 @@
 
       <form class="review-form" id="reviewForm" data-submit-error="{{ t('review.error.submit') }}" novalidate>
         <input type="hidden" name="language" value="{{ lang }}">
+        {% include 'components/form-guard.html' %}
 
         <!-- HODNOTENIE -->
         <fieldset class="form-row rating-field">

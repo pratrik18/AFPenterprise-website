@@ -1,0 +1,9 @@
+{# Protection against spam bots, see services/spam.py. People never see the
+   text field; whoever fills it in is a bot. #}
+<input type="hidden" name="form_token" value="{{ form_token() }}">
+<div hidden>
+  <label>
+    {{ t('form.leave_empty') }}
+    <input type="text" name="company_url" tabindex="-1" autocomplete="off">
+  </label>
+</div>

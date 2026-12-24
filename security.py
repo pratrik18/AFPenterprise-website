@@ -32,6 +32,21 @@ CSP = {
 }
 
 
+HEADERS = {
+    'X-Content-Type-Options': 'nosniff',
+    # Other websites learn only our domain, not which page the visitor was on.
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    # Browser features the website does not need, also for scripts it loads.
+    'Permissions-Policy': (
+        'camera=(), microphone=(), geolocation=(), payment=(), usb=(), '
+        'serial=(), bluetooth=(), browsing-topics=()'
+    ),
+    # For older browsers that do not know frame-ancestors in the CSP.
+    'X-Frame-Options': 'DENY',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+}
+
+
 def csp_nonce():
     """One-time token that allows this response's own inline scripts."""
     if 'csp_nonce' not in g:
@@ -48,7 +63,7 @@ def build_csp():
 
 def add_security_headers(response):
     response.headers['Content-Security-Policy'] = build_csp()
-    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers.update(HEADERS)
     return response
 
 

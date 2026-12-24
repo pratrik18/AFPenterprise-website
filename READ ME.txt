@@ -83,6 +83,9 @@ RATELIMIT_STORAGE_URI=    # nepovinné, napr. adresa Redis databázy
 ```
 
 Pozor: lokálne odoslaný formulár sa uloží do databázy nastavenej v `.env`.
+Formuláre chráni pred spamom `services/spam.py`: skryté pole, podpísaná časová
+značka a kontrola odkazov. Nový formulár potrebuje
+`{% include 'components/form-guard.html' %}` a volanie `find_spam`.
 Bez `RATELIMIT_STORAGE_URI` sa limity počítajú len v pamäti, čo na Verceli
 nie je spoľahlivé.
 

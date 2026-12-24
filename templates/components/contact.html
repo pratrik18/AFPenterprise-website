@@ -27,6 +27,7 @@
     <form class="contact-form magic-form-grid" id="contactForm">
 
       <input type="hidden" name="language" value="{{ lang }}">
+      {% include 'components/form-guard.html' %}
 
       <div class="form-row magic-bento-form-card">
         <span class="magic-bento-form-card__index">01</span>

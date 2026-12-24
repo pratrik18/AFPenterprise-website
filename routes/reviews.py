@@ -4,6 +4,7 @@ from flask import Blueprint, current_app, redirect, request
 from extensions import limiter
 from i18n import form_language, page_url
 from services.reviews import save_review
+from services.spam import find_spam
 from translations import translate
 
 reviews = Blueprint('reviews', __name__)
@@ -37,6 +38,12 @@ def submit_review():
     privacy_consent = request.form.get('privacy_consent') == 'on'
 
     language = form_language()
+
+    spam = find_spam(request.form, f'{first_name} {last_name}', review_text)
+    if spam:
+        current_app.logger.warning('Review rejected as spam: %s', spam)
+        return translate(language, 'form.rejected'), 400
+
     if not first_name or len(first_name) > 80 or has_disallowed_controls(first_name):
         return translate(language, 'review.error.first_name'), 400
     if not last_name or len(last_name) > 80 or has_disallowed_controls(last_name):

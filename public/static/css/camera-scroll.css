@@ -70,10 +70,6 @@
   display: none;
 }
 
-.camera-scroll__loading.is-error {
-  color: var(--text);
-}
-
 .camera-scroll__progress {
   position: relative;
   display: block;
@@ -96,10 +92,6 @@
 .camera-scroll__progress[data-state="indeterminate"] .camera-scroll__progress-fill {
   width: 38%;
   animation: camera-progress-sweep 1.15s ease-in-out infinite alternate;
-}
-
-.camera-scroll__loading.is-error .camera-scroll__progress {
-  display: none;
 }
 
 @keyframes camera-progress-sweep {
@@ -152,11 +144,6 @@
 .scroll-float {
   margin: 20px 0;
   overflow: hidden;
-}
-
-.scroll-float--open {
-  overflow: visible;
-  overflow-x: clip;
 }
 
 .scroll-float-text {

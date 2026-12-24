@@ -186,31 +186,6 @@ body::after {
 }
 
 
-@keyframes grain-shift {
-
-  0% {
-    transform: translate(0, 0);
-  }
-
-  25% {
-    transform: translate(-1%, 1%);
-  }
-
-  50% {
-    transform: translate(1%, -1%);
-  }
-
-  75% {
-    transform: translate(-1%, -1%);
-  }
-
-  100% {
-    transform: translate(1%, 1%);
-  }
-
-}
-
-
 /* ============================================================
    REDUCED MOTION
 ============================================================ */
@@ -280,11 +255,6 @@ body::after {
 }
 
 
-.section-title--ink {
-  color: var(--ink);
-}
-
-
 .section__lead {
   font-size: 17px;
 
@@ -293,11 +263,6 @@ body::after {
   max-width: 46ch;
 
   margin-top: 14px;
-}
-
-
-.section__lead--ink {
-  color: var(--ink-dim);
 }
 
 
@@ -326,172 +291,24 @@ body::after {
 
 
 /* ============================================================
-   BUTTONS
-============================================================ */
-
-.btn {
-  display: inline-block;
-
-  font-family: var(--font-display);
-
-  font-weight: 400;
-
-  font-size: 14px;
-
-  letter-spacing: 0.5px;
-
-  text-transform: uppercase;
-
-  padding: 13px 28px;
-
-  border: 3px solid var(--ink);
-
-  border-radius: 999px;
-
-  cursor: pointer;
-
-  box-shadow: 5px 5px 0 var(--ink);
-
-  transition:
-    background var(--transition),
-    color var(--transition),
-    border-color var(--transition),
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-
-.btn:hover {
-  transform: translate(-2px, -2px);
-
-  box-shadow: 7px 7px 0 var(--ink);
-}
-
-
-.btn:active {
-  transform: translate(3px, 3px);
-
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--text);
-}
-
-
-.btn-primary:hover {
-  background: var(--accent);
-}
-
-
-.btn-outline {
-  background: var(--bg);
-
-  color: var(--ink);
-
-  border-color: var(--ink);
-}
-
-
-.btn-outline:hover {
-  background: var(--accent);
-
-  color: var(--text);
-}
-
-
-.btn-large {
-  padding: 16px 36px;
-
-  font-size: 15px;
-}
-
-
-/* ============================================================
    RESPONSIVE
 ============================================================ */
 
 @media (max-width: 960px) {
-
-  .nav {
-    display: none;
-
-    position: absolute;
-
-    top: 100%;
-    left: 0;
-    right: 0;
-
-    flex-direction: column;
-
-    gap: 0;
-
-    background: var(--bg);
-
-    border-bottom: 1px solid var(--line);
-
-    padding: 8px 24px 16px;
-  }
-
-
-  .nav.nav--open {
-    display: flex;
-  }
-
-
-  .nav a {
-    padding: 12px 0;
-
-    border-bottom: 1px solid var(--line);
-  }
-
-
-  .nav a:last-child {
-    border-bottom: none;
-  }
-
-
-  .nav-toggle {
-    display: flex;
-  }
-
-
-  .nav__cta {
-    display: none;
-  }
-
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 
   .reviews-grid {
     grid-template-columns: 1fr;
   }
 
-
   .team-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-
   .kontakt__grid {
     grid-template-columns: 1fr;
-  }
-
-
-  .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-
-  .portfolio-item,
-  .portfolio-item--wide,
-  .portfolio-item:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 1;
   }
 
 }
@@ -502,31 +319,16 @@ body::after {
 ============================================================ */
 
 @media (max-width: 560px) {
-
   .section {
     padding: 64px 0;
   }
-
 
   .services-grid {
     grid-template-columns: 1fr;
   }
 
-
   .team-grid {
     grid-template-columns: 1fr;
-  }
-
-
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-
-  .portfolio-item,
-  .portfolio-item--wide,
-  .portfolio-item:nth-child(1) {
-    grid-column: span 1;
   }
 
 }

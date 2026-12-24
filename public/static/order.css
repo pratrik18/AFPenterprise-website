@@ -58,7 +58,6 @@ input[type="checkbox"] { accent-color: var(--color-accent); }
 .service small { color: var(--color-muted); font: 13px/1.5 var(--font-ui); overflow-wrap: anywhere; }
 .choice__check { position: absolute; top: 14px; right: 15px; color: var(--color-accent); opacity: 0; }
 .choice:has(input:checked) .choice__check { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #ffffffa8; border-radius: 50%; background: var(--color-accent); color: #17131f; font: 700 16px var(--font-ui); opacity: 1; box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 68%, transparent); }
-.service-list { display: flex; min-width: 0; flex-wrap: wrap; align-items: stretch; gap: 10px; }
 .service { position: relative; display: flex; width: fit-content; max-width: 100%; min-width: 0; flex: 0 1 auto; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; border: 1px solid var(--color-border); border-radius: 12px; cursor: pointer; transition: .2s; }
 .service span { display: grid; min-width: 0; gap: 6px; }
 .service i { color: var(--color-accent); font-size: 20px; font-style: normal; }
@@ -68,7 +67,6 @@ input[type="checkbox"] { accent-color: var(--color-accent); }
 .fields input:focus, .fields textarea:focus { border-color: var(--color-accent); }
 .fields textarea { resize: vertical; }
 .wide { grid-column: 1 / -1; }
-.optional { margin-left: 5px; color: var(--color-muted); font: 12px var(--font-ui); }
 .consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 22px; color: var(--color-muted); font: 12px/1.6 var(--font-ui); }
 .consent input { flex: none; margin-top: 2px; accent-color: var(--color-accent); }
 .consent a, footer a, .success a { color: var(--color-accent); }

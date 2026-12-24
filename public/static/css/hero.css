@@ -97,10 +97,6 @@
   text-transform: uppercase;
 }
 
-.hero__dot {
-  color: var(--accent);
-}
-
 .hero__scroll-hint {
   display: none;
 }
@@ -196,10 +192,6 @@
     font-size: clamp(26px, 7.6vw, 52px);
     letter-spacing: 0.5px;
     white-space: normal;
-  }
-
-  .hero__dot {
-    display: inline;
   }
 
   .hero--scroll-expand {

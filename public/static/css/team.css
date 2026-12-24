@@ -48,7 +48,6 @@
 .team-card__email:focus-visible {
   color: var(--accent);
 }
-.team-card__bio { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
 
 @media (max-width: 640px) {
   .team-grid {

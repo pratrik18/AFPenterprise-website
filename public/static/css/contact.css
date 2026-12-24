@@ -185,7 +185,6 @@
 .form-row input:focus,
 .form-row select:focus,
 .form-row textarea:focus { border-color: #121316; }
-.contact-form .btn { align-self: flex-start; margin-top: 8px; }
 #kontakt .specular-submit {
   --sb-text-color: var(--text);
   --sb-line-color: #121316;
@@ -460,13 +459,6 @@
   z-index: 3;
   margin-top: 0;
   max-width: none;
-}
-
-.magic-bento-form-card .btn {
-  position: relative;
-  z-index: 3;
-  margin: 0;
-  white-space: nowrap;
 }
 
 .magic-bento-particle {

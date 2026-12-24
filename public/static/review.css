@@ -108,14 +108,6 @@ body::after {
   animation: none;
 }
 
-@keyframes grain-shift {
-  0%   { transform: translate(0, 0); }
-  25%  { transform: translate(-1%, 1%); }
-  50%  { transform: translate(1%, -1%); }
-  75%  { transform: translate(-1%, -1%); }
-  100% { transform: translate(1%, 1%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -534,52 +526,6 @@ body::after {
    BUTTON
    ============================================================ */
 
-.btn {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 14px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 16px 36px;
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 5px 5px 0 var(--ink);
-  transition:
-    background var(--transition),
-    color var(--transition),
-    border-color var(--transition),
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--ink);
-}
-
-.btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0 var(--ink);
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--text);
-}
-
-.btn-primary:hover {
-  background: var(--accent);
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: 5px 5px 0 var(--ink);
-}
 
 .review-page .specular-submit--compact {
   width: auto;

@@ -78,6 +78,7 @@
 
   transition:
     transform 0.15s ease,
+    border-color 0.25s ease,
     box-shadow 0.25s ease;
 }
 
@@ -146,13 +147,14 @@
   }
 }
 
-/* With a mouse the card under the pointer is highlighted. */
+/* With a mouse the card under the pointer is highlighted. It must not move or
+   grow: it would slip from under a pointer at its edge, and the carousel snaps
+   to the card, so it would scroll along. Both switch the effect on and off. */
 @media (hover: hover) and (pointer: fine) and (min-width: 701px) {
   .review-card:hover {
-    transform: translate(-3px, -3px);
-
+    border-color: rgba(244, 242, 237, 0.34);
     box-shadow:
-      0 0 24px rgba(233, 180, 76, 0.08),
+      0 0 24px rgba(233, 180, 76, 0.12),
       0 12px 30px rgba(0, 0, 0, 0.18);
   }
 

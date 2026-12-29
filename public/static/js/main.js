@@ -132,13 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
     track.style.scrollBehavior = previousBehavior;
   };
 
+  // Offsets, unlike getBoundingClientRect, ignore effects such as scaling.
   const cardScrollPosition = (card) => {
-    const trackLeft = track.getBoundingClientRect().left;
-    const cardRect = card.getBoundingClientRect();
-    const cardLeftInTrack = track.scrollLeft + cardRect.left - trackLeft;
+    const cardLeftInTrack = card.offsetLeft - track.offsetLeft;
 
     if (mobileLayout.matches) {
-      return cardLeftInTrack + (cardRect.width - track.clientWidth) / 2;
+      return cardLeftInTrack + (card.offsetWidth - track.clientWidth) / 2;
     }
 
     return cardLeftInTrack;
@@ -179,11 +178,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const normalizeLoopPosition = () => {
     if (!loopLength) return;
 
-    const firstOriginalPosition = cardScrollPosition(originals[0]);
-    const loopEnd = firstOriginalPosition + loopLength;
+    // Half a card of tolerance. The browser may stop a few pixels beside the
+    // first card, and without it the loop would jump there and back for ever.
+    const loopStart = cardScrollPosition(originals[0]) - loopStep / 2;
+    const loopEnd = loopStart + loopLength;
     let normalizedPosition = track.scrollLeft;
 
-    while (normalizedPosition < firstOriginalPosition) normalizedPosition += loopLength;
+    while (normalizedPosition < loopStart) normalizedPosition += loopLength;
     while (normalizedPosition >= loopEnd) normalizedPosition -= loopLength;
 
     if (Math.abs(normalizedPosition - track.scrollLeft) > 1) {

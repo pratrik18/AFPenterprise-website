@@ -3,7 +3,8 @@
 // The contact section rises as a loose stack of paper. A steel paper clip
 // falls onto its edge, slides over it and pulls the sheets together.
 // ScrollTrigger drives the fall. Fastening runs in real time, because
-// a clip that snaps into place looks right only at its own speed.
+// a clip that snaps into place looks right only at its own speed. Once it is
+// fastened, it stays so: scrolling back does not take it off again.
 import { getViewportHeight, isTouchDevice, onLayoutResize, whenStill } from './viewport.js';
 
 // Parts of the scroll distance (0 to 1).
@@ -24,6 +25,14 @@ const OUTER = 0.135; // half the width of the big loop
 const INNER = 0.085; // half the width of the small loop
 const SEAT = 0.26; // where the paper edge ends up on the clip
 const DEPTH = WIRE * 1.7; // the small loop goes behind the paper, the big one in front
+
+// The clip must fit on the paper above the end of the stage.
+const getClipSize = (height) => Math.min(230, Math.max(130, height * 0.27));
+
+// Height of the dark area above the fastened clip, without a small margin.
+const getEmptyHeight = (height) => Math.max(0, Math.floor(
+  height * PAPER_EDGE - getClipSize(height) * (0.5 - SEAT) - 70
+));
 
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 const part = (value, [from, to]) => clamp01((value - from) / (to - from));
@@ -176,8 +185,7 @@ const createScene = async (canvas, ready) => {
       size = {
         width,
         height,
-        // The clip must fit on the paper above the end of the stage.
-        clip: Math.min(230, Math.max(130, height * 0.27))
+        clip: getClipSize(height)
       };
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
@@ -265,10 +273,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let loading = false;
   let visible = false;
   let frame = 0;
+  let fastened = false; // for good, the effect is over
+  let cut = 0; // px of the empty space already taken away
+  const root = document.documentElement;
 
   const render = () => {
     frame = 0;
-    if (scene && visible && !document.hidden) scene.draw(state.progress, snap);
+    if (scene && visible && !document.hidden) scene.draw(fastened ? 1 : state.progress, snap);
   };
   const requestRender = () => {
     if (!frame && visible) frame = requestAnimationFrame(render);
@@ -280,6 +291,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       section.style.removeProperty('--clip-stage-height');
     }
+    if (cut) {
+      cut = getEmptyHeight(canvas.clientHeight);
+      section.style.setProperty('--clip-cut', `${cut}px`);
+    }
     scene?.resize(canvas.clientWidth, canvas.clientHeight);
     requestRender();
   };
@@ -287,7 +302,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const snapTimeline = gsap.timeline({ paused: true, onUpdate: requestRender })
+  let touching = false;
+  ['touchstart', 'touchend', 'touchcancel'].forEach((type) => {
+    window.addEventListener(type, (event) => {
+      touching = event.touches.length > 0;
+    }, { passive: true });
+  });
+
+  // The finished effect needs neither its long scroll distance nor the empty
+  // space above the clip; the way back to the team would lead through nothing.
+  // Both are taken out together with the same part of the scroll position, and
+  // of the empty space only what is above the screen, so nothing visible moves.
+  const shorten = () => {
+    const stage = canvas.parentElement;
+    const box = stage.getBoundingClientRect();
+    const spare = getEmptyHeight(canvas.clientHeight);
+    const isBelowScreen = section.getBoundingClientRect().top >= window.innerHeight;
+    const hidden = isBelowScreen ? spare : Math.floor(Math.max(0, -box.top));
+
+    cut = Math.min(spare, cut + hidden);
+    section.style.setProperty('--clip-scroll-distance', '0px');
+    section.style.setProperty('--clip-cut', `${cut}px`);
+    if (!isBelowScreen) {
+      const moved = stage.getBoundingClientRect().bottom - box.bottom;
+      if (moved) {
+        window.scrollBy({ top: moved, behavior: 'instant' });
+        // Wheel scrolling in progress continues from the new position.
+        window.dispatchEvent(new CustomEvent('scrollshift', { detail: moved }));
+      }
+    }
+    return cut >= spare;
+  };
+
+  const removeEmptySpace = () => {
+    let timer = 0;
+    fallTween.scrollTrigger?.kill();
+    // The browser must not correct the position as well.
+    root.style.overflowAnchor = 'none';
+
+    const attempt = () => {
+      if (touching || !shorten()) return;
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('touchend', schedule);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.style.overflowAnchor = '';
+      }));
+    };
+    // A page moved by a finger must not be corrected before it stops.
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (isTouchDevice()) timer = window.setTimeout(attempt, 140);
+      else attempt();
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('touchend', schedule, { passive: true });
+    schedule();
+  };
+
+  const finish = () => {
+    fastened = true;
+    requestRender();
+    removeEmptySpace();
+  };
+
+  const snapTimeline = gsap.timeline({ paused: true, onUpdate: requestRender, onComplete: finish })
     .to(snap, { fastened: 1, duration: 0.5, ease: 'back.out(1.5)' }, 0)
     .to(snap, { push: 14, duration: 0.13, ease: 'power2.out' }, 0.05)
     .to(snap, { aligned: 1, duration: 0.5, ease: 'back.out(1.8)' }, 0.1)
@@ -295,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let landed = false;
   const update = () => {
+    if (fastened) return;
     const lands = state.progress >= FALL[1];
     if (lands !== landed) {
       landed = lands;
@@ -326,7 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
         () => whenStill(() => section.getBoundingClientRect().top < window.innerHeight * 1.5)
       );
       measure();
-      scene.draw(state.progress, snap);
+      scene.draw(fastened ? 1 : state.progress, snap);
     } catch (error) {
       console.warn('Paper clip transition is off:', error);
       fallTween.scrollTrigger?.kill();

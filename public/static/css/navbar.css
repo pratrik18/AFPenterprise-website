@@ -15,6 +15,14 @@
   top: clamp(18px, 2.2vw, 30px);
   right: clamp(20px, 4vw, 72px);
   color: var(--ink);
+  /* On narrow screens it is as wide as the page. Only its buttons may take
+     clicks, or it would cover what is in the left corner. */
+  pointer-events: none;
+}
+
+.site-header__toggle,
+.site-nav {
+  pointer-events: auto;
 }
 
 .site-header--on-dark {

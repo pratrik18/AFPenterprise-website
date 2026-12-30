@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
 </head>
 <body class="service-detail-page">
+  {% include 'components/back-link.html' %}
   {% include 'components/navbar.html' %}
   <main>
     <section class="service-detail-hero service-detail-hero--automotive" aria-labelledby="autoMotoTitle">
@@ -57,5 +58,6 @@
   </main>
   <script defer src="{{ url_for('static', filename='js/project-scroll.js') }}"></script>
   <script defer src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/back-link.js') }}"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+{# Returns to the previous page of this website, see js/back-link.js. Visitors who
+   came from elsewhere get to the services on the homepage. It stands before the
+   navigation, so that the open menu on phones covers it. #}
+<a class="back-link" href="{{ page_url('home') }}#ponuka" data-back-link>
+  <span aria-hidden="true">←</span>
+  {{ t('nav.back') }}
+</a>

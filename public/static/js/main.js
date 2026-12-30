@@ -20,6 +20,21 @@ import './effects/molten-metal.js';
 // (window resize, return to the tab) are off and this function decides.
 window.ScrollTrigger?.config({ autoRefreshEvents: 'DOMContentLoaded' });
 
+// For the measuring the page must be at the top at once. ScrollTrigger turns the
+// smooth scrolling off, but the browser may apply it only after the jump. The
+// page would still be on its way and all positions wrong, for example after
+// returning to it with the back button. Reading the style applies it in time.
+const root = document.documentElement;
+window.ScrollTrigger?.addEventListener('refreshInit', () => {
+  root.style.scrollBehavior = 'auto';
+  getComputedStyle(root).getPropertyValue('scroll-behavior');
+});
+window.ScrollTrigger?.addEventListener('refresh', () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    root.style.scrollBehavior = '';
+  }));
+});
+
 let refreshedHeight = 0;
 let touching = false;
 window.ScrollTrigger?.addEventListener('refresh', () => {

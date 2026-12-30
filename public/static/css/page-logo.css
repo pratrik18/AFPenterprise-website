@@ -1,0 +1,73 @@
+/* ============================================================
+   LOGO IN THE LEFT CORNER
+   On the level of the navigation, see navbar.css.
+============================================================ */
+
+.page-logo {
+  --logo-width: clamp(100px, 8vw, 128px);
+
+  position: fixed;
+  z-index: 1000;
+  /* The middle of the logo and of the navigation are equally high. */
+  top: calc(clamp(18px, 2.2vw, 30px) + 13px - var(--logo-width) * 0.262);
+  left: clamp(20px, 4vw, 72px);
+  display: block;
+  width: var(--logo-width);
+  aspect-ratio: 3268 / 1713;
+  color: var(--text);
+  opacity: 0;
+}
+
+/* Pages without the hero. The shadow keeps it legible over light photos. */
+.page-logo--always {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.45));
+}
+
+.page-logo:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* The same shape as the logo of the hero with thicker strokes, which would be
+   lost at this size. As a mask it takes the colour of the text. */
+.page-logo__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  -webkit-mask: url("../images/logo-afp-bold.webp") center / 100% 100% no-repeat;
+  mask: url("../images/logo-afp-bold.webp") center / 100% 100% no-repeat;
+  transition: background-color 200ms ease;
+}
+
+@media (max-width: 960px) {
+  .page-logo {
+    --logo-width: 92px;
+
+    top: 5px;
+    left: 16px;
+  }
+}
+
+/* As high as the menu button. There is no dark strip at the top on phones, so
+   the logo turns dark over the white sections. */
+@media (max-width: 760px) {
+  .page-logo {
+    top: 14px;
+  }
+
+  .page-logo--on-light {
+    color: var(--ink);
+  }
+}
+
+/* White part of the stage above the contact section. */
+.clip-transition__paper {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--clip-stage-height) * 0.24);
+  pointer-events: none;
+}

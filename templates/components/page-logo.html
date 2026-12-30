@@ -1,0 +1,11 @@
+{# Logo in the left corner. On the homepage the logo of the hero flies here while
+   the visitor scrolls, see js/hero-scroll-expand.js; elsewhere it is there from
+   the start and leads home. It stands before the navigation, so that the open
+   menu on phones covers it. #}
+{% if current_page == 'home' %}
+<a class="page-logo" href="#hero" aria-label="AFP Studio" data-page-logo inert>
+{% else %}
+<a class="page-logo page-logo--always" href="{{ page_url('home') }}" aria-label="AFP Studio">
+{% endif %}
+  <span class="page-logo__image"></span>
+</a>

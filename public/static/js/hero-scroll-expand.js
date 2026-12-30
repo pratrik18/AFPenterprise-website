@@ -25,19 +25,55 @@ const mixRgb = (from, to, amount) => {
   return `rgb(${channels.join(' ')})`;
 };
 
+// The logo in the corner turns dark over white parts of the page.
+const watchLightAreas = () => {
+  const pageLogo = document.querySelector('[data-page-logo]');
+  if (!pageLogo || !('IntersectionObserver' in window)) return;
+
+  const under = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) under.add(target);
+      else under.delete(target);
+    });
+    pageLogo.classList.toggle('page-logo--on-light', under.size > 0);
+  }, { rootMargin: '-5% 0px -94% 0px' }); // a strip at the height of the logo
+  document.querySelectorAll('[data-light-area]').forEach((area) => observer.observe(area));
+};
+
+// Without the animation the logo of the hero stays in place and the one in the
+// corner appears after it.
+const showLogoAfterHero = (hero) => {
+  const pageLogo = document.querySelector('[data-page-logo]');
+  if (!pageLogo || !('IntersectionObserver' in window)) return;
+
+  new IntersectionObserver(([entry]) => {
+    pageLogo.style.opacity = entry.isIntersecting ? '0' : '1';
+    pageLogo.inert = entry.isIntersecting;
+  }, { rootMargin: '-30% 0px 0px 0px' }).observe(hero);
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+  watchLightAreas();
+
   const hero = document.querySelector('[data-scroll-expand]');
-  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!hero) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showLogoAfterHero(hero);
+    return;
+  }
 
   const stage = hero.querySelector('.hero__stage');
   const frame = hero.querySelector('.hero__frame');
   const media = hero.querySelector('.molten-metal-bg');
   const brand = hero.querySelector('.hero__brand');
+  const logo = brand?.querySelector('img');
+  const pageLogo = document.querySelector('[data-page-logo]');
   const overlay = hero.querySelector('.hero__overlay');
   const navbar = document.querySelector('[data-site-header]');
   const slogan = hero.querySelector('[data-hero-scroll-text]');
   const hint = hero.querySelector('.hero__scroll-hint');
-  if (!stage || !frame || !media || !brand || !overlay || !hint) return;
+  if (!stage || !frame || !media || !logo || !pageLogo || !overlay || !hint) return;
 
   const scrollDistance = 1;
   const holdDistance = 0.75;
@@ -48,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pageBackground = parseHexColor(rootStyles.getPropertyValue('--bg'), [18, 19, 22]);
 
   let stageHeight = 0;
+  let flight = { x: 0, y: 0, scale: 1 }; // from the logo of the hero to the corner
   let currentProgress = 0;
   let heroNearby = true;
   let sloganTimeline = null;
@@ -110,6 +147,17 @@ document.addEventListener('DOMContentLoaded', () => {
       '--hero-track-height',
       `${stageHeight * (1 + scrollDistance + holdDistance)}px`
     );
+
+    logo.style.transform = 'none';
+    pageLogo.style.transform = 'none';
+    const stageTop = stage.getBoundingClientRect().top;
+    const from = logo.getBoundingClientRect();
+    const to = pageLogo.getBoundingClientRect();
+    flight = {
+      x: to.left + to.width / 2 - from.left - from.width / 2,
+      y: to.top + to.height / 2 - (from.top - stageTop) - from.height / 2,
+      scale: from.width ? to.width / from.width : 1
+    };
   };
 
   const readScrollState = () => {
@@ -136,9 +184,21 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.style.clipPath = `inset(${insetY}% ${insetX}% round ${radius}px)`;
     media.style.transform = `scale(${mediaZoom + (1 - mediaZoom) * expanded})`;
 
-    const titleExit = smoothstep(0.4, 0.88, progress);
-    brand.style.opacity = `${1 - titleExit}`;
-    brand.style.transform = `translate3d(0, ${-28 * titleExit}px, 0) scale(${1 + 0.06 * titleExit})`;
+    // The logo flies to the corner of the page and stays there. On the way the
+    // thin one turns into the bolder one, which keeps its place after the hero.
+    const flown = smoothstep(0.36, 1, progress);
+    const swapped = smoothstep(0.15, 0.5, flown);
+    const size = flight.scale ** flown;
+    const rest = 1 - flown;
+    // The thin one leaves only when it is covered, or the logo would fade.
+    logo.style.opacity = `${1 - smoothstep(0.5, 0.75, flown)}`;
+    logo.style.transform =
+      `translate3d(${flight.x * flown}px, ${flight.y * flown}px, 0) scale(${size})`;
+    pageLogo.style.opacity = `${swapped}`;
+    pageLogo.style.transform = flown < 1
+      ? `translate3d(${-flight.x * rest}px, ${-flight.y * rest}px, 0) scale(${size / flight.scale})`
+      : 'none';
+    pageLogo.inert = flown < 1;
 
     const hintExit = smoothstep(0, 0.12, progress);
     hint.style.opacity = `${1 - hintExit}`;
@@ -228,5 +288,6 @@ document.addEventListener('DOMContentLoaded', () => {
   onLayoutResize(onResize);
   window.addEventListener('pageshow', scheduleRestoredScrollSync);
   window.addEventListener('load', scheduleRestoredScrollSync, { once: true });
+  if (!logo.complete) logo.addEventListener('load', syncToRestoredScroll, { once: true });
   scheduleRestoredScrollSync();
 });

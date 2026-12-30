@@ -74,8 +74,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page-logo.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/services.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/project-card.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/reviews.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/team.css') }}">
@@ -106,6 +108,7 @@
 
   <!-- Navigation -->
 
+  {% include 'components/page-logo.html' %}
   {% include 'components/navbar.html' %}
   {% include 'components/scroll-car-cursor.html' %}
 

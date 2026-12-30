@@ -14,10 +14,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page-logo.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/work.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/top-gradient.css') }}">
 </head>
 <body class="work-page-body">
+  {% include 'components/page-logo.html' %}
   {% include 'components/navbar.html' %}
 
   <main class="work-project-page">

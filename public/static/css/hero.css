@@ -131,6 +131,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.hero--scroll-expand .hero__title-img {
   will-change: opacity, transform;
 }
 

@@ -40,6 +40,7 @@
     href="{{ url_for('static', filename='order.css') }}"
   >
   <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/page-logo.css') }}">
   <link
     rel="stylesheet"
     href="{{ url_for('static', filename='css/effects/specular-button.css') }}"
@@ -49,6 +50,7 @@
 
 <body>
 
+  {% include 'components/page-logo.html' %}
   {% include 'components/navbar.html' %}
 
   <main class="chooser">

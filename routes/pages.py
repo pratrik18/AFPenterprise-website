@@ -7,6 +7,8 @@ from services.work_projects import get_work_projects
 
 pages = Blueprint(SLOVAK_PAGES, __name__)
 
+HOMEPAGE_PROJECTS = 6  # shown in the portfolio in rows of two
+
 
 @pages.get('/')
 def home():
@@ -15,7 +17,11 @@ def home():
         query = request.query_string.decode('utf-8', errors='replace')
         response = redirect(page_url('home', 'en') + (f'?{query}' if query else ''))
     else:
-        response = render_template('index.html', reviews=get_approved_reviews())
+        response = render_template(
+            'index.html',
+            reviews=get_approved_reviews(),
+            projects=get_work_projects()[:HOMEPAGE_PROJECTS],
+        )
     return response, {'Vary': 'Cookie'}
 
 

@@ -4,163 +4,160 @@
 
 
 /* ============================================================
-   CLIPPED PILE OF PHOTOS
-   Without the script: a row of prints to swipe through.
-   portfolio-scroll.js turns it into the pile.
+   PROJECTS IN A PINNED SECTION
+   Without the script: a plain grid of two columns.
+   portfolio-scroll.js pins the section and moves the projects.
 ============================================================ */
 
-.photo-stage {
-  --photo-size: min(78vw, 420px);
+.portfolio-stage {
+  --project-gap: clamp(12px, 1.9vw, 24px);
 
   position: relative;
   background: var(--bg);
 }
 
-.photo-stage .section__head {
+.portfolio-stage .section__head {
   margin-bottom: clamp(20px, 3vh, 32px);
 }
 
-.photo-clip {
-  display: none;
+.portfolio-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--project-gap);
+  width: min(100% - 48px, 660px);
+  margin: 0 auto 40px;
 }
 
-.photo-pile {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 8px 24px 28px;
-  scroll-snap-type: x proximity;
-  scrollbar-color: var(--accent) transparent;
-  scrollbar-width: thin;
-}
-
-.photo {
+/* The list ends with a wide card that leads to all projects. */
+.portfolio-all {
   position: relative;
-  flex: none;
-  width: var(--photo-size);
-  height: var(--photo-size);
-  scroll-snap-align: center;
-}
-
-/* White border of the print. */
-.photo__front {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 4.2%;
-  border: 0;
-  border-radius: 2px;
-  background: #fbfaf7;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.32);
-  cursor: zoom-in;
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #08090b;
+  color: var(--text);
+  outline-offset: 5px;
   -webkit-tap-highlight-color: transparent;
 }
 
-.photo__front:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
+.portfolio-all__photos {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 4px;
+  opacity: 0.34;
+  transition: opacity 300ms ease;
 }
 
-.photo__front img {
+.portfolio-all__photos img {
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
-.photo__front img[data-focus="right"] { object-position: 58% 50%; }
-.photo__front img[data-focus="up"] { object-position: 50% 42%; }
-
-.photo__back {
-  display: none;
+.portfolio-all:is(:hover, :focus-visible) .portfolio-all__photos {
+  opacity: 0.55;
 }
 
-.photo-stage--driven {
-  --photo-size: min(82vw, calc(100 * var(--svh) - 340px), 560px);
-  --photo-distance: calc(735 * var(--svh));
+.portfolio-all__label {
+  position: relative;
+  padding: 0 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3.2vw, 46px);
+  font-weight: 900;
+  font-synthesis: none;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+  text-transform: uppercase;
+}
+
+.portfolio-stage--driven .portfolio-all {
+  height: var(--project-height);
+  aspect-ratio: auto;
+}
+
+.portfolio-stage--driven {
+  /* As large as possible with a whole row still visible under the heading. */
+  --project-height: clamp(220px, calc(100 * var(--svh) - 215px), 760px);
+  --projects-width: calc(var(--project-height) * 9 / 8 + var(--project-gap));
+  --portfolio-distance: calc(318 * var(--svh));
+  --projects-left: calc(50% - var(--projects-width) / 2);
 
   z-index: 3;
-  height: calc(100 * var(--svh) + var(--photo-distance));
+  height: calc(100 * var(--svh) + var(--portfolio-distance));
 }
 
-.photo-stage--driven .photo-stage__view {
+.portfolio-stage--driven .portfolio-stage__view {
   position: sticky;
   top: 0;
   display: flex;
   flex-direction: column;
   height: calc(100 * var(--svh));
   padding-top: 84px;
+  /* Unlike hidden, clip does not let the browser scroll to a focused link. */
   overflow: hidden;
+  overflow: clip;
 }
 
-.photo-stage--driven .section__head {
+.portfolio-stage--driven .section__head {
   margin-bottom: 0;
 }
 
-.photo-stage--driven .photo-stage__table {
+.portfolio-stage--driven .portfolio-stage__window {
   position: relative;
-  display: grid;
   flex: 1;
-  place-items: center;
-  /* Room for the clip above the photos. */
-  padding-top: calc(var(--photo-size) * 0.08);
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.photo-stage--driven .photo-pile {
-  position: relative;
+/* The projects fade in and out at the edges instead of being cut off. */
+.portfolio-stage--driven .portfolio-stage__window::before,
+.portfolio-stage--driven .portfolio-stage__window::after {
+  position: absolute;
   z-index: 2;
-  display: block;
-  width: var(--photo-size);
-  height: var(--photo-size);
-  padding: 0;
-  overflow: visible;
-}
-
-.photo-stage--driven .photo {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.photo-stage--driven .photo__front,
-.photo-stage--driven .photo__back {
-  position: absolute;
-  inset: 0;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* Photo paper with the name of the studio printed across it. */
-.photo-stage--driven .photo__back {
-  display: block;
-  border-radius: 2px;
-  background: #f4f1ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='%23d3bb66' font-family='Optima,Candara,Gill Sans,Trebuchet MS,sans-serif' font-size='36' letter-spacing='1' text-anchor='middle'%3E%3Ctext transform='translate(110 90) rotate(-20)'%3Eafpstudio.eu%3C/text%3E%3Ctext transform='translate(310 240) rotate(-20)'%3Eafpstudio.eu%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 64% auto;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-  /* The photo turns over its upper edge, so this keeps the text upright. */
-  transform: rotateX(180deg);
-}
-
-.photo-stage--driven .photo-clip {
-  --clip-height: calc(var(--photo-size) * 0.4);
-
-  position: absolute;
-  z-index: 1;
-  /* A quarter of the clip stays above the edge of the photos. */
-  top: calc(50% + var(--photo-size) * 0.04 - var(--photo-size) / 2 - var(--clip-height) * 0.25);
-  left: calc(50% - var(--photo-size) * 0.24);
-  display: block;
-  width: auto;
-  height: var(--clip-height);
-  max-width: none;
+  right: 0;
+  left: 0;
+  content: "";
   pointer-events: none;
+}
+
+.portfolio-stage--driven .portfolio-stage__window::before {
+  top: 0;
+  height: 24px;
+  background: linear-gradient(var(--bg), transparent);
+}
+
+.portfolio-stage--driven .portfolio-stage__window::after {
+  bottom: 0;
+  height: 56px;
+  background: linear-gradient(transparent, var(--bg));
+}
+
+.portfolio-stage--driven .portfolio-projects {
+  position: absolute;
+  top: 0;
+  left: var(--projects-left);
+  width: var(--projects-width);
+  margin: 0;
   will-change: transform;
 }
 
-.photo-stage--driven .photo-clip--front {
-  z-index: 3;
-  filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.4));
+/* The cards are smaller here than in the project list. */
+@media (min-width: 761px) {
+  .portfolio-stage--driven .work-project-preview__brand {
+    font-size: calc(var(--project-height) * 0.034);
+  }
+
+  .portfolio-stage--driven .work-project-preview__model {
+    font-size: calc(var(--project-height) * 0.048);
+  }
 }
 
 .portfolio-gallery-heading {
@@ -182,19 +179,21 @@
 }
 
 @media (max-width: 760px) {
-  .photo-stage--driven {
-    --photo-size: min(82vw, calc(100 * var(--svh) - 270px));
-    --photo-distance: calc(627 * var(--svh));
+  .portfolio-stage--driven {
+    --project-gap: 10px;
+    --projects-width: min(100vw - 32px, (100 * var(--svh) - 300px) * 9 / 8 + 10px);
+    --project-height: calc((var(--projects-width) - var(--project-gap)) * 8 / 9);
+    --portfolio-distance: calc(329 * var(--svh));
   }
 
-  .photo-stage--driven .photo-stage__view {
+  .portfolio-stage--driven .portfolio-stage__view {
     padding-top: 72px;
   }
 }
 
 
-/* ── Motto by the last photo ─────────────────────────────── */
-.photo-message {
+/* ── Motto by the last projects ─────────────────────────────── */
+.portfolio-motto {
   /* The font size follows from the width, so that the text fills one line.
      --motto-length is the length of the text in units of the font size. */
   --motto-width: min(84vw, 520px);
@@ -209,7 +208,7 @@
   line-height: 1.15;
 }
 
-.photo-message:lang(en) {
+.portfolio-motto:lang(en) {
   --motto-length: 11.5;
 }
 
@@ -253,13 +252,14 @@
   margin-top: 0.1em;
 }
 
-.photo-stage--driven .motto-swap__new {
+.portfolio-stage--driven .motto-swap__new {
   visibility: visible;
 }
 
 /* portfolio-scroll.js shows it together with the scroll. */
-.photo-stage--driven .photo-message {
+.portfolio-stage--driven .portfolio-motto {
   position: absolute;
+  z-index: 3;
   bottom: clamp(56px, calc(11 * var(--svh)), 96px);
   left: 50%;
   padding: 0;
@@ -267,97 +267,19 @@
 }
 
 @media (min-width: 900px) {
-  .photo-stage--driven .photo-message {
-    --motto-width: min(560px, calc(50vw - var(--photo-size) * 0.17 - 60px));
-
-    bottom: auto;
-    top: calc(50% + var(--photo-size) * 0.04);
-    left: calc(50% + var(--photo-size) * 0.17);
-    translate: 0 -50%;
+  /* The projects stand under the heading, the motto to the right of them. */
+  .portfolio-stage--driven {
+    --projects-left: max(24px, (100vw - var(--container-w)) / 2 + 24px);
   }
-}
 
+  .portfolio-stage--driven .portfolio-motto {
+    --motto-left: calc(var(--projects-left) + var(--projects-width) + clamp(24px, 3.2vw, 60px));
+    --motto-width: min(560px, calc(100vw - var(--motto-left) - 76px));
 
-/* ── Fullscreen photo viewer ─────────────────────────────── */
-html.portfolio-lightbox-open,
-body.portfolio-lightbox-open {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-.portfolio-lightbox {
-  position: fixed;
-  inset: 0;
-  width: min(92vw, 1100px);
-  height: min(88vh, 850px);
-  height: min(88dvh, 850px);
-  max-width: calc(100vw - 24px);
-  max-height: calc(100dvh - 32px);
-  margin: 0;
-  padding: 64px 24px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 0;
-  background: #0a0b0d;
-  color: #fff;
-  overflow: hidden;
-}
-
-.portfolio-lightbox[open] {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  margin: auto;
-}
-
-.portfolio-lightbox::backdrop {
-  background: rgba(10, 11, 13, 0.68);
-}
-
-.portfolio-lightbox__image {
-  display: block;
-  min-width: 0;
-  min-height: 0;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 0;
-}
-
-.portfolio-lightbox__close {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(16px, env(safe-area-inset-right));
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 50%;
-  background: rgba(18, 19, 22, 0.8);
-  color: #fff;
-  font-size: 32px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.portfolio-lightbox__close:hover,
-.portfolio-lightbox__close:focus-visible {
-  background: #fff;
-  color: #121316;
-}
-
-@media (max-width: 700px) {
-  .portfolio-lightbox {
-    width: calc(100vw - 24px);
-    height: calc(100dvh - 40px);
-    padding: max(60px, calc(env(safe-area-inset-top) + 52px))
-      max(12px, env(safe-area-inset-right))
-      max(16px, env(safe-area-inset-bottom))
-      max(12px, env(safe-area-inset-left));
+    top: 50%;
+    bottom: auto;
+    left: var(--motto-left);
+    translate: 0 -50%;
   }
 }
 

@@ -104,6 +104,9 @@ Názov priečinka tvorí názov projektu aj jeho adresu. Potom spustite:
 python scripts/build_images.py
 ```
 
+Prvých šesť projektov z tohto zoznamu ukazuje aj portfólio na domovskej stránke
+(`HOMEPAGE_PROJECTS` v `routes/pages.py`).
+
 Skript vytvorí verzie so šírkou 480 a 960 px pre mobily a náhľad 1200 × 630 px
 pre zdieľanie odkazov. Zapíše aj zoznam projektov — bez spustenia skriptu sa nový
 projekt na webe nezobrazí. Spoločný náhľad ostatných stránok určuje

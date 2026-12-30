@@ -1,0 +1,39 @@
+{# Preview of a project that leads to its page. Used by the project list and by
+   the portfolio on the homepage. Expects: project, card_sizes, card_loading and
+   card_priority. The styles are in css/project-card.css. #}
+<a
+  class="work-project-preview work-project-preview--{{ project.slug }}"
+  href="{{ page_url('work_project', project_slug=project.slug) }}"
+  aria-label="{{ project.title }}"
+>
+  {% if project.thumbnail_type == 'video' %}
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+    aria-hidden="true"
+    tabindex="-1"
+    {% if project.thumbnail_poster %}poster="{{ poster_url(project.thumbnail_poster) }}"{% endif %}
+  >
+    <source src="{{ url_for('static', filename=project.thumbnail) }}">
+  </video>
+  {% else %}
+  <img
+    {{ img_attrs(project.thumbnail) }}
+    sizes="{{ card_sizes }}"
+    alt="{{ project.title }}"
+    decoding="async"
+    loading="{{ card_loading }}"
+    {% if card_priority %}fetchpriority="high"{% endif %}
+  >
+  {% endif %}
+  {% if project.brand and project.model %}
+  <span class="work-project-preview__details" aria-hidden="true">
+    <span class="work-project-preview__brand">{{ project.brand }}</span>
+    <span class="work-project-preview__model">{{ project.model }}</span>
+  </span>
+  {% endif %}
+  <span class="work-project-preview__action" aria-hidden="true">{{ t('work.project.preview') }}</span>
+</a>

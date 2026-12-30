@@ -1,22 +1,7 @@
 <section class="section" id="portfolio">
 
-  {# The first photo lies on the top of the pile. Prints are square; "focus" moves
-     the visible part away from the middle, the viewer shows the whole photo. #}
-  {% set photos = [
-    ('images/whiteCar1.webp', 'portfolio.alt.white_car_1', 'tall', ''),
-    ('images/whiteCar.webp', 'portfolio.alt.white_car', 'tall', ''),
-    ('images/rs61.webp', 'portfolio.alt.mustang', 'tall', ''),
-    ('images/rs62.webp', 'portfolio.alt.bmw_1', 'tall', ''),
-    ('images/bmw3.webp', 'portfolio.alt.car_detail', 'wide', ''),
-    ('images/bmw2.webp', 'portfolio.alt.motorcycle_detail', 'wide', 'right'),
-    ('images/bmw4.webp', 'portfolio.alt.cars', 'wide', ''),
-    ('images/porsche1.webp', 'portfolio.alt.porsche', 'wide', ''),
-    ('images/porsche2.webp', 'portfolio.alt.porsche_detail', 'wide', 'right'),
-    ('images/porsche3.webp', 'portfolio.alt.porsche', 'tall', 'up'),
-  ] %}
-
-  <div class="photo-stage" data-photo-stage>
-    <div class="photo-stage__view" data-photo-view>
+  <div class="portfolio-stage" data-portfolio-stage>
+    <div class="portfolio-stage__view" data-portfolio-view>
 
       <div class="container">
         <div class="section__head portfolio-gallery-heading" data-gallery-title-reveal>
@@ -29,47 +14,34 @@
         </div>
       </div>
 
-      <div class="photo-stage__table">
-        <img
-          class="photo-clip photo-clip--back"
-          src="{{ url_for('static', filename='images/clip-back.webp') }}"
-          width="300" height="820" alt="" loading="lazy" data-photo-clip
-        >
+      <div class="portfolio-stage__window" data-portfolio-window>
+        <div class="portfolio-projects" aria-label="{{ t('portfolio.gallery_aria') }}" data-portfolio-projects>
+          {% set card_sizes = '(max-width: 760px) 46vw, 420px' %}
+          {% set card_loading = 'lazy' %}
+          {% for project in projects %}
+          {% include 'components/project-card.html' %}
+          {% endfor %}
 
-        <div
-          class="photo-pile"
-          data-photo-pile
-          role="list"
-          aria-label="{{ t('portfolio.gallery_aria') }}"
-        >
-          {% for source, alt, shape, focus in photos %}
-          <div class="photo" role="listitem" data-photo>
-            <button class="photo__front photo__front--{{ shape }}" type="button">
+          <a class="portfolio-all" href="{{ page_url('work') }}" data-portfolio-all>
+            <span class="portfolio-all__photos" aria-hidden="true">
+              {% for project in projects if project.thumbnail_type == 'image' %}
               <img
-                {{ img_attrs(source) }}
-                sizes="{{ '(max-width: 760px) 80vw, 560px' if shape == 'tall' else '(max-width: 760px) 120vw, 900px' }}"
-                alt="{{ t(alt) }}"
-                {% if focus %}data-focus="{{ focus }}"{% endif %}
+                {{ img_attrs(project.thumbnail) }}
+                sizes="(max-width: 760px) 31vw, 290px"
+                alt=""
                 loading="lazy"
-                fetchpriority="low"
                 decoding="async"
               >
-            </button>
-            <span class="photo__back" aria-hidden="true"></span>
-          </div>
-          {% endfor %}
+              {% endfor %}
+            </span>
+            <span class="portfolio-all__label">{{ t('portfolio.all') }}</span>
+          </a>
         </div>
-
-        <img
-          class="photo-clip photo-clip--front"
-          src="{{ url_for('static', filename='images/clip-front.webp') }}"
-          width="300" height="820" alt="" loading="lazy" data-photo-clip
-        >
 
         {% macro letters(text) -%}
           {%- for letter in text %}<span>{{ letter if letter != ' ' else '&nbsp;'|safe }}</span>{% endfor -%}
         {%- endmacro %}
-        <p class="photo-message" data-photo-message>
+        <p class="portfolio-motto" data-portfolio-motto>
           <span class="scroll-float-sr">{{ t('portfolio.motto') }}</span>
           <span class="motto-line" aria-hidden="true" data-motto-line>
             <span class="motto-swap">
@@ -113,27 +85,6 @@
 
     </div>
   </div>
-
-  <dialog
-    class="portfolio-lightbox"
-    id="portfolioLightbox"
-    aria-label="{{ t('portfolio.lightbox') }}"
-  >
-    <button
-      class="portfolio-lightbox__close"
-      type="button"
-      aria-label="{{ t('portfolio.close_image') }}"
-      autofocus
-    >
-      <span aria-hidden="true">×</span>
-    </button>
-    <img
-      class="portfolio-lightbox__image"
-      id="portfolioLightboxImage"
-      alt=""
-    >
-  </dialog>
-
 
   <!-- VIDEÁ -->
 

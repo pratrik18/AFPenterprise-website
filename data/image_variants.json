@@ -1,46 +1,4 @@
 {
- "images/bmw2.webp": {
-  "width": 1600,
-  "height": 900,
-  "variants": [
-   {
-    "src": "responsive/bmw2-17d4a84ac8-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/bmw2-17d4a84ac8-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/bmw3.webp": {
-  "width": 1600,
-  "height": 900,
-  "variants": [
-   {
-    "src": "responsive/bmw3-e4ae8c3cf7-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/bmw3-e4ae8c3cf7-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/bmw4.webp": {
-  "width": 1600,
-  "height": 900,
-  "variants": [
-   {
-    "src": "responsive/bmw4-44030f5436-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/bmw4-44030f5436-960.webp",
-    "width": 960
-   }
-  ]
- },
  "images/IFTVid.jpg": {
   "width": 758,
   "height": 1347,
@@ -83,76 +41,6 @@
    }
   ]
  },
- "images/porsche1.webp": {
-  "width": 1600,
-  "height": 900,
-  "variants": [
-   {
-    "src": "responsive/porsche1-c6e8a308a4-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/porsche1-c6e8a308a4-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/porsche2.webp": {
-  "width": 1600,
-  "height": 900,
-  "variants": [
-   {
-    "src": "responsive/porsche2-29db651186-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/porsche2-29db651186-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/porsche3.webp": {
-  "width": 1600,
-  "height": 2843,
-  "variants": [
-   {
-    "src": "responsive/porsche3-59a0abdb93-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/porsche3-59a0abdb93-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/rs61.webp": {
-  "width": 1600,
-  "height": 2843,
-  "variants": [
-   {
-    "src": "responsive/rs61-4fdce54f39-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/rs61-4fdce54f39-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/rs62.webp": {
-  "width": 1600,
-  "height": 2843,
-  "variants": [
-   {
-    "src": "responsive/rs62-c06fe35245-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/rs62-c06fe35245-960.webp",
-    "width": 960
-   }
-  ]
- },
  "images/TaekwondoVid.png": {
   "width": 579,
   "height": 1030,
@@ -164,34 +52,6 @@
    {
     "src": "responsive/taekwondovid-e996faef48-579.webp",
     "width": 579
-   }
-  ]
- },
- "images/whiteCar.webp": {
-  "width": 1600,
-  "height": 2843,
-  "variants": [
-   {
-    "src": "responsive/whitecar-abef844fd9-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/whitecar-abef844fd9-960.webp",
-    "width": 960
-   }
-  ]
- },
- "images/whiteCar1.webp": {
-  "width": 1600,
-  "height": 2843,
-  "variants": [
-   {
-    "src": "responsive/whitecar1-d05c8337de-480.webp",
-    "width": 480
-   },
-   {
-    "src": "responsive/whitecar1-d05c8337de-960.webp",
-    "width": 960
    }
   ]
  },

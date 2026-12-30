@@ -1,49 +1,36 @@
-// Portfolio: printed photos held together by a paper clip.
+// Portfolio: projects in rows of two.
 //
-// While the page scrolls, the clip slides off, the photos come loose and leave
-// the pile one by one. Each turns over, shows its back and uncovers the next.
-// Without scripts or with reduced motion the photos are a simple swipeable row.
+// The section stays pinned while the projects move through it with the scroll.
+// The list ends with a card that leads to all projects and stays. The motto to
+// the right starts with the last two projects; on phones it is below the list,
+// so it waits until the list stops.
+// Without scripts or with reduced motion the projects are a plain grid.
 import { isTouchDevice, onLayoutResize, usesNativeScrollEffects } from './viewport.js';
 
-// The scroll distance is divided into steps. One photo takes one step.
-const CLIP_OFF = [0.15, 1.45];
-const LOOSEN = [0.7, 1.3];
-const FIRST_LIFT = 1.5;
-const LIFT_LENGTH = 0.8; // the rest of the step belongs to the uncovered photo
-const LAST_PHOTO = 4.3; // time for the last photo and the motto
-const MOVE_ASIDE = [0.85, 1.35]; // the last photo makes room, counted from the last lift
-// The motto by it, counted from the last lift: it appears, "atmosféru"
-// turns into "adetail", the "a" separates from "detail" and in the end
-// "Spájame a" turns into "atmosféra" and a bent paper clip instead of "and".
-const MOTTO = [1.3, 1.65];
-const MOTTO_TURN = [2, 2.95];
-const MOTTO_SPLIT = [3.15, 3.55];
-const MOTTO_END = [3.95, 4.8];
-const MOTTO_END_MOVE = [3.95, 4.4]; // makes room for the longer word
+// The scroll distance is divided into steps, each about half a screen high.
+const STEPS = 6.4;
+const ROWS = [0.15, 4.25]; // the list moves from the first row to the last card
+const PHONE_DELAY = 1.35; // of the motto and of the end
+// The motto: it appears, "atmosféru" turns into "adetail", the "a" separates
+// from "detail" and in the end "Spájame a" turns into "atmosféra" and a bent
+// paper clip instead of "and".
+const MOTTO = [2.9, 3.25];
+const MOTTO_TURN = [3.5, 4.35];
+const MOTTO_SPLIT = [4.5, 4.85];
+const MOTTO_END = [5.1, 5.9];
+const MOTTO_END_MOVE = [5.1, 5.5]; // makes room for the longer word
 const LETTER_TURN = 0.4; // how long one letter turns
 
-const CLIP_SEAT = 0.76; // part of the clip that lies over the photos
-const CLIP_TILT = -5; // degrees
-
-// How every photo lies in the loose pile: rotation in degrees, shift in
-// percent of its size. The first one is on the top.
-const LOOSE = [
-  [-2, 0, 0], [7, 4, -2], [-9, -5, 1], [12, 6, 3], [-5, -4, -4],
-  [9, 3, 4], [-13, -6, 2], [5, 5, -3], [-8, -3, 4], [3, 0, 0]
-];
-
-const clamp01 = (value) => Math.min(1, Math.max(0, value));
-const smooth = (amount) => amount * amount * (3 - 2 * amount);
-const mix = (from, to, amount) => from + (to - from) * amount;
-
 document.addEventListener('DOMContentLoaded', () => {
-  const stage = document.querySelector('[data-photo-stage]');
-  const view = stage?.querySelector('[data-photo-view]');
-  const pile = stage?.querySelector('[data-photo-pile]');
-  const photos = Array.from(pile?.querySelectorAll('[data-photo]') || []);
-  const clips = Array.from(stage?.querySelectorAll('[data-photo-clip]') || []);
+  const stage = document.querySelector('[data-portfolio-stage]');
+  const view = stage?.querySelector('[data-portfolio-view]');
+  const frame = stage?.querySelector('[data-portfolio-window]');
+  const list = stage?.querySelector('[data-portfolio-projects]');
+  const motto = stage?.querySelector('[data-portfolio-motto]');
   const heading = stage?.querySelector('[data-gallery-title-reveal]');
-  if (!stage || !view || !pile || !photos.length) return;
+  const allProjects = stage?.querySelector('[data-portfolio-all]');
+  const projects = Array.from(list?.children || []).filter((item) => item !== allProjects);
+  if (!view || !frame || !motto || !allProjects || !projects.length) return;
 
   const { gsap, ScrollTrigger } = window;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -62,114 +49,53 @@ document.addEventListener('DOMContentLoaded', () => {
   const nativeScroll = usesNativeScrollEffects() && 'ViewTimeline' in window;
   if (!nativeScroll && (!gsap || !ScrollTrigger)) return;
 
-  const steps = FIRST_LIFT + photos.length - 1 + LAST_PHOTO;
-  const lastLift = FIRST_LIFT + photos.length - 2;
-  const besideMessage = window.matchMedia('(min-width: 900px)'); // same as in portfolio.css
-  const message = stage.querySelector('[data-photo-message]');
+  const isBeside = window.matchMedia('(min-width: 900px)'); // same as in portfolio.css
+  const rows = Math.ceil(projects.length / 2); // the card for all follows them
+  let delay = 0;
+  let steps = STEPS;
   const state = { progress: 0 };
   let animations = [];
 
-  stage.classList.add('photo-stage--driven');
-  photos.forEach((photo, index) => {
-    photo.style.zIndex = String(photos.length - index);
-  });
+  stage.classList.add('portfolio-stage--driven');
 
   const getDistance = () => stage.offsetHeight - view.offsetHeight;
 
-  // The same functions in the same order, so the browser can blend them.
-  const transform = ({ x = 0, y = 0, z = 0, turn = 0, tilt = 0, perspective }) =>
-    `perspective(${perspective}px) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
-    `rotateX(${turn.toFixed(2)}deg) rotateZ(${tilt.toFixed(2)}deg)`;
+  const animateProjects = (options) => {
+    const height = projects[0].offsetHeight;
+    const lastTop = allProjects.offsetTop;
+    const centre = (frame.clientHeight - height) / 2;
+    const start = isBeside.matches ? centre : Math.min(20, Math.max(0, centre));
 
-  const buildPhotoFrames = (index, size, exitHeight) => {
-    const [tilt, shiftX, shiftY] = LOOSE[index % LOOSE.length];
-    const perspective = size * 2.6;
-    const lying = (amount) => transform({
-      perspective,
-      x: size * shiftX / 100 * amount,
-      y: size * shiftY / 100 * amount,
-      tilt: tilt * amount
-    });
-    const frames = [];
-    const add = (step, value, easing = 'linear') => {
-      frames.push({ offset: clamp01(step / steps), transform: value, easing });
-    };
+    // At the end the last card stands in the middle beside the motto, on phones
+    // in the middle of the space above it.
+    const end = isBeside.matches
+      ? centre - lastTop
+      : Math.max(8, (motto.offsetTop - height) / 2) - lastTop;
+    const at = (y) => `translate3d(0, ${y.toFixed(1)}px, 0)`;
 
-    add(0, lying(0.2));
-    const lift = FIRST_LIFT + index;
-    if (index > 0) {
-      add(LOOSEN[0], lying(0.2), 'ease-out');
-      add(LOOSEN[1], lying(1));
-      // It straightens while the photo above it is leaving.
-      add(lift - 0.8, lying(1), 'ease-in-out');
-      add(lift - 0.35, lying(0.12));
-    }
-
-    if (index === photos.length - 1) {
-      // The motto is beside the photo, on phones below it.
-      let aside = transform({ perspective, x: -size * 0.56, tilt: -2 });
-      if (!besideMessage.matches) {
-        const space = message.offsetTop - 24;
-        const scale = Math.max(0.4, Math.min(0.9, (space - 26) / size));
-        const middle = pile.offsetTop + size / 2;
-        // Smaller means farther away here, which also shortens the shift.
-        aside = transform({
-          perspective,
-          y: (space / 2 - middle) / scale,
-          z: perspective * (1 - 1 / scale),
-          tilt: -1.5
-        });
-      }
-      add(lastLift + MOVE_ASIDE[0], lying(0.12), 'ease-in-out');
-      add(lastLift + MOVE_ASIDE[1], aside);
-      add(steps, aside);
-      return frames;
-    }
-
-    const direction = index % 2 ? 1 : -1;
-    const resting = index > 0 ? 0.12 : 0.2;
-    const samples = 14;
-    for (let i = 0; i <= samples; i += 1) {
-      const time = i / samples;
-      const leaving = clamp01((time - 0.45) / 0.55);
-      add(lift + time * LIFT_LENGTH, transform({
-        perspective,
-        x: size * (shiftX / 100 * resting + direction * 0.3 * time * time),
-        y: size * (shiftY / 100 * resting - 0.42 * smooth(clamp01(time / 0.6))) -
-          exitHeight * leaving ** 1.7,
-        z: size * 0.32 * Math.sin(Math.PI * clamp01(time / 0.9)),
-        turn: 180 * smooth(clamp01(time / 0.68)),
-        tilt: mix(tilt * resting, direction * -9, smooth(time))
-      }));
-    }
-    frames.push({ ...frames.at(-1), offset: 1 });
-    return frames;
-  };
-
-  const buildClipFrames = (height, exitHeight) => {
-    const at = (up, tilt, x = 0) =>
-      `translate3d(${x.toFixed(1)}px, ${(-up).toFixed(1)}px, 0) rotate(${tilt}deg)`;
-    const [start, end] = CLIP_OFF;
-    const free = mix(start, end, 0.5);
     return [
-      { offset: 0, transform: at(0, CLIP_TILT) },
-      { offset: start / steps, transform: at(0, CLIP_TILT), easing: 'cubic-bezier(0.5, 0, 0.9, 0.6)' },
-      { offset: free / steps, transform: at(height * CLIP_SEAT, CLIP_TILT), easing: 'ease-out' },
-      { offset: end / steps, transform: at(exitHeight + height, 34, height * 0.5) },
-      { offset: 1, transform: at(exitHeight + height, 34, height * 0.5) }
+      list.animate([
+        { offset: 0, transform: at(start) },
+        { offset: ROWS[0] / steps, transform: at(start) },
+        { offset: ROWS[1] / steps, transform: at(end) },
+        { offset: 1, transform: at(end) }
+      ], options),
+      // What is left of the rows above would disturb the motto.
+      ...projects.map((project) => project.animate([
+        { offset: 0, opacity: 1, visibility: 'visible' },
+        { offset: (ROWS[1] - 0.3) / steps, opacity: 1, visibility: 'visible' },
+        { offset: ROWS[1] / steps, opacity: 0, visibility: 'hidden' },
+        { offset: 1, opacity: 0, visibility: 'hidden' }
+      ], options))
     ];
   };
 
-  const buildMottoFrames = () => {
-    const start = (lastLift + MOTTO[0]) / steps;
-    const end = (lastLift + MOTTO[1]) / steps;
-    return [
-      { offset: 0, opacity: 0, transform: 'translateY(28px)' },
-      { offset: start, opacity: 0, transform: 'translateY(28px)', easing: 'ease-out' },
-      { offset: end, opacity: 1, transform: 'translateY(0)' },
-      { offset: 1, opacity: 1, transform: 'translateY(0)' }
-    ];
-  };
+  const buildMottoFrames = () => [
+    { offset: 0, opacity: 0, transform: 'translateY(28px)' },
+    { offset: (MOTTO[0] + delay) / steps, opacity: 0, transform: 'translateY(28px)', easing: 'ease-out' },
+    { offset: (MOTTO[1] + delay) / steps, opacity: 1, transform: 'translateY(0)' },
+    { offset: 1, opacity: 1, transform: 'translateY(0)' }
+  ];
 
   // Every old letter turns away to its edge and the new one continues from
   // there, one letter after another.
@@ -182,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return [oldPart, newPart].flatMap((part) => Array.from(part.children, (letter, index) => {
       const isNew = part === newPart;
       const [from, to] = isNew ? [90, 0] : [0, -90];
-      const begin = lastLift + start + index * lag + (isNew ? half : 0);
+      const begin = delay + start + index * lag + (isNew ? half : 0);
       const before = { transform: angle(from), opacity: isNew ? 0 : 1 };
       const after = { transform: angle(to), opacity: isNew ? 1 : 0 };
       return letter.animate([
@@ -204,29 +130,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const frames = [frame(0, 0)];
     let position = 0;
     moves.forEach(([[start, end], distance]) => {
-      frames.push(frame(lastLift + start, position), frame(lastLift + end, distance));
+      frames.push(frame(delay + start, position), frame(delay + end, distance));
       position = distance;
     });
     return element.animate([...frames, frame(steps, position)], options);
   };
 
   const animateMotto = (options) => {
-    const part = (name) => message.querySelector(`[data-motto-${name}]`);
+    const part = (name) => motto.querySelector(`[data-motto-${name}]`);
     const width = (name) => part(name).offsetWidth;
-    const fontSize = parseFloat(getComputedStyle(message).fontSize);
+    const fontSize = parseFloat(getComputedStyle(motto).fontSize);
     const gap = fontSize * 0.28; // like a space
     const closer = fontSize * 0.08; // the paper clip needs less room around it
     // The end differs from the text before it in the width of both new parts.
     const longerWord = width('end') - width('lead') - closer;
     const longerSign = width('sign') - width('shared') - closer;
 
-    // Under the photo the text is centred, so the line moves back to the
+    // Under the projects the text is centred, so the line moves back to the
     // middle whenever its length changes.
-    const shorter = besideMessage.matches ? 0 : width('from') - width('to') - gap;
-    const shorterEnd = besideMessage.matches ? 0 : shorter - longerWord - longerSign;
+    const shorter = isBeside.matches ? 0 : width('from') - width('to') - gap;
+    const shorterEnd = isBeside.matches ? 0 : shorter - longerWord - longerSign;
 
     return [
-      message.animate(buildMottoFrames(), options),
+      motto.animate(buildMottoFrames(), options),
       ...turnLetters(part('from'), part('to'), MOTTO_TURN, options),
       ...turnLetters(part('lead'), part('end'), MOTTO_END, options),
       ...turnLetters(part('shared'), part('sign'), MOTTO_END, options),
@@ -242,10 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const build = () => {
     animations.forEach((animation) => animation.cancel());
+    delay = isBeside.matches ? 0 : PHONE_DELAY;
+    steps = STEPS + delay;
 
-    const size = pile.offsetWidth;
-    const exitHeight = view.offsetHeight;
-    const clipHeight = clips[0]?.offsetHeight || 0;
     const options = nativeScroll
       ? {
         fill: 'both',
@@ -255,12 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       : { duration: 1000, fill: 'both' };
 
-    animations = [
-      ...photos.map((photo, index) =>
-        photo.animate(buildPhotoFrames(index, size, exitHeight), options)),
-      ...clips.map((clip) => clip.animate(buildClipFrames(clipHeight, exitHeight), options)),
-      ...animateMotto(options)
-    ];
+    animations = [...animateProjects(options), ...animateMotto(options)];
     if (nativeScroll) return;
     animations.forEach((animation) => animation.pause());
     showProgress();
@@ -285,13 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Load all photos shortly before the section, not when they are uncovered.
+  // Load the photos shortly before the section, not when they come into view.
   if ('IntersectionObserver' in window) {
     const imageLoader = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
-      pile.querySelectorAll('img[loading="lazy"]').forEach((image) => {
+      stage.querySelectorAll('img[loading="lazy"]').forEach((image) => {
         image.loading = 'eager';
-        // Decoded ahead, so that no print is blank when it is uncovered.
         image.decode?.().catch(() => {});
       });
       imageLoader.disconnect();
@@ -299,22 +218,16 @@ document.addEventListener('DOMContentLoaded', () => {
     imageLoader.observe(stage);
   }
 
-  // Keyboard: a focused photo comes to the top of the pile.
-  const buttons = photos.map((photo) => photo.querySelector('button'));
-  buttons.forEach((button, index) => {
-    button.addEventListener('focus', () => {
-      if (!button.matches(':focus-visible')) return;
-      const step = index === 0 ? 0 : FIRST_LIFT + index - 0.05;
+  // Keyboard: the page scrolls to the row of the focused project.
+  [...projects, allProjects].forEach((project, index) => {
+    project.addEventListener('focus', () => {
+      if (!project.matches(':focus-visible')) return;
+      const row = project === allProjects ? rows : Math.floor(index / 2);
+      const step = ROWS[0] + (ROWS[1] - ROWS[0]) * row / rows;
       window.scrollTo({
         top: stage.getBoundingClientRect().top + window.scrollY + getDistance() * step / steps,
         behavior: 'smooth'
       });
-    });
-    button.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      event.preventDefault();
-      const next = index + (event.key === 'ArrowRight' ? 1 : -1);
-      buttons[Math.max(0, Math.min(buttons.length - 1, next))].focus({ preventScroll: true });
     });
   });
 });

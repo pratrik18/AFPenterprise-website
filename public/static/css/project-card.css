@@ -1,0 +1,176 @@
+/* ============================================================
+   PREVIEW OF A PROJECT
+   The project list and the portfolio on the homepage.
+============================================================ */
+
+.work-project-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  isolation: isolate;
+  background: #08090b;
+  color: var(--text);
+  outline-offset: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.work-project-preview::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.48);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.work-project-preview::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 9, 11, 0.04) 0%,
+    transparent 32%,
+    rgba(8, 9, 11, 0.08) 52%,
+    rgba(8, 9, 11, 0.88) 100%
+  );
+  content: "";
+  opacity: 0.58;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+.work-project-preview > img,
+.work-project-preview > video {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.work-project-preview:hover > img,
+.work-project-preview:focus-visible > img,
+.work-project-preview:active > img,
+.work-project-preview:hover > video,
+.work-project-preview:focus-visible > video,
+.work-project-preview:active > video {
+  transform: scale(1.035);
+}
+
+.work-project-preview:hover::after,
+.work-project-preview:focus-visible::after,
+.work-project-preview:active::after {
+  opacity: 0.78;
+}
+
+.work-project-preview:hover::before,
+.work-project-preview:focus-visible::before,
+.work-project-preview:active::before {
+  opacity: 1;
+}
+
+.work-project-preview__details {
+  position: absolute;
+  z-index: 2;
+  right: clamp(10px, 2vw, 24px);
+  bottom: clamp(12px, 2.4vw, 28px);
+  left: clamp(10px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 220ms ease, transform 260ms ease;
+}
+
+.work-project-preview__brand {
+  color: rgba(255, 255, 255, 0.84);
+  font: 700 clamp(27px, 2.85vw, 39px)/1.1 Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.work-project-preview__model {
+  color: #fff;
+  font: 700 clamp(32px, 3.8vw, 56px)/0.94 var(--font-display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+}
+
+.work-project-preview:hover .work-project-preview__details,
+.work-project-preview:focus-visible .work-project-preview__details,
+.work-project-preview:active .work-project-preview__details {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.work-project-preview__action {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(86%, 320px);
+  color: #fff;
+  font: 700 clamp(24px, 2.4vw, 34px)/1.1 Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 8px));
+  transition: opacity 220ms ease, transform 260ms ease;
+  pointer-events: none;
+}
+
+.work-project-preview:hover .work-project-preview__action,
+.work-project-preview:focus-visible .work-project-preview__action,
+.work-project-preview:active .work-project-preview__action {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 760px) {
+  .work-project-preview__brand {
+    font-size: clamp(14px, 4.4vw, 26px);
+  }
+
+  .work-project-preview__model {
+    font-size: clamp(18px, 5.6vw, 38px);
+  }
+
+  .work-project-preview__action {
+    width: 84%;
+    font-size: clamp(16px, 4.8vw, 26px);
+  }
+}
+
+@media (max-width: 360px) {
+  .work-project-preview__details {
+    right: 7px;
+    bottom: 9px;
+    left: 7px;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-project-preview > img,
+  .work-project-preview > video,
+  .work-project-preview::before,
+  .work-project-preview::after,
+  .work-project-preview__details,
+  .work-project-preview__action {
+    transition: none;
+  }
+}

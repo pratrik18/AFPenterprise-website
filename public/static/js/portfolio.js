@@ -1,70 +1,8 @@
 // ============================================================
-// PORTFOLIO LIGHTBOX AND VIDEO INTERACTIONS
+// PORTFOLIO VIDEO INTERACTIONS
 // ============================================================
 
 document.addEventListener('DOMContentLoaded', () => {
-
-  const lightbox = document.getElementById('portfolioLightbox');
-  const lightboxImage = document.getElementById('portfolioLightboxImage');
-  const lightboxClose = lightbox?.querySelector('.portfolio-lightbox__close');
-  let lastLightboxTrigger = null;
-
-  const lockBackgroundScroll = () => {
-    document.documentElement.classList.add('portfolio-lightbox-open');
-    document.body.classList.add('portfolio-lightbox-open');
-  };
-
-  const unlockBackgroundScroll = () => {
-    document.documentElement.classList.remove('portfolio-lightbox-open');
-    document.body.classList.remove('portfolio-lightbox-open');
-  };
-
-  const closeLightbox = () => {
-    if (!lightbox) return;
-
-    if (typeof lightbox.close === 'function' && lightbox.open) {
-      lightbox.close();
-    } else {
-      lightbox.removeAttribute('open');
-      unlockBackgroundScroll();
-      lastLightboxTrigger?.focus({ preventScroll: true });
-      lastLightboxTrigger = null;
-    }
-  };
-
-  lightboxClose?.addEventListener('click', closeLightbox);
-
-  lightbox?.addEventListener('click', (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-
-  lightbox?.addEventListener('close', () => {
-    unlockBackgroundScroll();
-    lastLightboxTrigger?.focus({ preventScroll: true });
-    lastLightboxTrigger = null;
-  });
-
-  document.querySelectorAll('.photo-pile').forEach((pile) => {
-    pile.addEventListener('click', (event) => {
-      const photo = event.target.closest('.photo__front');
-      const image = photo?.querySelector('img');
-
-      if (!photo || !image || !lightbox || !lightboxImage) return;
-
-      lastLightboxTrigger = photo;
-      // Always open the original, not the smaller copy shown in the gallery.
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt;
-      lockBackgroundScroll();
-
-      if (typeof lightbox.showModal === 'function') {
-        lightbox.showModal();
-        lightboxClose?.focus();
-      } else {
-        lightbox.setAttribute('open', '');
-      }
-    });
-  });
 
   const portfolioVideos = Array.from(document.querySelectorAll('.portfolio-video'));
   const videoVisibilityObserver = 'IntersectionObserver' in window

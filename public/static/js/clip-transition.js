@@ -320,17 +320,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const isBelowScreen = section.getBoundingClientRect().top >= window.innerHeight;
     const hidden = isBelowScreen ? spare : Math.floor(Math.max(0, -box.top));
 
+    const position = window.scrollY;
+
     cut = Math.min(spare, cut + hidden);
     section.style.setProperty('--clip-scroll-distance', '0px');
     section.style.setProperty('--clip-cut', `${cut}px`);
     if (!isBelowScreen) {
       const moved = stage.getBoundingClientRect().bottom - box.bottom;
-      if (moved) {
-        window.scrollBy({ top: moved, behavior: 'instant' });
-        // Wheel scrolling in progress continues from the new position.
-        window.dispatchEvent(new CustomEvent('scrollshift', { detail: moved }));
-      }
+      if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
     }
+    // Wheel scrolling in progress continues from the new position. Near the end
+    // of the page the browser itself moved it too, when the page got shorter.
+    const shift = window.scrollY - position;
+    if (shift) window.dispatchEvent(new CustomEvent('scrollshift', { detail: shift }));
     return cut >= spare;
   };
 

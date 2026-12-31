@@ -29,7 +29,7 @@ a promo služieb. Stránka je v slovenčine a angličtine.
 │   ├── contact.py         # POST /api/contact
 │   ├── reviews.py         # POST /review
 │   ├── language.py        # prepínač jazyka
-│   └── seo.py             # sitemap.xml a robots.txt
+│   └── seo.py             # sitemap-pages.xml (aj sitemap.xml) a robots.txt
 ├── services/
 │   ├── contact.py         # uloženie dopytu a e-mail tímu
 │   ├── reviews.py         # čítanie a ukladanie recenzií

@@ -10,7 +10,10 @@ seo = Blueprint('seo', __name__)
 SITEMAP_PAGES = ('home', 'work', 'auto_moto_service', 'promo_service', 'order')
 
 
+# Search Console never processed /sitemap.xml, although Google can download it.
+# The same file therefore has a second address, which is the one to submit.
 @seo.get('/sitemap.xml')
+@seo.get('/sitemap-pages.xml')
 def sitemap_xml():
     entries = [(page, {}) for page in SITEMAP_PAGES]
     entries += [('work_project', {'project_slug': item['slug']}) for item in get_work_projects()]

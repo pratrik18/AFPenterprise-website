@@ -16,14 +16,12 @@
       const supportsScrollRestoration = 'scrollRestoration' in history;
       if (supportsScrollRestoration) history.scrollRestoration = 'manual';
 
+      // Instantly: other scripts would cancel a smooth scroll on its way.
+      const goToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       const returnToTop = () => {
-        const root = document.documentElement;
-        const previousScrollBehavior = root.style.scrollBehavior;
-        root.style.scrollBehavior = 'auto';
-        window.scrollTo(0, 0);
+        goToTop();
         requestAnimationFrame(() => {
-          window.scrollTo(0, 0);
-          root.style.scrollBehavior = previousScrollBehavior;
+          goToTop();
           if (supportsScrollRestoration) history.scrollRestoration = 'auto';
         });
       };

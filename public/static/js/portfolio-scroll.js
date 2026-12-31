@@ -3,9 +3,13 @@
 // The section stays pinned while the projects move through it with the scroll.
 // The list ends with a card that leads to all projects and stays. The motto to
 // the right starts with the last two projects; on phones it is below the list,
-// so it waits until the list stops.
+// so it waits until the list stops. Once finished, all stays as it is at the
+// end: scrolling back does not play it again.
 // Without scripts or with reduced motion the projects are a plain grid.
 import { isTouchDevice, onLayoutResize, usesNativeScrollEffects } from './viewport.js';
+import {
+  isMovedByVisitor, rememberFinished, shortenPage, wasFinished
+} from './page-shortening.js';
 
 // The scroll distance is divided into steps, each about half a screen high.
 const STEPS = 6.4;
@@ -54,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let delay = 0;
   let steps = STEPS;
   const state = { progress: 0 };
+  let finished = false;
   let animations = [];
 
   stage.classList.add('portfolio-stage--driven');
@@ -171,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
     delay = isBeside.matches ? 0 : PHONE_DELAY;
     steps = STEPS + delay;
 
-    const options = nativeScroll
+    const followsScroll = nativeScroll && !finished;
+    const options = followsScroll
       ? {
         fill: 'both',
         timeline: new window.ViewTimeline({ subject: stage, axis: 'block' }),
@@ -181,20 +187,52 @@ document.addEventListener('DOMContentLoaded', () => {
       : { duration: 1000, fill: 'both' };
 
     animations = [...animateProjects(options), ...animateMotto(options)];
-    if (nativeScroll) return;
+    if (followsScroll) return;
     animations.forEach((animation) => animation.pause());
     showProgress();
+  };
+
+  let stopWatching = () => {};
+
+  const finish = (isReturn = false) => {
+    finished = true;
+    stopWatching();
+    state.progress = 1;
+    build();
+
+    const shorten = () => stage.classList.add('portfolio-stage--final');
+    if (isReturn) {
+      shorten();
+      return;
+    }
+    rememberFinished('portfolio');
+    shortenPage(view, shorten);
   };
 
   build();
   onLayoutResize(build);
 
-  if (!nativeScroll) {
+  if (wasFinished('portfolio')) {
+    finish(true);
+  } else if (nativeScroll) {
+    // Finished when the end of the section is reached from above.
+    let wasBefore = false;
+    const watch = () => {
+      const isBefore = -stage.getBoundingClientRect().top < getDistance();
+      if (wasBefore && !isBefore && isMovedByVisitor()) finish();
+      wasBefore = isBefore;
+    };
+    window.addEventListener('scroll', watch, { passive: true });
+    stopWatching = () => window.removeEventListener('scroll', watch);
+  } else {
     gsap.registerPlugin(ScrollTrigger);
-    gsap.to(state, {
+    const tween = gsap.to(state, {
       progress: 1,
       ease: 'none',
-      onUpdate: showProgress,
+      onUpdate: () => {
+        showProgress();
+        if (state.progress === 1 && !finished && isMovedByVisitor()) finish();
+      },
       scrollTrigger: {
         trigger: stage,
         start: 'top top',
@@ -203,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
         scrub: isTouchDevice() ? 0.3 : true
       }
     });
+    stopWatching = () => tween.scrollTrigger?.kill();
   }
 
   // Load the photos shortly before the section, not when they come into view.

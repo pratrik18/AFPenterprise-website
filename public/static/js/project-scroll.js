@@ -111,7 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (animationFrame) return;
     currentY = targetY = window.scrollY;
   }, { passive: true });
-  // The page above the visitor got shorter, see clip-transition.js.
+  // The page above the visitor got shorter, see clip-transition.js and
+  // page-shortening.js.
   window.addEventListener('scrollshift', ({ detail }) => {
     currentY += detail;
     targetY += detail;

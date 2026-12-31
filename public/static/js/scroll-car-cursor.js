@@ -46,6 +46,21 @@ if (scrollbar && track && thumb) {
     scrollbar.setAttribute('aria-valuetext', `${Math.round(progress * 100)}%`);
   };
 
+  // The page got shorter, so the same place is elsewhere on the track. The car
+  // drives there instead of jumping.
+  const onScrollShift = ({ detail }) => {
+    updatePosition();
+    const range = getScrollRange();
+    const travel = track.offsetHeight - thumb.offsetHeight;
+    const before = clamp((window.scrollY - detail) / (range - detail), 0, 1);
+    const distance = (before - clamp(window.scrollY / range, 0, 1)) * travel;
+    if (!Number.isFinite(distance)) return;
+    thumb.animate(
+      [{ translate: `0 ${distance}px` }, { translate: '0 0' }],
+      { duration: 700, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', composite: 'add' }
+    );
+  };
+
   const schedulePositionUpdate = () => {
     if (positionFrame) return;
     positionFrame = window.requestAnimationFrame(updatePosition);
@@ -134,6 +149,7 @@ if (scrollbar && track && thumb) {
   scrollbar.addEventListener('keydown', onKeyDown);
   // With the native version only the value for screen readers needs updating.
   window.addEventListener(nativeScroll ? 'scrollend' : 'scroll', schedulePositionUpdate, { passive: true });
+  window.addEventListener('scrollshift', onScrollShift);
   onLayoutResize(schedulePositionUpdate);
   window.addEventListener('pageshow', schedulePositionUpdate, { passive: true });
   schedulePositionUpdate();

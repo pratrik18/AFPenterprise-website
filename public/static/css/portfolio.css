@@ -93,6 +93,11 @@
   height: calc(100 * var(--svh) + var(--portfolio-distance));
 }
 
+/* The projects have been shown and only the end of the animation stays. */
+.portfolio-stage--driven.portfolio-stage--final {
+  --portfolio-distance: 0px;
+}
+
 .portfolio-stage--driven .portfolio-stage__view {
   position: sticky;
   top: 0;

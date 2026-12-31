@@ -111,6 +111,16 @@
   background: transparent;
 }
 
+/* The camera has been shown and only the finished message stays. */
+.camera-message-section--final {
+  margin-top: 0;
+  height: calc(100 * var(--svh));
+}
+
+.camera-message-section--final .camera-message__backdrop {
+  background: var(--camera-message-final-color);
+}
+
 .camera-message__viewport {
   position: sticky;
   top: 0;

@@ -1,4 +1,7 @@
 import { getViewportHeight, isTouchDevice, onLayoutResize } from './viewport.js';
+import {
+  isMovedByVisitor, rememberFinished, shortenPage, wasFinished
+} from './page-shortening.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   const section = document.querySelector('[data-camera-section]');
@@ -52,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let stopLayoutResize;
   let visibilityHandler;
   let isLoading = false;
+  let finished = false; // for good, only the message stays
   let cameraVisible = !('IntersectionObserver' in window);
   let messageCoversCamera = false;
   let messageRevealProgress = 0;
@@ -65,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrollScrub = isTouchDevice() ? 0.3 : true;
   const postRotationHold = 1.35;
 
-  const removeCameraExperience = () => {
+  const stopCamera = () => {
     cameraTrigger?.kill();
     messageTrigger?.kill();
     cameraObserver?.disconnect();
@@ -74,15 +78,47 @@ document.addEventListener('DOMContentLoaded', () => {
     window.removeEventListener('scroll', updateMessageOcclusion);
     stopLayoutResize?.();
     if (visibilityHandler) document.removeEventListener('visibilitychange', visibilityHandler);
+  };
+
+  const releaseGraphics = () => {
+    renderer?.dispose();
+    renderer?.forceContextLoss();
+    renderer = null;
+    scene = null;
+  };
+
+  const removeCameraExperience = () => {
+    stopCamera();
     renderer?.dispose();
     section.remove();
     messageSection?.remove();
+  };
+
+  // The camera is shown only once. Scrolling back leads to the finished message:
+  // it takes over the place of the camera at once and gives up the scroll
+  // distance as soon as the page can be shortened.
+  const finishCamera = (characters, isReturn = false) => {
+    finished = true;
+    stopCamera();
+    // Without the styles of the animation the message looks as at its end.
+    gsap.set([messageBackdrop, messageText, ...characters], { clearProps: 'all' });
+
+    const height = section.getBoundingClientRect().height;
+    section.remove();
+    messageSection.classList.add('camera-message-section--final');
+    if (isReturn) return;
+
+    rememberFinished('camera');
+    messageSection.style.height = `${height}px`;
+    shortenPage(messageViewport, () => { messageSection.style.height = ''; })
+      .then(() => window.setTimeout(releaseGraphics, 1000));
   };
 
   // Removing the section shortens the page by several screens. Do it only
   // while the whole section is still below the visitor; otherwise keep its
   // space, so the page never jumps.
   const handleLoadFailure = () => {
+    if (finished) return;
     if (section.getBoundingClientRect().top > window.innerHeight) {
       removeCameraExperience();
       return;
@@ -322,11 +358,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }, textRevealStart);
 
     textTimeline.eventCallback('onUpdate', () => {
+      if (finished) return;
       messageRevealProgress = textTimeline.progress();
       updateMessageOcclusion();
+      if (messageRevealProgress < 1 || !isMovedByVisitor()) return;
+      // GSAP applies the last styles only after this callback.
+      requestAnimationFrame(() => {
+        if (!finished) finishCamera(characters);
+      });
     });
 
     messageTrigger = textTimeline.scrollTrigger;
+    if (wasFinished('camera')) finishCamera(characters, true);
   };
 
   const setupScrollAnimation = () => {
@@ -361,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const loadCamera = async () => {
-    if (isLoading) return;
+    if (isLoading || finished) return;
     isLoading = true;
     syncSectionHeight();
 
@@ -370,6 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
         import('three'),
         import('three/addons/loaders/GLTFLoader.js')
       ]);
+      if (finished) return;
       THREE = threeModule;
 
       scene = new THREE.Scene();
@@ -408,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
       loader.load(
         modelUrl,
         (gltf) => {
+          if (finished) return;
           const modelScene = gltf.scene;
           modelScene.traverse((object) => {
             if (!object.isMesh || !object.material) return;
@@ -467,6 +512,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(loadCamera, 0);
   }
 
+  if (finished) return;
   stopLayoutResize = onLayoutResize(() => {
     syncSectionHeight();
     resizeRenderer();
